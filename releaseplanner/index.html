@@ -1,0 +1,1001 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Release Season • Dr. Ozi Mentorship</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#19192b;background:#f4f2eb;font:16px/1.45 Inter,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:5;background:#151426;color:white;display:flex;align-items:center;justify-content:space-between;padding:13px 5vw;font-weight:750}header small,.tag{font:700 12px/1.5 Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}.line{position:fixed;top:0;left:0;height:3px;background:#cafa46;z-index:8}main section{padding:clamp(45px,8vw,100px) max(6vw,calc((100vw - 1120px)/2));position:relative;scroll-margin-top:45px}h1,h2,h3,p{margin:0 0 18px}h1,h2{font-weight:900;letter-spacing:-.075em;line-height:.97}h1{font-size:clamp(76px,11vw,170px)}h2{font-size:clamp(48px,6.5vw,94px)}h3{font-size:24px;letter-spacing:-.035em}.hero{min-height:83vh;background:#c5fa49;overflow:hidden;display:grid;align-content:center}.hero>*:not(.disc){position:relative;z-index:1}.hero p{max-width:440px}.disc{position:absolute;width:52vw;height:68vw;max-height:860px;right:-15vw;top:-10%;transform:rotate(29deg);border-radius:50%;background:repeating-radial-gradient(ellipse,#232139 0 7px,#d0ff54 8px 13px);pointer-events:none}.purple{background:#c9b4ff}.peach{background:#ffb99a}.dark{background:#191827;color:#faf5e9}.tag{display:block;margin-bottom:22px}.lead{max-width:640px;font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}.box,details{padding:20px;border:1px solid #28243d40;border-radius:16px;background:#ffffff62;margin:12px 0}label{display:block;font-weight:650;margin:10px 0}input,select,textarea{display:block;width:100%;margin-top:6px;border:1px solid #746c80;border-radius:9px;padding:10px;color:#201c2b;background:#fffffff2;font:inherit}input[type=checkbox]{display:inline;width:auto;margin-right:8px}button,.btn{display:inline-block;background:#201c33;color:white;padding:11px 18px;border:0;border-radius:30px;font:700 15px/1.3 inherit;font-family:inherit;font-weight:bold;cursor:pointer;text-decoration:none;margin:5px 4px 5px 0}.dark button,.dark .btn{background:#caf94b;color:#201c33}button:focus-visible,a:focus-visible{outline:3px solid #fe397b;outline-offset:3px}summary{cursor:pointer;font-weight:800}.cover{width:95px;height:95px;object-fit:cover;border-radius:10px}.rail{display:flex;overflow:auto;gap:12px;padding:14px 0;scroll-snap-type:x proximity}.rail button{flex:0 0 205px;min-height:115px;text-align:left;border-radius:13px;scroll-snap-align:center;background:#332f48;color:white}.rail button.active{background:#d0fa57;color:#1f1b29}.rail small{display:block;margin-bottom:9px}.dark .box{background:#302c40;border-color:#555064}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.toolbar select{width:auto}.chart{width:100%;height:180px;display:block}footer{padding:22px 6vw;background:#141322;color:white}#report{display:none}.small{font-size:14px}a{color:inherit}.dark a{text-decoration:underline}details p{margin:12px 0}.saved{font-size:12px}.photo{display:inline-block;margin-right:15px}@media(max-width:600px){.disc{right:-44vw;width:83vw;height:120vw;opacity:.6}.hero{min-height:76vh}.hero p{max-width:78%}header small{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{@page{size:letter;margin:14mm}header,main,footer,.line{display:none!important}#report{display:block;color:#171429;font:10pt/1.35 Arial}#report article{break-before:page}#report h2{font-size:25pt}#report h3{font-size:15pt}#report table{border-collapse:collapse;width:100%}#report td{padding:4px;border-bottom:1px solid #bbb;vertical-align:top}#report tr{break-inside:avoid}#report .cover{float:right}}
+</style>
+<style>
+@media screen {
+body{background:#08090c;color:#eeeef4}
+header{background:#08090ce8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;padding:17px 5vw}
+header small{color:#a8a5b8}
+main section,.hero,.purple,.peach,.dark{background:transparent}
+main section{min-height:calc(100svh - 65px);padding:8vh max(7vw,calc((100vw - 1050px)/2));display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+main section>*{position:relative;z-index:1}
+main section[hidden]{display:none}
+h1,h2{letter-spacing:-.065em;max-width:920px;font-weight:750}
+h1{font-size:clamp(80px,13vw,164px)}h2{font-size:clamp(48px,7vw,90px)}
+p{color:#a4a6b4;max-width:620px}.tag{color:#8273db;font-size:12px}
+.hero .disc{display:none}.hero{min-height:90svh}
+#motion{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.box,details,.dark .box{background:#14151cba;border:1px solid #ffffff14;box-shadow:0 20px 90px #0004;border-radius:14px}
+input,select,textarea{background:#101118;color:#f4f2fc;border:1px solid #33333f;padding:14px;border-radius:8px}
+input:focus,select:focus{outline:2px solid #8e7af5;outline-offset:3px}
+input[type=checkbox]{accent-color:#a28cff;width:18px;height:18px;vertical-align:middle}
+button,.btn,.dark button,.dark .btn{background:#d6ccff;color:#161123;border:1px solid #b29de9;border-radius:6px;padding:14px 23px;transition:transform .2s,box-shadow .2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 6px 35px #9c74ff30}
+.stage-nav{display:flex;align-items:center;gap:12px;margin-top:25px;flex-wrap:wrap}
+.stage-nav .back{background:transparent;border-color:#42404b;color:#a8a7b4}
+.stage-status{color:#aaa4c4;font-size:13px}
+.photo{padding:17px 20px;background:#13141d;border:1px solid #2a2935;border-radius:9px;cursor:pointer;transition:background .25s,transform .25s}
+.photo:has(input:checked){border-color:#9683da;background:#242034;transform:translateY(-2px)}
+#platforms{display:flex;flex-wrap:wrap;gap:7px}.photo{margin:4px}
+/* Artist name gets its own full-width row. It used to share a two-column grid capped at 720px
+   (about 350px per field) while rendering at up to 56px, so most of the name sat outside the field. */
+#artist>.grid{min-width:0;width:100%;max-width:880px;grid-template-columns:minmax(0,1fr)}
+#artist label{min-width:0}#artist input{max-width:100%}
+#name{font-size:clamp(24px,4vw,44px);line-height:1.2;color:#fff;background:transparent;border:0;border-bottom:1px solid #62557e;border-radius:0;padding:10px 2px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-overflow:ellipsis}
+#name:focus{text-overflow:clip}
+#artist label:has(#email){max-width:480px}
+.cover{width:160px;height:160px;border:1px solid #ffffff25;box-shadow:0 12px 50px #0008}
+#records>p{display:none}#songs details{margin:16px 0}#songs summary{padding:5px;font-size:20px}
+#songs .grid{grid-template-columns:1fr 1fr}
+#result{padding-top:12vh;min-height:100vh}
+#result .rail button{background:#171620;color:#b8b4c6;border-color:#34303f;flex-basis:215px}
+#result .rail button.active{background:#332943;color:white;border-color:#a98cdd;box-shadow:0 0 30px #8d6bc826}
+#result .rail{scrollbar-color:#51405f transparent}
+#detail{min-height:280px}
+#hud{display:flex;gap:6px;align-items:center;font-size:12px;color:#c7b9eb}
+#hud i{width:7px;height:7px;border:1px solid #6f618b;border-radius:50%;display:inline-block}
+#hud i.earned{background:#ba9df4;box-shadow:0 0 10px #a782ce}
+#reward{position:fixed;right:5vw;top:85px;background:#171321ee;border:1px solid #a18ac0;padding:18px 24px;z-index:10;opacity:0;transform:translateY(-20px);pointer-events:none;max-width:85vw}
+#reward.show{animation:reward 3s both}
+#reward strong{color:#eee4ff;display:block;font-size:19px}#reward small{color:#c0accf}
+.stage-enter{animation:enter .8s both}
+.earned-emblem{font-size:11px;color:#c3adeb;letter-spacing:.15em;margin-bottom:18px}
+footer{background:#08090c;border-top:1px solid #ffffff12}
+@keyframes enter{from{opacity:0;transform:translateY(35px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes reward{0%{opacity:0;transform:translateY(-20px)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@media(max-width:600px){#songs .grid{grid-template-columns:1fr}main section{padding:6vh 6vw}.saved{display:none}#hud{font-size:10px}#hud i{width:5px;height:5px}.hero p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.stage-enter,#reward.show{animation:none}#reward.show{opacity:1}*{scroll-behavior:auto!important;transition:none!important}}
+}
+@media print{#motion,#reward,#hud{display:none!important}}
+</style>
+<div class="line" id="progress"></div><header><span>◉ &nbsp; Dr. Ozi Mentorship</span><small>Release Season / 2027</small><span class="saved" id="saved">Local planner</span></header><main>
+<section class="hero"><div class="disc"></div><span class="tag">Artist development &nbsp; / &nbsp; 2027</span><h1>Release<br>Season.</h1><p class="lead">Four songs. Choose your release dates, build the visuals and watch your rollout unfold.</p><div><a class="btn" href="#artist">Plan my year ↓</a></div></section>
+<section id="artist" class="purple"><span class="tag">01 / Artist setup</span><h2>Who’s playing?</h2><div class="grid"><label>Artist name<input id="name" placeholder="Your artist name"></label><label>Contact email (optional)<input id="email" type="email"></label></div><div class="grid"><div class="box"><h3>Your photo kit</h3><p>Check each photo you already have permission to use.</p><div id="photos"></div></div><div class="box" id="basics"></div></div><a class="btn" href="#channels">My channels ↓</a></section>
+<section id="channels"><span class="tag">02 / Audience</span><h2>Where will fans find you?</h2><p>Check the artist accounts you have. Choose a focus channel to track through each campaign.</p><div id="platforms"></div><div class="grid"><label>Focus channel<select id="focus"></select></label><label>Do you use a social planner?<select id="planner"><option>I don’t have one</option><option>Metricool</option><option>Linktree Social Planner</option><option>Another planner</option></select></label></div><details open><summary>Set up your posting calendar</summary><div id="help"></div></details><a class="btn" href="#records">Pick my releases ↓</a></section>
+<section class="peach" id="records"><span class="tag">03 / Discography</span><h2>Pick your four.</h2><p>One song per quarter. Choose a date to move its upcoming tasks. Completed work keeps its original date.</p><div id="songs"></div><p class="small">Artwork previews and plan edits stay in this browser on this device. Clearing site data can erase them. Save a PDF to share and a backup to keep editing.</p><button id="reveal">Reveal my rollout →</button></section>
+<section class="dark" id="result"><span class="tag">04 / Your year in motion</span><h2 id="resultTitle">Your rollout.</h2><p>Pick a release, then click any mission on the timeline to open it.</p><div id="thisWeek" aria-live="polite"></div><div class="toolbar"><select aria-label="Release quarter" id="quarter"></select></div><div class="rail" id="rail" aria-label="Release timeline"></div><div class="box" id="detail"></div><div class="box"><h3>Audience over time</h3><p id="graphLabel"></p><canvas class="chart" id="chart" role="img"></canvas><details><summary>Enter actual follower counts</summary><div id="counts" class="grid"></div></details></div><div class="actions"><button id="pdf">Save mentor PDF</button><button id="ics">Add deadlines to my calendar</button><button id="backup">Back up project</button><label class="btn restore-btn">Restore backup<input id="restore" type="file" accept=".json"></label></div><p class="small phone-tip"><b>On a phone:</b> tap Save mentor PDF, then Share → Save to Files (iPhone) or Save as PDF (Android).</p><p class="small">Send your saved PDF to Dr. Ozi for review. Your edits stay on this device until you share them.</p></section></main><footer>Dr. Ozi Mentorship · Release Season 2027</footer><div id="report"></div>
+<script>
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='ozi.releaseSeason.2027',photos=['Press portrait','Wide press shot','Action shot 1','Action shot 2'], platforms=['Instagram','TikTok','Facebook','YouTube','SoundCloud','Spotify','Threads','X','Bandcamp','Snapchat','Twitch','Discord'], dates=['2027-03-26','2027-06-25','2027-09-24','2027-12-03'];
+const empty=()=>({version:1,name:'',email:'',photos:[],platforms:[],focus:'Instagram',planner:'I don’t have one',bio:'Need a bio',dist:'',films:'I can film myself',songs:dates.map(date=>({date,title:'',art:'',owner:'Me',link:'',tasks:{},counts:{},lesson:''}))});
+let state=empty(),q=0,step=0,timer;
+function valid(s){return s?.version===1&&Array.isArray(s.photos)&&Array.isArray(s.platforms)&&s.songs?.length===4&&s.songs.every((r,i)=>r&&typeof r.title==='string'&&r.tasks&&r.counts&&inQuarter(r.date,i)&&(!r.art||/^data:image\/jpeg;base64,/.test(r.art)))}
+function inQuarter(d,i){return /^2027-\d\d-\d\d$/.test(d)&&d>=['2027-01-01','2027-04-01','2027-07-01','2027-10-01'][i]&&d<=['2027-03-31','2027-06-30','2027-09-30','2027-12-31'][i]}
+try{let s=JSON.parse(localStorage.getItem(key));if(valid(s))state=s}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Saved on this device'}catch{$('saved').textContent='Storage unavailable · back up now'}}
+function day(date,n){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function format(d){return new Date(d+'T12:00Z').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
+function events(i){let s=state.songs[i],missing=photos.filter(x=>!state.photos.includes(x));let rows=[
+['brief',-56,'Choose the visual direction','Pick a reference and agree on artwork and video responsibilities with '+s.owner+'. Check distributor lead times and move delivery earlier if needed.'],
+['splits',-35,'Lock splits + credits','Agree on songwriter and producer splits with every collaborator in writing. A text or email thread counts. Confirm how each person is credited.'],
+['draft',-35,'Review mix and cover draft','Bring a playable mix, rough cover and visualizer sketch to your lesson. Agree on final changes.'],
+['delivery',-28,'Deliver master + final artwork','Check title, credits, permissions and explicit flag. Send approved audio, cover and metadata to your distributor.'],
+['links',-24,'Prepare the listening link','Check artist profile mapping and your pre-release link on a phone.'],
+['one',-23,i?'Tell the song’s story':'Introduce yourself','Open every video with your artist name, then tell listeners what they will hear. Invite them to follow for the release.'],
+['socan',-21,'Register the song with SOCAN','Register the work with SOCAN (or your rights organization outside Canada) before release so you get paid when it’s played. List every writer with the agreed splits.'],
+['cryptic',-20,'Cryptic post','Share a clue from the visual world. Invite guesses and reply to listeners.'],
+['art',-16,'Art reveal + social banners','Post the cover and release date. Update channel banners so fans recognize the artwork.'],
+['pitch',-14,'Pitch the unreleased song','Once the song appears in Spotify for Artists, submit your pitch. Aim for two weeks before release.'],
+['teaser',-10,'Teaser video','Use the most recognizable moment of the track. Point interested listeners to the release link.'],
+['choice',-3,'Your fifth pre-release post','Choose a studio breakdown, performance or longer story. Give listeners the release date.'],
+['youtube',0,'Full-length YouTube upload','Publish the full song with its visual or artwork. Check playback, credits and links.'],
+['out',0,'Out-now post','Test the live link, then publish the announcement and pin it where fans will look.'],
+['alt',3,'Post a second musical moment','Let listeners discover a different section or alternate performance.'],
+['process',7,'Show how you made it','Share a project breakdown. Record the day-seven follower count.'],
+['recap',14,'Share a reaction or recap','Use a real listener question or a new visual edit to bring people back to the song.'],
+['review',28,'Review the campaign','Record your final count. Which post would you repeat, and why?']];
+if(!i){rows.push(['claim',-18,'Claim your artist profiles','When your distributor has delivered the song, claim Spotify for Artists and Apple Music for Artists. You need Spotify for Artists to pitch the song.'],['find',-56,missing.length?'Find a local photographer':'Select your four photos',missing.length?'Check photo credits from local events. Search Instagram for “[city] concert photographer”. Ask two photographers for rates and examples.':'Choose two press portraits and two distinct action shots.'],['book',-49,missing.length?'Book the shoot':'Confirm photo credits','Confirm usage permission, credits and delivery date. Missing shots: '+(missing.join(', ')||'none')+'.'],['kit',-42,'Four final photos due','Save a portrait, a wide press shot and two action shots. Studio or rehearsal shots work.'],['planner',-35,'Schedule your introduction','Use the walkthrough in My channels. Check the artist profile, time zone and scheduled date.']);if(state.bio!=='Bio ready')rows.push(['bio',-42,'Finish your short bio','Write two or three sentences about your sound and background.']);if(!state.dist)rows.push(['dist',-56,'Choose a distributor','Confirm its delivery window and release-date options.']);if(!state.platforms.includes(state.focus))rows.push(['account',-49,'Set up '+state.focus,'Create the artist profile, add your bio, photo and link.']);if(state.films!=='I can film myself')rows.push(['film',-42,'Book filming support','Agree on a time, location and shot list for intro and teaser videos.'])}
+return rows.map(([id,n,title,how])=>({id,n,title,how,date:day(s.date,n)})).sort((a,b)=>a.date.localeCompare(b.date))}
+function checks(id,items){$(id).innerHTML='';items.forEach(x=>{let label=document.createElement('label');label.className='photo';let input=document.createElement('input');input.type='checkbox';input.checked=state[id].includes(x);label.append(input,x);$(id).append(label);input.onchange=()=>{state[id]=input.checked?[...state[id],x]:state[id].filter(v=>v!==x);save();render()}})}
+function bind(id){let el=$(id);el.value=state[id];el.oninput=()=>{state[id]=el.value;save();help();render()}}
+function help(){$('help').innerHTML=(state.planner==='I don’t have one'?'Choose one scheduler and connect your artist profile. ':'Check your artist profile and posting time zone. ')+ '<p><b>Metricool</b> · Open Planning, select the intro date and profile, add the video and caption, then schedule. <a href="https://help.metricool.com/getting-started-with-metricool-im4va">Setup guide ↗</a></p><p><b>Linktree</b> · Open Social Planner in Linktree, connect your channel in Plann, add your intro and choose its posting time. <a href="https://linktr.ee/help/articles/9885339-plan-and-schedule-social-media-posts-using-social-planner">Setup guide ↗</a></p>Reopen your calendar and verify the post is scheduled.'}
+function songs(){let holder=$('songs');holder.innerHTML='';state.songs.forEach((s,i)=>{let el=document.createElement('details');el.open=i===0;el.innerHTML='<summary>Q'+(i+1)+'　'+esc(s.title||'Choose a song')+'</summary><div class="grid"><label>Song title<input data-k="title"></label><label>Release date<input type="date" data-k="date"></label><label>Who makes the visuals?<input data-k="owner"></label><label>Listening link<input data-k="link" placeholder="Pre-save or live release URL"></label></div><p class="due"></p><label>Cover artwork<input type="file" accept="image/png,image/jpeg,image/webp"></label><div class="preview"></div>';holder.append(el);const due=()=>el.querySelector('.due').textContent='Master and artwork due '+format(day(s.date,-28));due();el.querySelectorAll('[data-k]').forEach(input=>{let k=input.dataset.k;input.value=s[k];if(k==='date'){input.min=['2027-01-01','2027-04-01','2027-07-01','2027-10-01'][i];input.max=['2027-03-31','2027-06-30','2027-09-30','2027-12-31'][i]}input[k==='date'?'onchange':'oninput']=()=>{if(k==='date'&&(!input.validity.valid||!inQuarter(input.value,i))){input.reportValidity();input.value=s.date;return}if(k==='date'&&!confirm('Move remaining deadlines to match this date? Completed tasks keep their recorded dates.')){input.value=s.date;return}s[k]=input.value;el.querySelector('summary').textContent='Q'+(i+1)+'　'+(s.title||'Choose a song');due();save();render()}});let preview=()=>el.querySelector('.preview').innerHTML=s.art?'<img class="cover" alt="Cover preview" src="'+esc(s.art)+'">':'';preview();el.querySelector('[type=file]').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let img=await createImageBitmap(f),c=document.createElement('canvas');let scale=Math.min(1,600/Math.max(img.width,img.height));c.width=Math.max(1,img.width*scale);c.height=Math.max(1,img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();s.art=c.toDataURL('image/jpeg',.78);preview();save()}catch{alert('Choose a JPG, PNG or WebP image.')}}})}
+function init(){checks('photos',photos);checks('platforms',platforms);$('basics').innerHTML='<label>Short artist bio<select id="bio"><option>Need a bio</option><option>Needs an update</option><option>Bio ready</option></select></label><label>Distributor<input id="dist" placeholder="Leave blank if undecided"></label><label>Filming setup<select id="films"><option>I can film myself</option><option>I need help filming</option><option>I have a collaborator</option></select></label>';$('focus').innerHTML=platforms.map(x=>'<option>'+x+'</option>').join('');['name','email','focus','planner','bio','dist','films'].forEach(bind);help();songs();render()}
+function render(){let s=state.songs[q],rows=events(q);step=Math.min(step,rows.length-1);let e=rows[step],t=s.tasks[e.id]||{};$('resultTitle').textContent=(state.name||'Your artist')+' / 2027';$('quarter').innerHTML=state.songs.map((r,i)=>'<option>Q'+(i+1)+' · '+esc(r.title||'Untitled')+'</option>').join('');$('quarter').selectedIndex=q;syncRail(rows);$('detail').innerHTML='<span class="tag">'+format(e.date)+'</span><h3>'+esc(e.title)+'</h3><p>'+esc(e.how)+'</p><div class="grid"><label>Task status<select id="status">'+['To do','In progress','Need help','Done'].map(v=>'<option>'+v+'</option>').join('')+'</select></label><label>Note, post link or result<input id="note"></label></div>';$('status').value=t.status||'To do';$('note').value=t.note||'';function task(){return s.tasks[e.id]||=( {} )}$('note').oninput=()=>{task().note=$('note').value;save()};$('status').onchange=()=>{task().status=$('status').value;save();render()};let counts=(s.counts[chan()] ||= []);$('counts').innerHTML=['Baseline','Release day','Day 7','Day 28'].map((v,i)=>'<label>'+v+' · '+format(day(s.date,[-28,0,7,28][i]))+'<input type="number" min="0" step="1"></label>').join('')+'<label>What would you repeat?<input id="lesson"></label>';[...$('counts').querySelectorAll('[type=number]')].forEach((el,i)=>{el.value=counts[i]??'';el.oninput=()=>{if(!el.validity.valid)return;counts[i]=el.value===''?null:Number(el.value);save();graph()}});$('lesson').value=s.lesson;$('lesson').oninput=()=>{s.lesson=$('lesson').value;save()};graph()}
+/* Timeline bubbles are created once per task list and reused on every render.
+   Rebuilding them with innerHTML emptied the rail mid-render, which let the browser clamp
+   its scroll offset to 0 (bubbles "jumped to the front") and dropped keyboard focus. */
+function railTasks(){return [...$('rail').querySelectorAll('.tl-task')]}
+function syncRail(rows){let rail=$('rail'),ids=q+':'+rows.map(r=>r.id).join('|');if(rail.dataset.ids!==ids){railTasks().forEach(b=>b.remove());let frag=document.createDocumentFragment();rows.forEach(r=>{let b=document.createElement('button');b.type='button';b.className='tl-task';b.dataset.id=r.id;b.innerHTML='<small></small><span class="tl-title"></span><i class="tl-bar" aria-hidden="true"></i>';frag.append(b)});rail.prepend(frag);rail.dataset.ids=ids}
+railTasks().forEach((b,i)=>{let r=rows[i],st=state.songs[q].tasks[r.id]?.status||'To do';b.classList.toggle('active',i===step);b.dataset.status=st;b.querySelector('small').textContent=format(r.date);b.querySelector('.tl-title').textContent=r.title;b.setAttribute('aria-label',r.title+', due '+format(r.date)+', '+st)})}
+function chan(){return state.graphChannel||state.focus}
+/* One shared date span per release: the full quarter plus any campaign tasks that fall outside it.
+   The timeline and every graph use it, so a task's planned date maps to the same place everywhere. */
+function campaignSpan(i){let ts=d=>Date.parse(d+'T12:00:00Z'),qs=['2027-01-01','2027-04-01','2027-07-01','2027-10-01'][i],qe=['2027-03-31','2027-06-30','2027-09-30','2027-12-31'][i],ds=events(i).map(e=>ts(e.date));return {first:Math.min(ts(qs),...ds),last:Math.max(ts(qe),...ds),qStart:ts(qs),qEnd:ts(qe),release:ts(state.songs[i].date)}}
+function center(){let rail=$('rail'),b=railTasks()[step];if(!b)return;rail.scrollTo({left:rail.scrollLeft+b.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-b.clientWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function graph(){let c=$('chart'),w=c.clientWidth||500,h=180;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;let g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);let s=state.songs[q],nums=s.counts[state.focus]||[],real=nums.some(Number.isFinite),vals=real?nums:[100,105,104,112],high=Math.max(...vals.filter(Number.isFinite),1),low=Math.min(...vals.filter(Number.isFinite),high)-1,offset=[-28,0,7,28],x=n=>30+(n+28)/56*(w-66),y=n=>132-(n-low)/(high-low)*101;$('graphLabel').textContent=(real?'Recorded followers':'Illustrative follower counts · example only')+' / '+state.focus;c.setAttribute('aria-label',$('graphLabel').textContent+' '+vals.map(v=>v??'unrecorded').join(', '));g.font='12px Segoe UI';g.strokeStyle='#625b71';g.beginPath();g.moveTo(30,144);g.lineTo(w-36,144);g.stroke();g.strokeStyle='#cafa49';g.lineWidth=3;g.beginPath();let start=true;offset.forEach((n,i)=>{if(!Number.isFinite(vals[i])){start=true;return}if(start)g.moveTo(x(n),y(vals[i]));else g.lineTo(x(n),y(vals[i]));start=false});g.stroke();g.textAlign='center';offset.forEach((n,i)=>{g.fillStyle='#eee';g.fillText(['Start','Release','+7d','+28d'][i],x(n),165);if(Number.isFinite(vals[i])){g.fillText(vals[i],x(n),y(vals[i])-10);g.fillStyle='#cafa49';g.beginPath();g.arc(x(n),y(vals[i]),4,0,7);g.fill()}});let n=events(q)[step].n;if(n>=-28){g.strokeStyle='#ffb99a';g.lineWidth=1;g.beginPath();g.moveTo(x(n),12);g.lineTo(x(n),144);g.stroke()}}
+function stop(){clearInterval(timer);timer=null}
+$('quarter').onchange=e=>{stop();q=e.target.selectedIndex;step=0;render();center()};$('reveal').onclick=()=>{q=0;step=0;stop();render();location.hash='result';$('result').scrollIntoView();center()};
+function report(){let lines=state.songs.map((s,i)=>{let rows=events(i);return '<article>'+(s.art?'<img class="cover" src="'+esc(s.art)+'">':'')+'<h2>Q'+(i+1)+' · '+esc(s.title||'Untitled')+'</h2><p>Release '+format(s.date)+' · Master + cover due '+format(day(s.date,-28))+'<br>Visuals by '+esc(s.owner)+' · '+esc(s.link)+'</p><p>Every video opens with your artist name.</p><table>'+rows.map(e=>{let t=s.tasks[e.id]||{};return '<tr><td>'+format(e.date)+'</td><td><b>'+esc(e.title)+'</b><br>'+esc(e.how)+'</td><td>'+esc(t.status||'To do')+' '+esc(t.note||'')+'</td></tr>'}).join('')+'</table><p>Follower counts (baseline / release / +7 / +28): '+(Object.entries(s.counts).filter(([k,a])=>a.some(Number.isFinite)).map(([k,a])=>esc(k)+' '+[0,1,2,3].map(i=>a[i]??'—').join(' / ')).join(' · ')||'Awaiting measurements')+'</p><p>Next time: '+esc(s.lesson||'—')+'</p></article>'});$('report').innerHTML='<h2>'+esc(state.name||'Artist')+' / Release Season 2027</h2><p>'+esc(state.email)+'</p><h3>Year at a glance</h3>'+state.songs.map((s,i)=>'<p>Q'+(i+1)+' · '+esc(s.title||'Untitled')+' · Delivery '+format(day(s.date,-28))+' · Release '+format(s.date)+'</p>').join('')+'<p>Accounts: '+esc(state.platforms.join(', ')||'None selected')+'<br>Planner: '+esc(state.planner)+'<br>Photos ready: '+esc(state.photos.join(', ')||'None selected')+'</p><h3>Needs mentor help</h3>'+(state.songs.flatMap((s,i)=>events(i).filter(e=>s.tasks[e.id]?.status==='Need help').map(e=>'<p>Q'+(i+1)+' · '+esc(e.title)+' · '+esc(s.tasks[e.id].note||'Discuss at lesson')+'</p>')).join('')||'No tasks flagged.')+lines.join('')}
+$('pdf').onclick=()=>{stop();report();document.title=(state.name||'Artist')+' - Release Season 2027';print()};onbeforeprint=report;
+$('backup').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=(state.name||'Artist')+'-2027-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('restore').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text());if(!valid(data))throw Error();if(confirm('Replace the current plan with this backup?')){stop();state=data;step=q=0;save();init()}}catch{alert('Select a valid Release Season project backup.')}e.target.value=''};
+onscroll=()=>$('progress').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';onresize=graph;init();
+</script>
+<script>
+(function arcade(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas=document.createElement('canvas');
+  canvas.id='motion';document.body.prepend(canvas);
+  const ctx=canvas.getContext('2d');
+  let phase=0,flare=0,width=0,height=0;
+  function resize(){width=innerWidth;height=innerHeight;canvas.width=width*devicePixelRatio;canvas.height=height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+  resize();addEventListener('resize',resize);
+  function draw(){
+    ctx.clearRect(0,0,width,height);
+    const glow=ctx.createRadialGradient(width*.75,height*.48,0,width*.75,height*.48,width*.55);
+    glow.addColorStop(0,'rgba(91,61,129,'+(.17+flare*.09)+')');glow.addColorStop(1,'rgba(8,9,12,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+    ctx.save();ctx.translate(width*.75,height*.48);
+    for(let i=0;i<24;i++){
+      ctx.beginPath();
+      ctx.ellipse(0,0,Math.max(20,width*.19+i*4+flare*18),height*.2+i*6,phase+i*.018,0,Math.PI*2);
+      ctx.strokeStyle='rgba('+(140+i)+',118,190,'+(.035+i*.0018)+')';ctx.lineWidth=.7;ctx.stroke();
+    }
+    ctx.restore();
+    if(!reduce){phase+=.001;flare*=.97;requestAnimationFrame(draw)}
+  }
+  draw();
+  const main=document.querySelector('main'),hero=main.querySelector('.hero'),artist=$('artist'),channels=$('channels'),records=$('records'),result=$('result');
+  const reward=document.createElement('div');reward.id='reward';reward.setAttribute('role','status');document.body.append(reward);
+  const hud=document.createElement('div');hud.id='hud';document.querySelector('header small').replaceWith(hud);
+  document.querySelector('header>span').textContent='DR. OZI / RELEASE SEASON';
+  hero.querySelector('.tag').textContent='2027 CAMPAIGN';
+  hero.querySelector('h1').innerHTML='Your next<br>era starts here.';
+  hero.querySelector('p').textContent='Build your artist kit. Queue four releases. Unlock your year.';
+  hero.querySelector('.btn').textContent='Start campaign';
+  artist.querySelector('h2').textContent='Enter your artist name.';
+  artist.querySelector(':scope > a.btn')?.remove();
+  // Setup is three screens: artist + photo kit, team + channels, releases.
+  const kitGrid=artist.querySelectorAll(':scope > .grid')[1];
+  const kitBox=kitGrid.children[0];kitBox.querySelector('h3').textContent='Your photo kit';kitBox.querySelector('p').textContent='Check the shots you already have permission to use. Missing shots become dated missions.';
+  const team=$('basics');team.insertAdjacentHTML('afterbegin','<h3>Your studio team</h3><p>Three quick choices shape your preparation missions.</p>');
+  kitGrid.classList.add('kit-grid');kitGrid.append(kitBox);
+  channels.querySelector('h2').textContent='Your team + channels.';
+  channels.querySelector('.tag').textContent='02 / TEAM + AUDIENCE';records.querySelector('.tag').textContent='03 / DISCOGRAPHY';
+  channels.querySelector(':scope > .grid').after(team);
+  channels.querySelector(':scope > a.btn')?.remove();
+  channels.querySelector('details').open=false;
+  records.querySelector('h2').textContent='Queue your releases.';
+  result.querySelector('.tag').textContent='CAMPAIGN MAP';
+  const stages=[hero,artist,channels,records,result],R=stages.indexOf(result);
+  const earned=new Set(state.arcadeAwards||[]);
+  const labels={0:'Artist identity saved',1:'Team + channels mapped',4:'Campaign unlocked'},AW=[0,1,4];
+  function updateHUD(){hud.innerHTML=AW.map(i=>'<i class="'+(earned.has(i)?'earned':'')+'"></i>').join('')+' <span>'+AW.filter(i=>earned.has(i)).length+' / 3 UNLOCKED</span>'}
+  function award(index){
+    if(earned.has(index))return;
+    earned.add(index);state.arcadeAwards=[...earned];save();updateHUD();
+    reward.innerHTML='<small>STAGE COMPLETE</small><strong>'+labels[index]+'</strong>';
+    reward.classList.remove('show');void reward.offsetWidth;reward.classList.add('show');flare=2;
+    if(reduce){draw();setTimeout(()=>reward.classList.remove('show'),2500)}
+  }
+  function show(index){
+    stages.forEach((el,i)=>{el.hidden=i>index});
+    const el=stages[index];el.classList.remove('stage-enter');void el.offsetWidth;el.classList.add('stage-enter');
+    el.scrollIntoView({behavior:reduce?'instant':'smooth'});
+    if(index===R){render();requestAnimationFrame(()=>{graph();center()})}
+  }
+  hero.querySelector('a').textContent=state.name?'Continue campaign':'Start campaign'; hero.querySelector('a').onclick=e=>{e.preventDefault();show(earned.has(4)?R:1)};
+  // Header shortcut so the mission board is reachable without scrolling back through setup.
+  const boardLink=document.createElement('button');boardLink.type='button';boardLink.className='hud-link';boardLink.textContent='Mission board';boardLink.hidden=!earned.has(4);
+  boardLink.onclick=()=>{if(result.hidden)show(R);requestAnimationFrame(()=>$('board')?.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'}))};
+  $('saved').before(boardLink);
+  stages.slice(1,3).forEach((el,n)=>{
+    const nav=document.createElement('div');nav.className='stage-nav';
+    nav.innerHTML='<button class="back">Back</button><button class="next">'+['Lock identity','Queue my tracks'][n]+'</button><span class="stage-status"></span>';
+    el.append(nav);nav.querySelector('.back').onclick=()=>show(n);
+    nav.querySelector('.next').onclick=()=>{
+      if(n===0&&!state.name.trim()){nav.querySelector('.stage-status').textContent='Enter your artist name to continue.';$('name').focus();return}
+      nav.querySelector('.stage-status').textContent='';award(n);show(n+2);
+    };
+  });
+  $('reveal').textContent='Unlock my campaign';
+  $('name').addEventListener('input',()=>artist.querySelectorAll('.stage-status').forEach(e=>e.textContent=''));
+  $('songs').addEventListener('input',()=>{if(state.songs.every(s=>s.title.trim()))records.querySelectorAll('.stage-status').forEach(e=>e.textContent='')});
+  const revealStatus=document.createElement('p');revealStatus.className='stage-status';records.append(revealStatus);
+  $('reveal').onclick=()=>{
+    const missing=state.songs.findIndex(s=>!s.title.trim());
+    if(missing>=0){revealStatus.style.display='block';revealStatus.textContent='Give your Q'+(missing+1)+' song a working title first.';const d=$('songs').children[missing];d.open=true;d.querySelector('[data-k=title]').focus();return}
+    revealStatus.textContent='';award(4);boardLink.hidden=false;stop();q=step=0;show(R);
+  };
+  const previousRender=render;
+  render=function(){
+    previousRender();
+    const status=$('status'),handler=status.onchange;
+    status.onchange=()=>{
+      const was=state.songs[q].tasks[events(q)[step].id]?.status;
+      handler();
+      if($('status').value==='Done'&&was!=='Done'){
+        flare=2;reward.innerHTML='<small>MISSION COMPLETE</small><strong>'+esc(events(q)[step].title)+'</strong>';
+        reward.classList.remove('show');void reward.offsetWidth;reward.classList.add('show');
+        if(reduce){draw();setTimeout(()=>reward.classList.remove('show'),2500)}
+      }
+    };
+  };
+  stages.forEach((el,i)=>{el.hidden=i>0});
+  updateHUD();
+  const oldInit=init;
+  init=function(){location.reload()};
+  // A restored backup is saved by the existing restore handler before reload.
+  addEventListener('hashchange',()=>{const i=stages.findIndex(el=>'#'+el.id===location.hash);if(i>=0)show(i)});
+})();
+</script>
+
+<style>
+@media screen{
+/* Timeline: fixed lanes, no scroll snapping, no vertical scrolling. */
+#result #rail{display:block;position:relative;padding:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;background:repeating-linear-gradient(90deg,transparent 0,transparent 153px,#ffffff07 154px);border-radius:10px}
+#result #rail .tl-task{position:absolute;z-index:2;width:150px;height:64px;min-height:0;margin:0;padding:7px 9px 12px;background:#15141d;border:1px solid #2e2b39;border-radius:9px;box-shadow:none;color:#d6d1df;text-align:left;font:600 12.5px/1.25 Inter,"Segoe UI",sans-serif;overflow:hidden;transform:none;transition:background .2s,border-color .2s,color .2s;cursor:pointer;scroll-snap-align:none}
+#result #rail .tl-task:hover{transform:none;background:#211e2c;border-color:#5b4d70;box-shadow:none}
+#result #rail .tl-task:focus-visible{outline:2px solid #fe397b;outline-offset:2px}
+#result #rail .tl-task.active{background:#2a2337;border-color:#a98cdd;color:#fff}
+#result #rail .tl-task small{display:block;color:var(--event-color);font:700 11px/1.2 Consolas,monospace;margin:0 0 3px;letter-spacing:.03em}
+#result #rail .tl-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#result #rail .tl-bar{position:absolute;left:8px;right:8px;bottom:5px;height:4px;border-radius:3px;background:var(--event-color);opacity:.35;transition:background .4s,opacity .4s,box-shadow .4s}
+#result #rail .tl-task[data-status="In progress"] .tl-bar{opacity:.85}
+#result #rail .tl-task[data-status="Need help"] .tl-bar{background:#ff9f5a;opacity:.9}
+#result #rail .tl-task[data-status="Done"] .tl-bar{background:#b6ff4d;opacity:1;box-shadow:0 0 12px #b6ff4dcc}
+#result #rail .tl-task[data-status="Done"]{border-color:#4f6b2c}
+#result #rail .tl-task:after{display:none}
+.timeline-spacer{pointer-events:none}
+.timeline-tick{position:absolute;z-index:1;border-top:1px solid #51495e;padding-top:9px;color:#97909e;font-size:11px;width:120px;pointer-events:none}
+.timeline-band{position:absolute;top:0;z-index:0;background:#8a6fd00d;border-left:1px dashed #8a6fd055;border-right:1px dashed #8a6fd055;pointer-events:none}
+.timeline-band span{position:absolute;top:2px;left:6px;font:700 10px/1 Consolas,monospace;color:#8a7fa8;letter-spacing:.12em}
+.timeline-release{position:absolute;top:0;z-index:1;width:0;border-left:2px solid #b6ff4d88;pointer-events:none}
+.timeline-release span{position:absolute;bottom:4px;left:5px;white-space:nowrap;font:700 10px/1 Consolas,monospace;color:#b6ff4d;letter-spacing:.1em}
+.chart{height:220px}
+}
+</style>
+
+<script>
+(function quarterTimeline(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const msDay=86400000;
+  const timestamp=date=>Date.parse(date+'T12:00:00Z');
+  const iso=t=>new Date(t).toISOString().slice(0,10);
+  const chartHeading=$('chart').parentElement.querySelector('h3');
+  chartHeading.textContent='Your quarter in progress';
+  const view=document.createElement('select');
+  view.setAttribute('aria-label','Graph view');
+  view.innerHTML='<option value="progress">Campaign completion</option><option value="followers">Recorded followers (actual)</option>';
+  chartHeading.after(view);
+  view.onchange=()=>graph();
+  /* Timeline inspiration: https://codepen.io/clintabrown/pen/DQmPbp */
+  const BW=150,GAP=4,SCALE=22,LANE=74,TOP=22,AXIS=40,PAD=24;
+  const colors=['#b69ae0','#7ebad9','#dca87f','#90bc9c'];
+  // Lanes depend only on planned dates, never on status, so the height can't change when tasks are opened or completed.
+  function layout(i){
+    const rows=events(i),span=campaignSpan(i),start=Math.min(...rows.map(r=>timestamp(r.date)))-4*msDay,x=t=>PAD+(t-start)/msDay*SCALE,ends=[];
+    const placed=rows.map(r=>{const left=x(timestamp(r.date));let lane=ends.findIndex(end=>end<=left);if(lane<0){lane=ends.length;ends.push(0)}ends[lane]=left+BW+GAP;return {left,lane}});
+    return {rows,span,x,placed,lanes:ends.length,start};
+  }
+  function timeline(){
+    const rail=$('rail'),L=layout(q),buttons=railTasks();
+    const lanes=Math.max(...[0,1,2,3].map(i=>layout(i).lanes));
+    const axisTop=TOP+lanes*LANE,height=axisTop+AXIS,width=Math.round(L.x(L.span.last)+BW+PAD);
+    rail.style.height=height+'px';
+    buttons.forEach((button,i)=>{
+      const p=L.placed[i];if(!p)return;
+      button.style.left=p.left+'px';button.style.top=(TOP+p.lane*LANE)+'px';
+      button.style.setProperty('--event-color',colors[i%colors.length]);
+      button.classList.toggle('done',state.songs[q].tasks[L.rows[i].id]?.status==='Done');
+    });
+    let spacer=rail.querySelector('.timeline-spacer');
+    if(!spacer){spacer=document.createElement('div');spacer.className='timeline-spacer';rail.append(spacer)}
+    spacer.style.width=width+'px';spacer.style.height=height+'px';
+    const key=rail.dataset.ids+'/'+lanes+'/'+L.start+'/'+L.span.last+'/'+L.span.release;
+    if(rail.dataset.layout===key)return;
+    rail.dataset.layout=key;
+    rail.querySelectorAll('.timeline-tick,.timeline-band,.timeline-release').forEach(node=>node.remove());
+    const band=document.createElement('div');band.className='timeline-band';
+    const bs=Math.max(L.span.qStart,L.start);band.style.left=L.x(bs)+'px';band.style.width=(L.x(L.span.qEnd+msDay)-L.x(bs))+'px';band.style.height=axisTop+'px';
+    band.innerHTML='<span>Q'+(q+1)+' 2027</span>';rail.append(band);
+    const release=document.createElement('div');release.className='timeline-release';
+    release.style.left=(L.x(L.span.release))+'px';release.style.height=axisTop+'px';release.innerHTML='<span>RELEASE</span>';rail.append(release);
+    for(let date=L.start;date<=L.span.last+msDay;date+=7*msDay){
+      const tick=document.createElement('span');tick.className='timeline-tick';tick.style.left=L.x(date)+'px';tick.style.top=axisTop+'px';
+      tick.textContent=new Date(date).toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});rail.append(tick);
+    }
+  }
+  window.drawAxis=function(g,span,x,w,h,base){
+    // Shared axis for every graph view: quarter band, month labels and release marker.
+    g.save();g.fillStyle='#8a6fd012';g.fillRect(x(span.qStart),24,x(span.qEnd)-x(span.qStart),base-24);
+    g.strokeStyle='#b6ff4d66';g.setLineDash([4,4]);g.beginPath();g.moveTo(x(span.release),24);g.lineTo(x(span.release),base);g.stroke();g.setLineDash([]);
+    g.font='11px Segoe UI';g.textAlign='center';g.fillStyle='#b8afc3';
+    const d=new Date(span.first);d.setUTCDate(1);d.setUTCHours(12);if(d.getTime()<span.first)d.setUTCMonth(d.getUTCMonth()+1);
+    for(;d.getTime()<=span.last;d.setUTCMonth(d.getUTCMonth()+1))g.fillText(d.toLocaleDateString('en',{month:'short',timeZone:'UTC'}),x(d.getTime()),base+20);
+    g.fillStyle='#b6ff4d';g.fillText('Release',x(span.release),18);g.restore();
+  };
+  let frame=0,previous=[],lastKey='';
+  graph=function(){
+    cancelAnimationFrame(frame);
+    const c=$('chart'),w=c.clientWidth||500,h=220,span=campaignSpan(q),song=state.songs[q],rows=events(q);
+    const complete=rows.filter(e=>song.tasks[e.id]?.status==='Done');
+    const progress=view.value==='progress';
+    const days=Math.round((span.last-span.first)/msDay)+1;
+    // Completed tasks are plotted at their planned dates. The completion timestamp is never used for placement.
+    const values=Array.from({length:days},(_,i)=>100*complete.filter(e=>timestamp(e.date)<=span.first+i*msDay).length/rows.length);
+    const cacheKey=q+'/'+view.value+'/'+span.first+'/'+days;
+    const reveal=!(lastKey===cacheKey&&previous.length===days);
+    const from=reveal?values:previous;
+    previous=values.slice();lastKey=cacheKey;
+    const channel=chan(),counts=song.counts[channel]||[];
+    const readings=[-28,0,7,28].map((offset,i)=>({date:timestamp(day(song.date,offset)),value:counts[i]})).filter(r=>Number.isFinite(r.value));
+    const maximum=progress?100:Math.max(1,...readings.map(r=>r.value))*1.15;
+    const x=date=>48+(date-span.first)/(span.last-span.first)*(w-80);
+    const y=value=>174-value/maximum*140;
+    const changed=progress&&values.some((v,i)=>v!==from[i]);
+    $('graphLabel').textContent=progress?complete.length+' / '+rows.length+' tasks complete. Each completed task counts on its planned date, from '+format(iso(span.first))+' to '+format(iso(span.last))+' (shaded: Q'+(q+1)+').':'ACTUAL measurements only · '+channel+' followers you recorded for Q'+(q+1)+'. '+(readings.length?'':'Enter counts below to add points.');
+    c.setAttribute('aria-label',$('graphLabel').textContent);
+    const start=performance.now();
+    function paint(now){
+      const fraction=reduced?1:Math.min(1,(now-start)/800);
+      const ease=1-Math.pow(1-fraction,3);
+      c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;
+      const g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);
+      g.font='12px Segoe UI';
+      [0,.5,1].forEach(f=>{g.strokeStyle='#ffffff13';g.beginPath();g.moveTo(48,y(f*maximum));g.lineTo(w-32,y(f*maximum));g.stroke();g.fillStyle='#a59cad';g.fillText(Math.round(f*maximum)+(progress?'%':''),4,y(f*maximum)+4)});
+      drawAxis(g,span,x,w,h,180);
+      g.save();
+      g.beginPath();g.rect(0,0,reveal?48+(w-48)*ease:w,h);g.clip();
+      const lineGradient=g.createLinearGradient(48,0,w-32,0);
+      lineGradient.addColorStop(0,'#9e75ed');lineGradient.addColorStop(1,'#48d6d0');
+      g.strokeStyle=lineGradient;g.lineWidth=3;g.beginPath();
+      const points=progress?values.map((v,i)=>({date:span.first+i*msDay,value:from[i]+(v-from[i])*ease})):readings;
+      points.forEach((p,i)=>{if(i===0)g.moveTo(x(p.date),y(p.value));else g.lineTo(x(p.date),y(p.value))});g.stroke();
+      if(progress&&points.length){g.lineTo(x(span.last),174);g.lineTo(x(span.first),174);g.closePath();const area=g.createLinearGradient(0,28,0,174);
+      area.addColorStop(0,'#9a70dd44');area.addColorStop(1,'#47d6cc00');g.fillStyle=area;g.fill()}
+      if(!progress){g.textAlign='center';readings.forEach(p=>{g.fillStyle='#d8c4ff';g.beginPath();g.arc(x(p.date),y(p.value),4,0,7);g.fill();g.fillText(p.value,x(p.date),y(p.value)-10)})}
+      g.restore();
+      if(changed&&fraction<1&&points.length){g.fillStyle='rgba(200,170,255,'+(1-fraction)+')';g.beginPath();g.arc(w-34,y(points[points.length-1].value),5+fraction*19,0,7);g.fill()}
+      if(fraction<1)frame=requestAnimationFrame(paint);
+    }
+    paint(start);
+  };
+  const priorRender=render;
+  graph.cancel=()=>cancelAnimationFrame(frame);
+  render=function(){priorRender();timeline()};
+  onresize=()=>graph();
+  if(!$('result').hidden){render()}
+})();
+</script>
+
+<style>
+@media screen {
+.social-switches{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+#result .social-switches button{font-size:12px;padding:9px 13px;border-radius:20px;background:#16151e;color:#a9a3b6;border-color:#393142}
+#result .social-switches button[aria-pressed=true]{background:#392c4d;color:#f4eaff;border-color:#ad88d9}
+.graph-score{display:flex;align-items:center;gap:18px;margin:18px 0}
+.progress-ring{height:72px;width:72px;border-radius:50%;background:conic-gradient(#a68be0 calc(var(--score)*1%),#292432 0);display:grid;place-items:center}
+.progress-ring:before{content:'';grid-area:1/1;width:59px;height:59px;background:#17131f;border-radius:50%}
+.progress-ring span{grid-area:1/1;z-index:1;font-size:16px;font-weight:bold}
+.graph-note{color:#a9a0b4;font-size:13px;line-height:1.6;margin:15px 0}
+}
+</style>
+<script>
+(function socialGraphs(){
+  const host=$('chart').parentElement;
+  const switches=document.createElement('div');
+  switches.className='social-switches';
+  switches.setAttribute('aria-label','Social channel');
+  const score=document.createElement('div');score.className='graph-score';
+  const note=document.createElement('p');note.className='graph-note';
+  note.textContent='Social media growth has ups and downs. Reach, engagement and follower counts can rise or fall, and results vary between artists and platforms. Completing this plan does not guarantee followers, streams or sales. The completion curve tracks your tasks. Follower charts use the numbers you enter.';
+  const credit=document.createElement('p');credit.className='small';
+  credit.innerHTML='Graph motion inspired by <a href="https://codepen.io/JonasBadalic/pen/PwWXqg" target="_blank" rel="noopener">Jonas Badalic’s stats animation</a>.';
+  $('graphLabel').before(switches,score);
+  $('chart').after(note);
+  let animation=0,last=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.graphChannels=()=>{const picked=platforms.filter(p=>state.platforms.includes(p)||p===chan()||p===state.focus);return picked.length>1?picked:platforms};
+  function refresh(){
+    switches.innerHTML='';
+    // Graph channel is a view setting only. It used to overwrite the setup "focus channel",
+    // which added/renamed the "Set up …" task and shifted the timeline.
+    graphChannels().forEach(platform=>{
+      const button=document.createElement('button');
+      button.type='button';button.textContent=platform;button.dataset.platform=platform;
+      button.setAttribute('aria-pressed',String(chan()===platform));
+      switches.append(button);
+    });
+    const rows=events(q),done=rows.filter(e=>state.songs[q].tasks[e.id]?.status==='Done').length;
+    const target=Math.round(100*done/rows.length);
+    cancelAnimationFrame(animation);
+    const origin=last,start=performance.now();
+    score.innerHTML='<div class="progress-ring"><span></span></div><div><b>Q'+(q+1)+' campaign</b><br><small>'+done+' of '+rows.length+' missions complete</small></div>';
+    function tick(time){
+      const fraction=reduced?1:Math.min(1,(time-start)/800);
+      last=origin+(target-origin)*(1-Math.pow(1-fraction,3));
+      score.querySelector('.progress-ring').style.setProperty('--score',last);
+      score.querySelector('span').textContent=Math.round(last)+'%';
+      if(fraction<1)animation=requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  const before=render;
+  render=function(){before();refresh()};
+  refresh();
+})();
+</script>
+
+<style>
+@media screen{
+:root{color-scheme:dark}
+select option{background:#15141d;color:#f4f2fc}
+select option:disabled{color:#8f8a9a}
+#detail{display:none}
+#detail[popover]:popover-open{display:block;position:fixed;inset:auto;margin:0;width:min(430px,calc(100vw - 24px));max-height:min(78vh,640px);overflow:auto;overscroll-behavior:contain;min-height:0;padding:20px;background:#1c1927;border:1px solid #7b638e;border-radius:14px;color:#ece7f5;box-shadow:0 25px 100px #000a;z-index:30}
+#detail h3{font-size:20px;margin-right:38px}#detail p{font-size:14px;color:#c9c2d6}#detail .grid{grid-template-columns:1fr;gap:4px}
+#detail::backdrop{background:transparent}
+#detail .detail-close{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;line-height:32px;text-align:center;margin:0}
+#detail .detail-meta{font:700 12px/1.4 Consolas,monospace;color:#b6ff4d;margin:0 0 12px;letter-spacing:.04em}
+#detail .channel-list{display:flex;flex-wrap:wrap;gap:4px}
+#detail .channel-list .photo{padding:8px 11px;font-size:13px;margin:0}
+.task-hint{position:fixed;z-index:20;max-width:310px;background:#242030;color:#e8e2ed;border:1px solid #6a537d;padding:12px;border-radius:9px;font-size:13px;pointer-events:none;box-shadow:0 12px 45px #0008}
+.task-hint[hidden]{display:none}
+.task-hint b{display:block;margin-bottom:4px;color:#fff}
+button,.btn{background:linear-gradient(145deg,#3d3a44,#22212a);color:#eee;border-color:#55505f;box-shadow:inset 0 1px #ffffff22,0 5px 15px #0004}
+button:active,.btn:active,button.lit,.photo:has(input:checked){background:linear-gradient(135deg,#7059a0,#306d82);color:white;box-shadow:0 0 22px #7b5cc34a,inset 0 1px #ffffff66}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+#result .social-switches button[aria-pressed=true]{background:linear-gradient(135deg,var(--social,#795aa1),#202330);border-color:var(--social,#795aa1);box-shadow:0 0 20px color-mix(in srgb,var(--social,#795aa1) 25%,transparent)}
+header>span:first-child{margin-right:18px}
+header .hud-link{font-size:11px;padding:7px 13px;border-radius:20px;margin:0 12px 0 auto;letter-spacing:.06em;text-transform:uppercase}
+header .hud-link[hidden]{display:none}
+/* Mission Mood Board: always visible directly beneath the timeline. */
+#board{margin:16px 0 22px;padding:18px;background:#14151cba;border:1px solid #ffffff14;border-radius:14px;scroll-margin-top:80px}
+#board h3{margin:0}
+.board-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.board-head img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid #ffffff25}
+.board-head p{margin:4px 0 0}
+.board-columns{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto;margin-top:16px;padding-bottom:10px}
+.board-column{background:#14131c;min-height:140px;max-height:430px;overflow-y:auto;overscroll-behavior:contain;border-top:3px solid var(--column);padding:12px;border-radius:8px;transition:background .2s;scrollbar-color:#51405f transparent}
+.board-column h4{margin:0 0 12px;color:var(--column);font-size:14px}
+.board-column .empty{color:#77718a;font-size:12px}
+.board-card{background:#25202e;border:1px solid #3b3448;border-radius:8px;margin:7px 0;padding:9px 10px;cursor:grab;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.board-card b{font-size:13.5px;line-height:1.25;grid-column:1;min-width:0;overflow-wrap:anywhere}.board-card small{grid-column:1}.board-card img{grid-column:1/-1}.board-card button{grid-column:2;grid-row:span 2}
+.board-card:focus-visible{outline:2px solid #fe397b;outline-offset:2px}.board-card small{display:block;color:#a99ab8;margin:2px 0 0;font-size:12px}
+.board-card img{width:100%;height:64px;object-fit:cover;border-radius:5px;margin-bottom:6px}
+.board-card button{padding:5px 11px;font-size:12px;margin:2px 0 0}
+.board-card.dragging{opacity:.45}
+.board-column.drag-over{background:#31233e}
+.bio-guide textarea{min-height:130px}
+/* Dark menus: open as an overlay instead of pushing content down. */
+main section>*:has(.fancy-menu[open]){z-index:20}
+.fancy-menu{position:relative;padding:0;margin:6px 0;background:#1d1b26;border:1px solid #3a3146;border-radius:8px;box-shadow:none}
+.fancy-menu>summary{color:#fff;padding:13px 14px;background:#27232f;border-left:3px solid #8965ac;border-radius:8px;list-style:none;display:flex;justify-content:space-between;gap:12px;font-weight:650}
+.fancy-menu>summary::-webkit-details-marker{display:none}
+.fancy-menu>summary:after{content:'⌄';transition:transform .25s}
+.fancy-menu[open]>summary:after{transform:rotate(180deg)}
+.fancy-menu>summary:hover{background:#312b3c;color:#fff}
+.fancy-menu>summary:focus-visible{outline:2px solid #fe397b;outline-offset:2px}
+.fancy-menu[open]>summary{background:#352d43;color:#fff}
+.fancy-options{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);z-index:45;max-height:260px;overflow:auto;padding:6px;background:#1d1b26;border:1px solid #5a4870;border-radius:8px;box-shadow:0 18px 50px #000c}
+#detail .fancy-options{position:static;box-shadow:none;margin-top:4px}
+.fancy-options button{display:block;width:100%;text-align:left;margin:0;border:0;border-radius:5px;background:#231e2d;color:#fff;box-shadow:none;padding:11px 17px;font-weight:600;animation:option-enter .2s both}
+.fancy-options button+button{margin-top:2px}
+.fancy-options button:hover{background:#3d3150;color:#fff;transform:none;box-shadow:none}
+.fancy-options button:focus-visible{outline:2px solid #fe397b;outline-offset:-2px;background:#3d3150;color:#fff}
+.fancy-options button[aria-pressed=true]{background:#514064;color:#fff;box-shadow:inset 3px 0 #b6ff4d}
+.fancy-options button[aria-pressed=true]:before{content:'✓  ';color:#b6ff4d}
+.fancy-options button:disabled{background:#1a1820;color:#9a95a6;cursor:not-allowed;animation:none;opacity:1}
+.toolbar .fancy-menu{min-width:240px}
+@keyframes option-enter{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.enhanced-select{display:none}
+.scroll-reveal{opacity:.35;transform:translateY(30px) scale(.97);transition:opacity .7s,transform .7s}
+.scroll-reveal.visible{opacity:1;transform:none}
+.budget-panel summary{color:#fff}
+.budget-total{color:#d5bee9;font-weight:bold}
+.budget-example-line{color:#e3d6f3}
+.hypothetical{color:#ffcf7a}
+@media(max-width:600px){header .hud-link{padding:6px 10px;font-size:10px;margin-right:6px}#board{padding:12px}.board-columns{grid-template-columns:repeat(4,78vw);scroll-snap-type:x mandatory}.board-column{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none}.fancy-options button{animation:none}}
+}
+</style>
+<script>
+(function compactCampaign(){
+  const postIds=new Set(['one','cryptic','art','teaser','choice','youtube','out','alt','process','recap']);
+  const artIds=new Set(['brief','draft','delivery','links','art','teaser','youtube','out']);
+  const statuses=['To do','In progress','Need help','Done'];
+  const detail=$('detail');
+  detail.setAttribute('popover','auto');
+  detail.setAttribute('role','dialog');detail.setAttribute('aria-label','Task details');
+  // What the overlay is anchored to: a timeline bubble or a mood board card, looked up again after each render.
+  let anchor={kind:'rail',id:null},keyboardOpen=false;
+  const hint=document.createElement('div');hint.className='task-hint';hint.hidden=true;hint.setAttribute('role','tooltip');hint.id='taskHint';document.body.append(hint);
+  const colors=['#d657a5','#36aab5','#497bd4','#cb5555','#c97845','#59a77b','#8480c4','#78767e','#4b9ca4','#508dd4','#b6a540','#a175c9','#697bcd','#bf5367','#cb7960','#5584b4'];
+  const isOpen=()=>detail.matches(':popover-open');
+  const anchorEl=()=>anchor.id&&(anchor.kind==='card'?document.querySelector('.board-card[data-id="'+anchor.id+'"]'):$('rail').querySelector('.tl-task[data-id="'+anchor.id+'"]'));
+
+  function positionPanel(){
+    const a=anchorEl();if(!a||!isOpen())return;
+    const ar=a.getBoundingClientRect(),w=Math.min(430,innerWidth-24),M=12,G=10;
+    // For a timeline task, clear the whole timeline vertically so no other bubble is ever covered.
+    const rr=anchor.kind==='rail'?$('rail').getBoundingClientRect():null;
+    const r=rr?{left:ar.left,right:ar.right,top:Math.max(rr.top,0),bottom:Math.min(rr.bottom,innerHeight)}:ar;
+    detail.style.width=w+'px';
+    detail.style.maxHeight='';
+    const need=Math.min(detail.scrollHeight+2,640,innerHeight-2*M);
+    const spaceBelow=innerHeight-r.bottom-G-M,spaceAbove=r.top-G-M;
+    const clampX=v=>Math.max(M,Math.min(innerWidth-w-M,v));
+    let left=clampX(r.left),top=null,bottom=null,maxH;
+    // The panel is pinned on the side facing its task, so it can grow (e.g. when the status menu opens) without covering it.
+    const fit=Math.min(need,300);
+    if(spaceBelow>=need||(rr&&spaceBelow>=fit&&spaceBelow>=spaceAbove)){top=r.bottom+G;maxH=spaceBelow}
+    else if(spaceAbove>=need||(rr&&spaceAbove>=fit)){bottom=innerHeight-r.top+G;maxH=spaceAbove}
+    else if(rr&&spaceBelow>=fit){top=r.bottom+G;maxH=spaceBelow}
+    else if(!rr&&(r.right+G+w<=innerWidth-M||r.left-G-w>=M)){
+      left=r.right+G+w<=innerWidth-M?r.right+G:r.left-G-w;
+      top=Math.max(M,Math.min(innerHeight-need-M,r.top-24));maxH=innerHeight-top-M;
+    }
+    else if(spaceBelow>=spaceAbove){top=r.bottom+G;maxH=Math.max(160,spaceBelow)}
+    else{bottom=innerHeight-r.top+G;maxH=Math.max(160,spaceAbove)}
+    detail.style.left=left+'px';
+    detail.style.top=top===null?'auto':top+'px';
+    detail.style.bottom=bottom===null?'auto':bottom+'px';
+    detail.style.maxHeight=Math.min(maxH,innerHeight-2*M)+'px';
+  }
+  function openTask(index,kind,viaKeyboard){
+    stop();hint.hidden=true;step=index;anchor={kind:kind||'rail',id:events(q)[index]?.id};keyboardOpen=!!viaKeyboard;
+    keepScroll(()=>render());
+    if(!isOpen())detail.showPopover();
+    positionPanel();
+    if(viaKeyboard)detail.querySelector('.fancy-menu summary')?.focus({preventScroll:true});
+  }
+  // Re-rendering must never move the page or the rail.
+  function keepScroll(fn){
+    const rail=$('rail'),left=rail.scrollLeft,top=rail.scrollTop,wx=scrollX,wy=scrollY;
+    fn();
+    if(rail.scrollLeft!==left)rail.scrollLeft=left;
+    if(rail.scrollTop!==top)rail.scrollTop=top;
+    if(scrollX!==wx||scrollY!==wy)scrollTo({left:wx,top:wy,behavior:'instant'});
+  }
+  function completeTask(id,status){
+    const song=state.songs[q];
+    const task=song.tasks[id]||={};
+    const was=task.status||'To do';
+    if(was===status)return;
+    task.status=status;
+    // Completion time is recorded separately. It never replaces the planned date.
+    task.completedAt=status==='Done'?(task.completedAt||new Date().toLocaleDateString('sv-SE')):null;
+    if(postIds.has(id)&&status==='Done'&&!task.channels?.length)task.channels=[state.focus];
+    save();keepScroll(()=>render());
+    if(status==='Done'){
+      const reward=$('reward');
+      reward.innerHTML='<small>MISSION COMPLETE</small><strong>'+esc(events(q).find(e=>e.id===id)?.title||'Task completed')+'</strong>';
+      reward.classList.remove('show');void reward.offsetWidth;reward.classList.add('show');
+      setTimeout(()=>reward.classList.remove('show'),3000);
+    }
+  }
+  function showHint(button,e){
+    if(isOpen())return;
+    hint.innerHTML='<b></b><span></span>';hint.querySelector('b').textContent=e.title;hint.querySelector('span').textContent=e.how;
+    hint.hidden=false;
+    const r=button.getBoundingClientRect();
+    hint.style.left=Math.max(12,Math.min(innerWidth-325,r.left))+'px';
+    const below=r.bottom+6;
+    hint.style.top=(below+hint.offsetHeight>innerHeight-12?Math.max(12,r.top-hint.offsetHeight-6):below)+'px';
+  }
+  function decorateTimeline(){
+    const rows=events(q);
+    railTasks().forEach((button,i)=>{
+      const e=rows[i];
+      button.onclick=ev=>openTask(i,'rail',ev.detail===0);
+      button.oncontextmenu=null;
+      button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-describedby','taskHint');
+      button.onmouseenter=()=>showHint(button,e);
+      button.onfocus=()=>{if(button.matches(':focus-visible'))showHint(button,e)};
+      // When the pointer leaves, fall back to the keyboard-focused task's description instead of a stale one.
+      button.onmouseleave=()=>{const f=document.activeElement;if(f!==button&&f?.classList?.contains('tl-task')&&f.matches(':focus-visible'))f.onfocus();else if(f===button&&f.matches(':focus-visible'))showHint(button,e);else hint.hidden=true};
+      button.onblur=()=>hint.hidden=true;
+    });
+    const selected=rows[step];if(!selected)return;
+    const task=state.songs[q].tasks[selected.id]||{};
+    const meta=document.createElement('p');meta.className='detail-meta';
+    meta.textContent='PLANNED '+format(selected.date).toUpperCase()+(task.status==='Done'&&task.completedAt?' · COMPLETED '+format(task.completedAt).toUpperCase():'');
+    detail.querySelector('.tag').replaceWith(meta);
+    if(selected.id==='bio'){
+      const guide=document.createElement('p');
+      guide.textContent='Use three sentences. Introduce your artist name, city and sound. Describe a musical detail listeners will recognize. Finish with your current release or a genuine milestone. Read it aloud and remove claims you cannot support.';
+      detail.querySelector('h3+p').after(guide);
+    }
+    if(postIds.has(selected.id)){
+      const field=document.createElement('div');field.innerHTML='<p class="small">Where did this post go live?</p><div class="channel-list"></div>';
+      const list=field.querySelector('.channel-list');
+      graphChannels().forEach(channel=>{
+        const label=document.createElement('label');label.className='photo';
+        const check=document.createElement('input');check.type='checkbox';
+        check.checked=(task.channels||[]).includes(channel);
+        label.append(check,channel);list.append(label);
+        check.onchange=()=>{
+          const t=state.songs[q].tasks[selected.id]||={};
+          t.channels=check.checked?[...new Set([...(t.channels||[]),channel])]:(t.channels||[]).filter(c=>c!==channel);
+          save();graph();
+        };
+      });
+      detail.append(field);
+    }
+    $('status').onchange=()=>completeTask(selected.id,$('status').value);
+    const close=document.createElement('button');close.type='button';close.className='detail-close';close.textContent='✕';close.setAttribute('aria-label','Close task details');
+    close.onclick=()=>detail.hidePopover();detail.prepend(close);
+  }
+  detail.addEventListener('toggle',e=>{
+    if(e.newState==='closed'){const a=anchorEl();if(a&&(detail.contains(document.activeElement)||document.activeElement===document.body))a.focus({preventScroll:true})}
+  });
+
+  // Dark disclosure menus that mirror a hidden native select and keep its change handlers.
+  function menus(root=document){
+    root.querySelectorAll('select').forEach(select=>{
+      if(select._fancy?.isConnected)select._fancy.remove();
+      const stray=select.nextElementSibling;if(stray?.classList.contains('fancy-menu'))stray.remove();
+      select.classList.add('enhanced-select');
+      const menu=document.createElement('details');menu.className='fancy-menu';
+      const summary=document.createElement('summary');summary.textContent=select.selectedOptions[0]?.text||'Choose';
+      summary.setAttribute('aria-label',(select.getAttribute('aria-label')||select.closest('label')?.firstChild?.textContent||'Choose an option')+': '+summary.textContent);
+      const list=document.createElement('div');list.className='fancy-options';list.setAttribute('role','listbox');
+      [...select.options].forEach((option,index)=>{
+        const button=document.createElement('button');button.type='button';button.textContent=option.text;
+        button.setAttribute('aria-pressed',String(select.selectedIndex===index));
+        button.disabled=option.disabled||select.disabled;
+        button.style.animationDelay=(index*15)+'ms';
+        button.onclick=e=>{
+          e.preventDefault();
+          if(select.selectedIndex===index){menu.open=false;summary.focus({preventScroll:true});return}
+          const id=select.id;
+          select.selectedIndex=index;menu.open=false;summary.textContent=option.text;
+          select.dispatchEvent(new Event('input',{bubbles:true}));
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          if(menu.isConnected){list.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));summary.focus({preventScroll:true})}
+          else if(id)document.getElementById(id)?._fancy?.querySelector('summary').focus({preventScroll:true});
+        };
+        list.append(button);
+      });
+      menu.append(summary,list);select.after(menu);select._fancy=menu;
+      menu.addEventListener('toggle',()=>{if(menu.open){list.querySelector('[aria-pressed=true]:not(:disabled)')?.scrollIntoView({block:'nearest'});if(menu.closest('#detail'))list.lastElementChild?.scrollIntoView({block:'nearest'})}});
+      menu.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&menu.open){e.stopPropagation();e.preventDefault();menu.open=false;summary.focus({preventScroll:true})}
+        if((e.key==='ArrowDown'||e.key==='ArrowUp')&&menu.open){e.preventDefault();const items=[...list.querySelectorAll('button:not(:disabled)')];const at=items.indexOf(document.activeElement);items[(at+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()}
+      });
+    });
+  }
+  document.addEventListener('click',e=>{
+    document.querySelectorAll('.fancy-menu[open]').forEach(menu=>{if(!menu.contains(e.target))menu.open=false});
+    const button=e.target.closest('button,.btn');
+    if(button&&!button.closest('#rail,.fancy-options')){button.classList.add('lit');setTimeout(()=>button.classList.remove('lit'),700)}
+  });
+
+  const bio=document.createElement('details');bio.className='bio-guide';
+  bio.innerHTML='<summary>Write your artist bio</summary><p>Start with 60–90 words in third person. Use your artist name in the first sentence.</p><ol><li><b>Who and where.</b> Artist name, city and the music you make.</li><li><b>What listeners hear.</b> Describe one or two specific sounds, influences or feelings.</li><li><b>What is happening now.</b> Name your next release or a genuine milestone.</li></ol><p><b>Fill the gaps</b><br>[Artist] is a [city]-based producer making [sound]. Their music combines [detail] with [detail], inspired by [influence or experience]. Their upcoming single, [title], explores [idea].</p><p><b>Fictional example</b><br>DEICE is a Toronto-based producer making heavy, rhythm-driven bass music. Metallic percussion and uneasy melodies shape a sound inspired by late-night city spaces. Their upcoming single, SIGNAL, follows a tense build into a fractured, high-energy drop.</p><p>Use real details. If this is your first release, talk about the music and your next step. Read it aloud, then bring it to your lesson for feedback.</p><label>Your draft<textarea id="bioDraft" placeholder="Start with your artist name…"></textarea></label>';
+  $('basics').append(bio);$('bioDraft').value=state.bioDraft||'';
+  $('bioDraft').oninput=()=>{state.bioDraft=$('bioDraft').value;save()};
+
+  // Meta Ads = paid promotion bought in Meta Ads Manager that runs on Facebook and Instagram.
+  const META='Facebook + Instagram';
+  const metaChannels=['Facebook','Instagram'];
+  function budgetFor(song){
+    const b=song.budget||=( {daily:0,days:14,reach:100,cpm:10,rate:.5} );
+    b.channel=META;
+    return b;
+  }
+  const money=n=>'$'+(Math.round(n*100)/100).toFixed(2);
+  [...$('songs').children].forEach((songElement,index)=>{
+    const budget=budgetFor(state.songs[index]);
+    const panel=document.createElement('details');panel.className='budget-panel';
+    panel.innerHTML='<summary>Optional Meta Ads budget (Facebook + Instagram)</summary><p>Meta Ads are paid posts you set up in Meta Ads Manager. One campaign runs on <b>Facebook and Instagram</b>. Choose any daily amount you are comfortable with, including $0.</p><p class="budget-example-line"><b>Example:</b> $3/day × 14 days = <b>$42 total</b>.</p><div class="grid"><label>Daily budget (CAD)<input data-budget="daily" type="number" min="0" max="10000" step=".5"></label><label>Campaign days<input data-budget="days" type="number" min="1" max="90" step="1"></label></div><p class="small">Placement: Meta Ads on Facebook + Instagram</p><p class="budget-total" aria-live="polite"></p><button type="button" class="budget-example">Use the $3/day × 14 days example</button><p class="small">This only records a plan. You launch and pay for ads in Meta Ads Manager.</p>';
+    songElement.append(panel);
+    function total(){panel.querySelector('.budget-total').textContent='Planned Meta Ads total: CAD '+money(budget.daily)+'/day × '+budget.days+' days = CAD '+money(budget.daily*budget.days)+' · starts on release day ('+format(state.songs[index].date)+')';}
+    panel.querySelectorAll('[data-budget]').forEach(input=>{
+      const k=input.dataset.budget;input.value=budget[k];
+      input.oninput=()=>{
+        if(!input.validity.valid||input.value==='')return;
+        budget[k]=Number(input.value);total();save();graph();
+      };
+    });
+    panel.querySelector('.budget-example').onclick=()=>{
+      budget.daily=3;budget.days=14;
+      panel.querySelector('[data-budget=daily]').value=3;panel.querySelector('[data-budget=days]').value=14;
+      total();save();graph();
+    };
+    total();
+  });
+
+  const board=document.createElement('div');board.id='board';board.setAttribute('role','region');board.setAttribute('aria-label','Mission Mood Board');
+  board.innerHTML='<div class="board-head"><div class="board-art"></div><div><h3>Mission Mood Board</h3><p class="small">Unfinished missions by status, plus what you’ve finished. Drag a card to another column, open it to change status, or focus a card and press ← / →.</p></div></div><div class="board-columns"></div>';
+  $('rail').after(board);
+  function boardRender(){
+    const song=state.songs[q],rows=events(q),container=board.querySelector('.board-columns');
+    board.querySelector('.board-art').innerHTML=song.art?'<img alt="'+esc(song.title||'Release')+' artwork" src="'+esc(song.art)+'">':'';
+    const focusedId=document.activeElement?.closest?.('.board-card')?.dataset.id;
+    container.innerHTML='';
+    statuses.forEach((status,index)=>{
+      const column=document.createElement('div');column.className='board-column';column.dataset.status=status;column.style.setProperty('--column',['#b59ccc','#daa878','#d47d96','#b6ff4d'][index]);
+      const tasks=rows.filter(e=>(song.tasks[e.id]?.status||'To do')===status);
+      const heading=document.createElement('h4');heading.textContent=status+' · '+tasks.length;column.append(heading);
+      if(!tasks.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Drop a card here';column.append(empty)}
+      tasks.forEach(e=>{
+        const card=document.createElement('div');card.className='board-card';card.draggable=true;card.tabIndex=0;card.dataset.id=e.id;
+        card.setAttribute('aria-label',e.title+', due '+format(e.date)+', '+status);
+        if(artIds.has(e.id)&&song.art){const img=document.createElement('img');img.src=song.art;img.alt='';card.append(img)}
+        const title=document.createElement('b');title.textContent=e.title;
+        const date=document.createElement('small');date.textContent='Due '+format(e.date);
+        const action=document.createElement('button');action.type='button';action.textContent='Open';action.setAttribute('aria-label','Open '+e.title);
+        const open=viaKeyboard=>openTask(rows.findIndex(r=>r.id===e.id),'card',viaKeyboard);
+        action.onclick=ev=>open(ev.detail===0);
+        card.onkeydown=ev=>{
+          if(ev.target!==card)return;
+          if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open(true)}
+          if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();const next=statuses[index+(ev.key==='ArrowRight'?1:-1)];if(next){completeTask(e.id,next);board.querySelector('.board-card[data-id="'+e.id+'"]')?.focus({preventScroll:true})}}
+        };
+        card.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',e.id);ev.dataTransfer.effectAllowed='move';card.classList.add('dragging');hint.hidden=true};
+        card.ondragend=()=>card.classList.remove('dragging');
+        card.append(title,action,date);column.append(card);
+      });
+      column.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move';column.classList.add('drag-over')};
+      column.ondragleave=e=>{if(!column.contains(e.relatedTarget))column.classList.remove('drag-over')};
+      column.ondrop=e=>{e.preventDefault();column.classList.remove('drag-over');const id=e.dataTransfer.getData('text/plain');if(rows.some(t=>t.id===id))completeTask(id,status)};
+      container.append(column);
+    });
+    if(focusedId)board.querySelector('.board-card[data-id="'+focusedId+'"]')?.focus({preventScroll:true});
+  }
+
+  const graphSelect=document.querySelector('[aria-label="Graph view"]');
+  // Lets the This-week strip open any task in any quarter.
+  window.openTaskById=(qi,id,viaKeyboard)=>{
+    stop();if(q!==qi){q=qi;step=0;keepScroll(()=>render())}
+    const i=events(q).findIndex(e=>e.id===id);if(i<0)return;
+    step=i;keepScroll(()=>render());center();
+    $('rail').scrollIntoView({block:'nearest',behavior:'instant'});
+    openTask(i,'rail',viaKeyboard);
+  };
+  const priorRender=render;
+  render=function(){
+    const opened=isOpen();
+    priorRender();decorateTimeline();boardRender();
+    document.querySelectorAll('.social-switches button').forEach((button,i)=>{
+      button.style.setProperty('--social',colors[platforms.indexOf(button.dataset.platform)%colors.length]);
+      button.onclick=()=>{state.graphChannel=button.dataset.platform;graphSelect.value='followers';save();keepScroll(()=>render())};
+    });
+    const countsSummary=$('counts').parentElement.querySelector('summary');
+    if(countsSummary)countsSummary.textContent='Enter actual '+chan()+' follower counts (measured)';
+    menus();
+    if(opened){if(!isOpen())detail.showPopover();positionPanel()}
+  };
+  const priorReport=report;
+  report=function(){
+    priorReport();
+    const heading=document.createElement('h3');heading.textContent='Artist bio';
+    const text=document.createElement('p');text.textContent=state.bioDraft||'Draft pending';
+    $('report').append(heading,text);
+    const adHeading=document.createElement('h3');adHeading.textContent='Meta Ads plans (Facebook + Instagram)';$('report').append(adHeading);
+    state.songs.forEach((song,i)=>{const b=budgetFor(song),p=document.createElement('p');p.textContent='Q'+(i+1)+' · '+(song.title||'Untitled')+': CAD '+money(b.daily)+'/day × '+b.days+' days = CAD '+money(b.daily*b.days)+', Meta Ads on Facebook + Instagram, starting '+format(song.date)+'.';$('report').append(p)});
+    const note=document.createElement('p');note.textContent='Follower counts above are actual measurements entered by the artist. Any graph scenario in the planner is hypothetical and not a prediction. Social media growth has ups and downs; results are not guaranteed.';$('report').append(note);
+  };
+  onbeforeprint=report;
+  addEventListener('resize',()=>{if(isOpen())positionPanel()});
+  addEventListener('scroll',()=>{hint.hidden=true;if(isOpen())positionPanel()},{passive:true});
+  $('rail').addEventListener('scroll',()=>{hint.hidden=true;if(isOpen())positionPanel()},{passive:true});
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('visible',e.isIntersecting)),{threshold:.1});
+  document.querySelectorAll('main section').forEach(section=>{
+    section.querySelectorAll(':scope > h2,:scope > .tag,:scope > .lead').forEach(el=>{el.classList.add('scroll-reveal');observer.observe(el)});
+  });
+  render();
+})();
+</script>
+<style>
+@media screen{
+#thisWeek{margin:6px 0 18px}
+.week-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.week-head h3{margin:0;font-size:20px}.week-head span{color:#a4a6b4;font-size:13px}
+.week-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.week-list button{flex:0 0 230px;text-align:left;margin:0;padding:12px 14px;border-radius:10px;background:#15141d;border:1px solid #2e2b39;box-shadow:none;color:#ece7f5;font-weight:600;line-height:1.3}
+.week-list button:hover{transform:none;background:#211e2c;border-color:#5b4d70}
+.week-list button small{display:block;font:700 11px/1.3 Consolas,monospace;letter-spacing:.06em;color:#a98cdd;margin-bottom:5px;text-transform:uppercase}
+.week-list button.overdue{border-color:#ff9f5a88}.week-list button.overdue small{color:#ffb27a}
+.week-list button.soon small{color:#b6ff4d}
+.week-list button em{display:block;font-style:normal;color:#8f8b9e;font-size:12px;font-weight:500;margin-top:4px}
+.backup-nudge{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:12px 16px;border:1px solid #ff9f5a55;background:#1d1712;border-radius:10px;color:#f1d9c4;font-size:14px}
+.backup-nudge[hidden]{display:none}.backup-nudge button{margin:0;padding:8px 14px;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.actions button,.actions .btn{margin:0}
+.phone-tip{margin-top:10px}
+#saved.warn{color:#ffb27a}
+}
+</style>
+<script>
+(function weekAndSafety(){
+  const todayISO=()=>new Date().toLocaleDateString('sv-SE');
+  const dayDiff=(a,b)=>Math.round((Date.parse(b+'T12:00Z')-Date.parse(a+'T12:00Z'))/864e5);
+  // ---- Backups: the plan only lives in this browser, and some browsers (Safari/iPhone) clear it after ~7 days unused.
+  let asked=false;
+  function persist(){if(asked)return;asked=true;try{navigator.storage?.persist?.()}catch{}}
+  const nudge=document.createElement('div');nudge.className='backup-nudge';nudge.setAttribute('role','status');
+  $('thisWeek').before(nudge);
+  function backupAge(){return state.lastBackup?dayDiff(state.lastBackup,todayISO()):Infinity}
+  function updateNudge(){
+    const age=backupAge(),due=age>=7&&!!state.name.trim();
+    nudge.hidden=!due;
+    if(due)nudge.innerHTML='<span>'+(age===Infinity?'You haven’t backed up this plan yet.':'Last backup was '+age+' days ago.')+' It only lives in this browser, and some browsers clear it if you don’t visit for a week.</span><button type="button">Back up now</button>';
+    nudge.querySelector('button')?.addEventListener('click',()=>$('backup').click());
+    const el=$('saved');if(!el.textContent.startsWith('Storage')){el.textContent=due?'Saved here · back up soon':state.lastBackup?'Saved · backed up '+format(state.lastBackup):'Saved on this device';el.classList.toggle('warn',due)}
+  }
+  const baseSave=save;
+  save=function(){baseSave();persist();updateNudge()};
+  const baseBackup=$('backup').onclick;
+  $('backup').onclick=()=>{state.lastBackup=todayISO();save();baseBackup()};
+  // ---- This week: overdue + next 7 days across all four releases; before the campaign starts, the next few missions.
+  const box=$('thisWeek');
+  function weekRender(){
+    const today=todayISO(),items=[];
+    state.songs.forEach((s,qi)=>events(qi).forEach(e=>{const st=s.tasks[e.id]?.status||'To do';if(st!=='Done')items.push({qi,e,st,d:dayDiff(today,e.date),song:s})}));
+    items.sort((a,b)=>a.e.date.localeCompare(b.e.date)||a.qi-b.qi);
+    const overdue=items.filter(x=>x.d<0),week=items.filter(x=>x.d>=0&&x.d<=7);
+    let title,sub,list;
+    if(overdue.length||week.length){title='This week';sub=(overdue.length?overdue.length+' overdue · ':'')+week.length+' due in the next 7 days';const od=overdue.slice(0,Math.max(3,8-Math.min(week.length,5)));list=[...od,...week].slice(0,8);if(overdue.length>od.length)sub+=' · '+(overdue.length-od.length)+' more overdue on the board'}
+    else if(items.length){title='Next up';sub='Your first deadline is in '+items[0].d+' day'+(items[0].d===1?'':'s');list=items.slice(0,4)}
+    else{title='All missions done';sub='Every task across your four releases is complete.';list=[]}
+    box.innerHTML='<div class="week-head"><h3>'+title+'</h3><span>'+esc(sub)+'</span></div><div class="week-list"></div>';
+    const holder=box.querySelector('.week-list');
+    list.forEach(x=>{
+      const b=document.createElement('button');b.type='button';b.className=x.d<0?'overdue':x.d<=7?'soon':'';
+      const when=x.d<0?(-x.d)+' day'+(x.d===-1?'':'s')+' overdue':x.d===0?'Due today':x.d<=7?'Due in '+x.d+' day'+(x.d===1?'':'s'):format(x.e.date);
+      b.innerHTML='<small></small><span></span><em></em>';
+      b.querySelector('small').textContent=when;b.querySelector('span').textContent=x.e.title;
+      b.querySelector('em').textContent='Q'+(x.qi+1)+' · '+(x.song.title||'Untitled')+(x.st!=='To do'?' · '+x.st:'');
+      b.onclick=ev=>openTaskById(x.qi,x.e.id,ev.detail===0);
+      holder.append(b);
+    });
+  }
+  const prior=render;
+  render=function(){prior();weekRender();updateNudge()};
+  // ---- Calendar export: every unfinished mission as an all-day event with a reminder the morning before.
+  function icsText(v){return String(v).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+  function fold(line){const out=[];let cur='';for(const ch of line){if(new TextEncoder().encode(cur+ch).length>73){out.push(cur);cur=' '+ch}else cur+=ch}out.push(cur);return out.join('\r\n')}
+  function buildICS(){
+    const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dr. Ozi Mentorship//Release Season 2027//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+icsText((state.name||'Artist')+' · Release Season 2027')];
+    let count=0;
+    state.songs.forEach((s,qi)=>events(qi).forEach(e=>{
+      const st=s.tasks[e.id]?.status||'To do';if(st==='Done')return;count++;
+      const d=e.date.replace(/-/g,''),next=day(e.date,1).replace(/-/g,'');
+      lines.push('BEGIN:VEVENT','UID:'+qi+'-'+e.id+'-'+s.date+'@release-season-2027.drozi','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+next,
+        'SUMMARY:'+icsText('Q'+(qi+1)+' '+(s.title||'Untitled')+' · '+e.title),'DESCRIPTION:'+icsText(e.how+(st!=='To do'?'\nStatus: '+st:'')+'\nRelease day: '+format(s.date)),
+        'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(e.title),'TRIGGER:-PT15H','END:VALARM','END:VEVENT');
+    }));
+    lines.push('END:VCALENDAR');
+    return {text:lines.map(fold).join('\r\n')+'\r\n',count};
+  }
+  window.buildICS=buildICS;
+  $('ics').onclick=()=>{
+    const {text,count}=buildICS();
+    const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'})),a=document.createElement('a');
+    a.href=url;a.download=(state.name||'Artist').replace(/[^\w -]/g,'')+' - Release Season 2027.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    const r=$('reward');r.innerHTML='<small>CALENDAR FILE READY</small><strong>'+count+' deadlines · open the file to add them</strong>';r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
+  };
+  updateNudge();if(!$('result').hidden)render();
+})();
+</script>
+
+<style>
+@media screen{
+/* Primary actions in the lime accent so the next step is always obvious. */
+.hero .btn,.stage-nav .next,#reveal,#pdf{background:#b6ff4d!important;color:#0f1008!important;border-color:#b6ff4d!important;box-shadow:0 0 28px #b6ff4d33!important}
+.hero .btn:hover,.stage-nav .next:hover,#reveal:hover,#pdf:hover{background:#c8ff74!important}
+.stage-nav .back{background:transparent!important;box-shadow:none!important}
+.actions button,.actions .btn{background:#211e2c;color:#ece7f5;border:1px solid #4a405c;box-shadow:none;padding:12px 18px;border-radius:8px;font-size:14px}
+.restore-btn{position:relative;cursor:pointer}
+.restore-btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.restore-btn:focus-within{outline:3px solid #fe397b;outline-offset:3px}
+#name:focus{outline:none;border-bottom:2px solid #b6ff4d}
+#records .stage-status{display:block}
+}
+</style>
+<style>
+/* Mentor report: dark, branded print layout that matches the planner. */
+#report{display:none}
+@media print{
+  @page{size:letter;margin:0}
+  html,body{background:#0b0b10!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,main,footer,.line,#motion,#reward,#hud,.task-hint,#detail{display:none!important}
+  #report{display:block;color:#eeeef4;font:9.5pt/1.4 Inter,"Segoe UI",Arial,sans-serif;background:#0b0b10}
+  #report .pg{position:relative;padding:12mm 14mm 11mm;-webkit-box-decoration-break:clone;box-decoration-break:clone;break-after:page;background:#0b0b10;min-height:279mm;box-sizing:border-box}
+  #report .pg:last-child{break-after:auto}
+  #report .pg:before{content:'';position:absolute;inset:0 0 auto 0;height:2.2mm;background:linear-gradient(90deg,#b6ff4d,#a98cdd 55%,#48d6d0)}
+  #report .tag{display:block;font:700 7.5pt/1.3 Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#a98cdd;margin:0 0 3mm}
+  #report h1{font-size:40pt;line-height:.95;letter-spacing:-.05em;margin:0 0 3mm;color:#fff;font-weight:800}
+  #report h2{font-size:22pt;line-height:1;letter-spacing:-.04em;margin:0 0 2mm;color:#fff;font-weight:800}
+  #report h3{font-size:11pt;margin:0 0 2.5mm;color:#fff;letter-spacing:-.01em}
+  #report p{margin:0 0 2mm;color:#c4c1d0}
+  #report .muted{color:#8f8b9e}
+  #report .lime{color:#b6ff4d}
+  #report .card{background:#15141d;border:1px solid #2b2838;border-radius:3mm;padding:4mm 4.5mm;break-inside:avoid}
+  #report .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:7mm 0}
+  #report .stat b{display:block;font-size:20pt;color:#fff;letter-spacing:-.03em}
+  #report .stat span{font:700 7pt/1.2 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8f8b9e}
+  #report .releases{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+  #report .rel{display:grid;grid-template-columns:24mm 1fr;gap:4mm;align-items:center}
+  #report .art{width:24mm;height:24mm;border-radius:2mm;object-fit:cover;background:linear-gradient(135deg,#2a2337,#14131c);border:1px solid #ffffff22;display:block}
+  #report .bar{height:2mm;border-radius:2mm;background:#2a2735;overflow:hidden;margin-top:2mm}
+  #report .bar i{display:block;height:100%;background:#b6ff4d}
+  #report .two{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+  #report .help{border-color:#ff9f5a66;background:#1d1712}
+  #report .help h3{color:#ffbf86}
+  #report ul{margin:0;padding-left:4mm}#report li{margin:0 0 1.5mm;color:#d6d1df}
+  #report .relhead{display:grid;grid-template-columns:1fr 34mm;gap:6mm;align-items:start;margin-bottom:5mm}
+  #report .relhead .art{width:30mm;height:30mm}
+  #report .relhead{grid-template-columns:1fr 66mm 30mm;gap:4mm;margin-bottom:3mm}
+  #report .mini{padding:2.5mm 3mm}#report .mini .counts{grid-template-columns:repeat(4,1fr);gap:1.2mm;margin:0}#report .mini .counts div{padding:1.2mm 1.5mm}#report .mini .counts b{font-size:9pt}
+  #report .meta{display:flex;flex-wrap:wrap;gap:1mm 4mm;font:700 6.8pt/1.3 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a4a0b4;margin:2mm 0 3mm}
+  #report .meta b{color:#b6ff4d;font-weight:700}
+  #report table{width:100%;border-collapse:separate;border-spacing:0 .6mm}
+  #report thead td{font:700 6.8pt/1 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7f7a90;padding:0 2.5mm 1mm}
+  #report tbody td{background:#15141d;padding:.8mm 2.5mm;vertical-align:top;border-top:1px solid #23212d;border-bottom:1px solid #23212d}
+  #report tbody td:first-child{border-left:1px solid #23212d;border-radius:2mm 0 0 2mm;white-space:nowrap;color:#a98cdd;font:700 7.5pt/1.4 Consolas,monospace}
+  #report tbody td:last-child{border-right:1px solid #23212d;border-radius:0 2mm 2mm 0}
+  #report tr{break-inside:avoid}
+  #report td b{color:#fff}
+  #report td small{display:block;color:#8f8b9e;font-size:7.3pt;line-height:1.3;margin-top:.3mm}
+  #report .chip{display:inline-block;white-space:nowrap;font:700 6.5pt/1 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding:.9mm 2mm;border-radius:5mm;border:1px solid currentColor}
+  #report .chip.todo{color:#9d98b0}#report .chip.prog{color:#e7b27f}#report .chip.help{color:#ff9f5a;background:#ff9f5a1f}#report .chip.done{color:#0b0b10;background:#b6ff4d;border-color:#b6ff4d}
+  #report tr.isdone td b{color:#c9f59a}
+  #report .counts{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin-top:2mm}
+  #report .counts div{background:#15141d;border:1px solid #23212d;border-radius:2mm;padding:2mm}
+  #report .counts span{display:block;font:700 6.5pt/1.2 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7f7a90}
+  #report .counts b{font-size:11pt;color:#fff}
+  #report .foot{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;font:700 6.5pt/1 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#5f5b70}
+  #report .note{font-size:7.5pt;color:#7f7a90;margin-top:4mm}
+}
+</style>
+<script>
+(function mentorReport(){
+  const postIds=new Set(['one','cryptic','art','teaser','choice','youtube','out','alt','process','recap']);
+  const chipClass={'To do':'todo','In progress':'prog','Need help':'help','Done':'done'};
+  const money=n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2);
+  const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+  const artImg=s=>s.art?'<img class="art" alt="" src="'+esc(s.art)+'">':'<div class="art"></div>';
+  function stats(i){const rows=events(i),t=state.songs[i].tasks;const done=rows.filter(e=>t[e.id]?.status==='Done').length;return {rows,done,pct:Math.round(100*done/rows.length),help:rows.filter(e=>t[e.id]?.status==='Need help')}}
+  function foot(page){return '<div class="foot"><span>Dr. Ozi Mentorship · Release Season 2027</span><span>'+esc(state.name||'Artist')+' · '+page+'</span></div>'}
+  report=function(){
+    const root=$('report');root.innerHTML='';
+    const all=state.songs.map((s,i)=>stats(i));
+    const total=all.reduce((a,s)=>a+s.rows.length,0),done=all.reduce((a,s)=>a+s.done,0),help=all.flatMap((s,i)=>s.help.map(e=>({i,e})));
+    const today=new Date().toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+    // Page 1: cover + year at a glance
+    const cover=el('section','pg');
+    cover.innerHTML='<span class="tag">Mentor report · prepared '+esc(today)+'</span><h1>'+esc(state.name||'Artist')+'</h1><p class="muted">Release Season 2027'+(state.email?' · '+esc(state.email):'')+'</p>'+
+      '<div class="stats">'+[[done+' / '+total,'Missions done'],[Math.round(100*done/total)+'%','Year complete'],[help.length,'Need help'],[state.songs.filter(s=>s.title.trim()).length+' / 4','Songs queued']].map(([b,s])=>'<div class="card stat"><b>'+esc(b)+'</b><span>'+s+'</span></div>').join('')+'</div>'+
+      '<span class="tag">Year at a glance</span><div class="releases">'+state.songs.map((s,i)=>'<div class="card rel">'+artImg(s)+'<div><span class="tag" style="margin:0 0 1mm">Q'+(i+1)+'</span><h3>'+esc(s.title||'Untitled')+'</h3><p style="margin:0">Release <b class="lime">'+format(s.date)+'</b></p><p class="muted" style="margin:0">Master + art due '+format(day(s.date,-28))+'</p><div class="bar"><i style="width:'+all[i].pct+'%"></i></div><p class="muted" style="margin:1mm 0 0;font-size:7.5pt">'+all[i].done+' of '+all[i].rows.length+' missions · '+all[i].pct+'%</p></div></div>').join('')+'</div>'+foot('01');
+    root.append(cover);
+    // Page 2: what the mentor should look at first
+    const brief=el('section','pg');
+    brief.innerHTML='<span class="tag">For your mentor</span><h2>Where I need help</h2>'+
+      '<div class="card help" style="margin-top:4mm"><h3>Flagged missions</h3>'+(help.length?'<ul>'+help.map(({i,e})=>'<li><b>Q'+(i+1)+' · '+esc(e.title)+'</b> <span class="muted">(due '+format(e.date)+')</span><br>'+esc(state.songs[i].tasks[e.id].note||'Discuss at lesson')+'</li>').join('')+'</ul>':'<p>No missions flagged yet.</p>')+'</div>'+
+      '<div class="two"><div class="card"><h3>Artist bio</h3><p>'+esc(state.bioDraft||'Draft pending')+'</p><p class="muted">Status: '+esc(state.bio)+'</p></div>'+
+      '<div class="card"><h3>Setup</h3><p><span class="muted">Accounts</span><br>'+esc(state.platforms.join(', ')||'None selected')+'</p><p><span class="muted">Focus channel</span><br>'+esc(state.focus)+'</p><p><span class="muted">Social planner</span><br>'+esc(state.planner)+'</p><p><span class="muted">Distributor</span><br>'+esc(state.dist||'Undecided')+'</p><p><span class="muted">Photos ready</span><br>'+esc(state.photos.join(', ')||'None yet')+'</p><p><span class="muted">Filming</span><br>'+esc(state.films)+'</p></div></div>'+
+      '<div class="card" style="margin-top:4mm"><h3>Meta Ads plans · Facebook + Instagram</h3><table><thead><tr><td>Release</td><td>Plan</td><td>Total</td></tr></thead><tbody>'+state.songs.map((s,i)=>{const b=s.budget||{daily:0,days:14};return '<tr><td>Q'+(i+1)+'</td><td><b>'+esc(s.title||'Untitled')+'</b><small>CAD '+money(b.daily)+'/day × '+b.days+' days from '+format(s.date)+'</small></td><td><b>CAD '+money(b.daily*b.days)+'</b></td></tr>'}).join('')+'</tbody></table></div>'+
+      '<p class="note">Rule: every video opens with your artist name. Follower numbers in this report are actual counts entered by the artist. Social media growth has ups and downs and results are not guaranteed.</p>'+foot('02');
+    root.append(brief);
+    // One page per release
+    state.songs.forEach((s,i)=>{
+      const st=all[i],pg=el('section','pg');
+      const counts=Object.entries(s.counts||{}).filter(([k,a])=>Array.isArray(a)&&a.some(Number.isFinite));
+      const pick=counts.find(([k])=>k===state.focus)||counts[0];
+      const results='<div class="card mini"><span class="tag" style="margin:0 0 1.5mm">Followers (actual)'+(pick?' · '+esc(pick[0]):'')+'</span>'+(pick?'<div class="counts">'+['Start','Release','+7d','+28d'].map((l,j)=>'<div><span>'+l+'</span><b>'+(Number.isFinite(pick[1][j])?pick[1][j]:'—')+'</b></div>').join('')+'</div>':'<p class="muted" style="margin:0">Awaiting measurements</p>')+'<span class="tag" style="margin:2.5mm 0 .8mm">Next time I would…</span><p style="margin:0;font-size:8pt">'+esc(s.lesson||'—')+'</p></div>';
+      pg.innerHTML='<div class="relhead"><div><span class="tag">Q'+(i+1)+' release</span><h2>'+esc(s.title||'Untitled')+'</h2><div class="meta"><span>Release <b>'+format(s.date)+'</b></span><span>Master + cover due <b>'+format(day(s.date,-28))+'</b></span><span>Visuals <b>'+esc(s.owner||'—')+'</b></span></div>'+(s.link?'<p class="muted" style="font-size:8pt">'+esc(s.link)+'</p>':'')+'<div class="bar"><i style="width:'+st.pct+'%"></i></div><p class="muted" style="margin-top:1mm;font-size:7.5pt">'+st.done+' of '+st.rows.length+' missions done · '+st.pct+'%</p></div>'+results+artImg(s)+'</div>'+
+        '<table><thead><tr><td>Due</td><td>Mission</td><td>Status</td></tr></thead><tbody>'+st.rows.map(e=>{const t=s.tasks[e.id]||{},status=t.status||'To do';const extra=[t.note,status==='Done'&&t.completedAt?'Completed '+format(t.completedAt):'',postIds.has(e.id)&&t.channels?.length?'Posted on '+t.channels.join(', '):''].filter(Boolean).join(' · ');return '<tr class="'+(status==='Done'?'isdone':'')+'"><td>'+format(e.date).replace(', 2027','')+'</td><td><b>'+esc(e.title)+'</b>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</td><td><span class="chip '+chipClass[status]+'">'+esc(status)+'</span></td></tr>'}).join('')+'</tbody></table>'+
+        foot(String(i+3).padStart(2,'0'));
+      root.append(pg);
+    });
+  };
+  onbeforeprint=report;
+})();
+</script>
+</html>
