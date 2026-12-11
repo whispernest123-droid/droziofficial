@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ableton Drill Master · Dr. Ozi · Hive Mind Arcade</title>
+<meta name="description" content="Learn Ableton Live shortcuts with a drill sergeant. Training, Reps and a timed Final Drill. Free, no account.">
+<meta property="og:title" content="Ableton Drill Master · Dr. Ozi">
+<meta property="og:description" content="Learn Ableton Live shortcuts with a drill sergeant. Free in the Hive Mind Arcade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.droziofficial.com/drillmaster/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='17' r='11' fill='%230d1a0f'/%3E%3Ccircle cx='12' cy='16' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='16' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#000;--sludge:#0d1a0f;--slime:#4AA68D;--fire:#FF8500;--blood:#FF3838;--pure:#fff;
+  --cyan:#00E5FF;--gold:#FFD447;--purple:#B07FFF;--amber:#FFB020;
+  --font-d:'Oswald',sans-serif;--font-m:'JetBrains Mono',monospace;
+  --panel:#0b120d;--panel2:#111a14;--line:rgba(255,255,255,.09);--dim:#7c968b;
+  --mod-ctrl:#00E5FF;--mod-alt:#B07FFF;--mod-shift:#FFD447;--mod-key:#4AA68D;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:#000;color:#fff;font-family:var(--font-d);overflow:hidden;}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+.hidden{display:none!important;}
+
+/* ═══ atmosphere (shared with the Arcade) ═══ */
+.atmos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.atmos-void{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 120%,rgba(74,166,141,.10),transparent 55%),radial-gradient(90% 60% at 50% -10%,rgba(20,40,30,.5),transparent 60%),linear-gradient(to bottom,#060a07 0%,#04070500 30%,#03060420 70%,#070d09 100%);}
+.atmos-fog{position:absolute;left:-30%;right:-30%;height:60%;background:radial-gradient(ellipse 60% 100% at 30% 50%,rgba(120,150,135,.10),transparent 70%),radial-gradient(ellipse 50% 100% at 70% 50%,rgba(90,120,105,.09),transparent 70%);}
+.atmos-fog.f1{top:10%;animation:fogDrift1 46s linear infinite;}
+.atmos-fog.f2{top:45%;animation:fogDrift2 62s linear infinite;opacity:.85;}
+@keyframes fogDrift1{0%{transform:translateX(-6%)}50%{transform:translateX(6%)}100%{transform:translateX(-6%)}}
+@keyframes fogDrift2{0%{transform:translateX(5%)}50%{transform:translateX(-5%)}100%{transform:translateX(5%)}}
+.atmos-grain{position:fixed;inset:-50%;opacity:.06;mix-blend-mode:overlay;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift 4s steps(2) infinite;}
+@keyframes grainShift{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-2%)}100%{transform:translate(0,0)}}
+.mote{position:fixed;border-radius:50%;background:rgba(180,210,195,.5);pointer-events:none;box-shadow:0 0 6px rgba(150,200,175,.4);z-index:1;}
+@keyframes moteFloat{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(var(--mx),var(--my));opacity:0}}
+body.playing .atmos,body.playing .atmos-grain{opacity:.3;}
+
+/* ═══ app frame ═══ */
+#app{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;}
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.55);backdrop-filter:blur(4px);min-height:46px;flex-wrap:wrap;}
+.topbar .brand{font-family:var(--font-m);font-size:10px;letter-spacing:.28em;color:var(--slime);text-transform:uppercase;white-space:nowrap;}
+.topbar .brand b{color:#9fc0b2;font-weight:500}
+.topbar .crumb{font-family:var(--font-m);font-size:11px;color:#c9dcd3;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar .modebadge{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;padding:3px 8px;border-radius:20px;border:1px solid var(--slime);color:var(--slime);text-transform:uppercase;}
+.topbar .modebadge.final{border-color:var(--fire);color:var(--fire)}
+.topbar .modebadge.reps{border-color:var(--cyan);color:var(--cyan)}
+.spacer{flex:1}
+.tbtn{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#cfe1d9;transition:border-color .15s,background .15s;white-space:nowrap;}
+.tbtn:hover{border-color:var(--slime);background:rgba(74,166,141,.12);}
+.tbtn.danger:hover{border-color:var(--blood);background:rgba(255,56,56,.12);}
+.tbtn.icon{padding:6px 8px;}
+.plat{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:20px;overflow:hidden;}
+.plat button{font-family:var(--font-m);font-size:10px;letter-spacing:.16em;padding:5px 11px;color:#89a398;}
+.plat button.on{background:var(--slime);color:#04120c;font-weight:700;}
+.plat.locked{opacity:.45;cursor:not-allowed;}
+.plat.locked button{pointer-events:none;}
+
+/* fullscreen warning banner */
+.fswarn{margin:0 auto;max-width:980px;width:calc(100% - 28px);border:1px solid rgba(255,133,0,.55);background:linear-gradient(90deg,rgba(255,133,0,.14),rgba(13,26,15,.9));border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start;}
+.fswarn .t{font-family:var(--font-d);font-weight:700;letter-spacing:.08em;color:var(--fire);font-size:15px;white-space:nowrap;}
+.fswarn .d{font-family:var(--font-m);font-size:11px;line-height:1.5;color:#e9d9c6;}
+.fswarn .d .b2{color:#b7a48f;display:block;margin-top:3px;}
+
+/* ═══ screens ═══ */
+.screen{flex:1;min-height:0;display:none;overflow:auto;}
+.screen.active{display:flex;flex-direction:column;}
+.center{align-items:center;}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:18px 14px 40px;display:flex;flex-direction:column;gap:16px;}
+
+/* title */
+.title-hero{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px;}
+.char{filter:drop-shadow(0 0 22px rgba(74,166,141,.4));}
+h1{font-weight:700;font-size:clamp(34px,7vw,64px);line-height:.92;letter-spacing:.03em;text-transform:uppercase;text-align:center;text-shadow:0 0 26px rgba(74,166,141,.28);}
+h1 .fire{color:var(--fire)}
+.sub{font-family:var(--font-m);font-size:11px;letter-spacing:.3em;color:#8fb3a5;text-transform:uppercase;text-align:center;}
+.proto{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;color:var(--gold);border:1px dashed rgba(255,212,71,.5);padding:4px 10px;border-radius:4px;}
+.statrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.stat{min-width:110px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.4);text-align:center;}
+.stat .v{font-size:22px;font-weight:700;}
+.stat .l{font-family:var(--font-m);font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-top:2px;}
+.xpwrap{width:min(420px,90vw);}
+.xpwrap .bar{height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;}
+.xpwrap .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--slime),var(--cyan));border-radius:6px;transition:width .6s;}
+.xpwrap .lbl{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:10px;color:#7c968b;margin-top:5px;letter-spacing:.1em;}
+.rankname{font-family:var(--font-d);font-weight:700;letter-spacing:.14em;font-size:15px;}
+.bigbtn{font-family:var(--font-d);font-weight:700;font-size:20px;letter-spacing:.1em;text-transform:uppercase;padding:14px 30px;border-radius:10px;background:var(--slime);color:#04120c;box-shadow:0 0 24px rgba(74,166,141,.35);transition:transform .12s,box-shadow .2s;}
+.bigbtn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(74,166,141,.55);}
+.bigbtn.fire{background:var(--fire);box-shadow:0 0 24px rgba(255,133,0,.35);}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.foot{font-family:var(--font-m);font-size:9px;letter-spacing:.22em;color:#5d7a6d;text-transform:uppercase;text-align:center;line-height:1.8;}
+
+/* hub */
+.hubhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.hubhead h2{font-size:30px;letter-spacing:.05em;text-transform:uppercase;}
+.hubhead .s{font-family:var(--font-m);font-size:11px;color:var(--dim);letter-spacing:.1em;}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;}
+.lcard{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;background:linear-gradient(135deg,rgba(74,166,141,.06),rgba(0,0,0,.35));display:flex;flex-direction:column;gap:10px;}
+.lcard.combo{background:linear-gradient(135deg,rgba(255,133,0,.08),rgba(0,0,0,.35));border-color:rgba(255,133,0,.3);}
+.lcard .lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.lcard .lt .n{font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.lcard .lt .k{font-family:var(--font-m);font-size:10px;color:var(--dim);letter-spacing:.14em;}
+.alist{display:flex;flex-direction:column;gap:5px;}
+.arow{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:11px;color:#cfe1d9;}
+.arow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mdots{display:flex;gap:2px;}
+.mdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.12);}
+.mdots i.on{background:var(--slime);box-shadow:0 0 4px var(--slime);}
+.mdots i.on.l3{background:var(--gold);box-shadow:0 0 4px var(--gold);}
+.lmodes{display:flex;gap:6px;}
+.lmodes button{flex:1;font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 4px;border-radius:7px;border:1px solid rgba(255,255,255,.16);}
+.lmodes button:hover:not(:disabled){border-color:var(--slime);background:rgba(74,166,141,.12);}
+.lmodes button.done{border-color:var(--slime);color:var(--slime);}
+.lmodes button:disabled{opacity:.35;cursor:not-allowed;}
+.lmodes button.fin{border-color:rgba(255,133,0,.5);color:var(--fire);}
+.prline{font-family:var(--font-m);font-size:10px;color:var(--dim);letter-spacing:.06em;display:flex;justify-content:space-between;}
+.prline b{color:var(--gold);font-weight:500}
+
+/* keycaps */
+.kc{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.kc .plus{font-family:var(--font-m);font-size:11px;color:#6e8a7e;}
+.cap{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:5px;font-family:var(--font-m);font-size:11px;font-weight:700;color:#e8f3ee;background:linear-gradient(#1c2822,#121a16);border:1px solid rgba(255,255,255,.18);border-bottom-width:3px;box-shadow:0 1px 0 rgba(0,0,0,.6);transition:transform .08s,box-shadow .12s,background .12s;white-space:nowrap;}
+.cap.mod-ctrl{border-color:rgba(0,229,255,.55);color:#bff6ff}
+.cap.mod-alt{border-color:rgba(176,127,255,.6);color:#e2d1ff}
+.cap.mod-shift{border-color:rgba(255,212,71,.55);color:#fff0b8}
+.cap.mod-meta{border-color:rgba(0,229,255,.55);color:#bff6ff}
+.cap.lit{transform:translateY(2px);border-bottom-width:1px;box-shadow:0 0 14px var(--glow,rgba(74,166,141,.8));background:linear-gradient(#24443a,#18302a);}
+.cap.mod-ctrl.lit,.cap.mod-meta.lit{--glow:rgba(0,229,255,.8)}
+.cap.mod-alt.lit{--glow:rgba(176,127,255,.85)}
+.cap.mod-shift.lit{--glow:rgba(255,212,71,.85)}
+.cap.big{min-width:38px;height:38px;font-size:14px;border-radius:7px;}
+.cap.hidden-key{color:transparent;background:repeating-linear-gradient(45deg,#1a231f,#1a231f 4px,#141c18 4px,#141c18 8px);}
+.cap.hidden-key::after{content:'?';color:#6e8a7e;position:absolute;}
+.cap.clickable{cursor:pointer;border-color:var(--fire);box-shadow:0 0 10px rgba(255,133,0,.4);}
+.mouseglyph{font-family:var(--font-m);font-size:11px;color:#cfe1d9;border:1px dashed rgba(255,255,255,.3);border-radius:5px;padding:3px 7px;}
+
+/* ═══ play screen ═══ */
+#play{overflow:hidden;}
+.orders{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(13,26,15,.95),rgba(0,0,0,.7));min-height:74px;}
+.sarge{flex:0 0 auto;}
+.orders .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.orders .task{font-size:21px;font-weight:600;letter-spacing:.02em;line-height:1.15;}
+.orders .say{font-family:var(--font-m);font-size:11px;color:#9fc0b2;line-height:1.45;}
+.orders .hintrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:26px;}
+.orders .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:300px;}
+.hud{display:flex;align-items:center;gap:16px;padding:6px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.6);font-family:var(--font-m);font-size:11px;color:#a9c3b8;flex-wrap:wrap;}
+.hud b{color:#fff;font-weight:700;font-size:15px;font-family:var(--font-d);letter-spacing:.04em;}
+.hud .timer{flex:1;min-width:140px;height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.hud .timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--fire),var(--gold));transition:width .2s linear;}
+.hud .timer.low>i{background:var(--blood);}
+
+/* hype meter (Dr. Ozi Hype Meter logic) */
+.hype{--lamp:#eaf0f0;--lamp-a55:rgba(234,240,240,.55);--lamp-a30:rgba(234,240,240,.3);--fill:0%;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 10px;border-radius:999px;background:rgba(4,6,5,.92);box-shadow:0 0 0 1px rgba(255,255,255,.07);min-width:250px;}
+.hype .mult{display:inline-block;font:700 22px/1 var(--font-d);color:var(--pure);min-width:44px;text-align:right;font-variant-numeric:tabular-nums;}
+.hype .mult.bump{animation:number-breach .58s cubic-bezier(.2,.8,.2,1);}
+.hype .track{flex:1;position:relative;height:8px;border-radius:5px;min-width:110px;background:linear-gradient(180deg,rgba(5,7,8,.9),rgba(62,69,69,.7) 43%,rgba(8,10,11,.94));box-shadow:inset 0 0 0 1px rgba(211,222,220,.22),0 0 2px #000;}
+.hype .halo{position:absolute;z-index:0;top:50%;left:var(--fill);width:90px;height:50px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(250,253,252,.22) 0%,var(--lamp-a30) 32%,transparent 74%);filter:blur(12px);opacity:var(--halo,0);pointer-events:none;transition:opacity .3s;}
+.hype .fill{position:absolute;z-index:1;left:1px;top:1px;height:6px;width:max(0px,calc(var(--fill) - 2px));border-radius:5px;background:linear-gradient(180deg,var(--lamp),#faffff 49%,var(--lamp));box-shadow:0 0 4px 1px rgba(237,246,244,.7),0 0 14px 4px var(--lamp-a55),0 0 34px 10px var(--lamp-a30);transition:width .25s ease-out;}
+.hype .lab{font:700 9px/1 var(--font-m);letter-spacing:.22em;color:rgba(255,255,255,.55);white-space:nowrap;}
+.hype.tier-1 .fill{animation:flicker-1 5.8s steps(1,end) infinite;}
+.hype.tier-2 .fill{animation:flicker-2 4.7s steps(1,end) infinite;}
+.hype.tier-3 .fill{animation:flicker-3 3.6s steps(1,end) infinite;}
+.hype.tier-4 .fill{animation:flicker-4 2.7s steps(1,end) infinite;}
+.hype.tier-5 .fill{animation:flicker-5 1.9s steps(1,end) infinite;}
+.hype.level-up .fill{animation:level-charge .82s ease-out;}
+.hype.hit{animation:meter-hit .28s steps(2,end);}
+.hype.heavy{animation:heavy-hit .48s steps(2,end);}
+.hype.empty .fill{visibility:hidden;}
+.hype.cooling .fill{transition:width .6s ease-in;filter:saturate(.3) brightness(.6);}
+@keyframes meter-hit{0%,100%{translate:0 0}25%{translate:2px -1px}55%{translate:-1px 1px}}
+@keyframes heavy-hit{0%,100%{translate:0 0}18%{translate:-2px 1px}36%{translate:2px -1px}55%{translate:-1px -1px}78%{translate:1px 0}}
+@keyframes number-breach{0%{transform:scale(1.22)}40%{transform:scale(.97)}100%{transform:none}}
+@keyframes level-charge{0%{filter:brightness(2.4)}100%{filter:brightness(1)}}
+@keyframes flicker-1{0%,68%,73%,100%{opacity:1;filter:brightness(1)}69%{opacity:.22;filter:brightness(.25)}71%{opacity:.82;filter:brightness(.85)}72%{opacity:.48;filter:brightness(.5)}}
+@keyframes flicker-2{0%,52%,56%,100%{opacity:1;filter:brightness(1)}53%{opacity:.12;filter:brightness(.15)}54%{opacity:.9;filter:brightness(1.1)}55%{opacity:.4;filter:brightness(.45)}}
+@keyframes flicker-3{0%,36%,39%,45%,49%,100%{opacity:1;filter:brightness(1)}37%{opacity:.05;filter:brightness(.08)}38%{opacity:.96;filter:brightness(1.2)}46%{opacity:.18;filter:brightness(.2)}48%{opacity:.8;filter:brightness(.8)}}
+@keyframes flicker-4{0%,24%,27%,40%,44%,100%{opacity:1;filter:brightness(1)}25%{opacity:.04;filter:brightness(.06)}26%{opacity:.92;filter:brightness(1.25)}41%{opacity:.1;filter:brightness(.12)}43%{opacity:.85;filter:brightness(.9)}}
+@keyframes flicker-5{0%,18%,21%,27%,31%,38%,43%,100%{opacity:1;filter:brightness(1)}19%{opacity:.02;filter:brightness(.03)}20%{opacity:.95;filter:brightness(1.3)}28%{opacity:.06;filter:brightness(.08)}30%{opacity:.8;filter:brightness(.9)}39%{opacity:.1;filter:brightness(.1)}41%{opacity:.9;filter:brightness(1.1)}}
+
+/* DAW */
+.dawwrap{flex:1;min-height:0;position:relative;padding:10px 14px 0;display:flex;flex-direction:column;}
+#daw{position:relative;flex:1;min-height:240px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0a0f0c;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;}
+#daw.ghost{box-shadow:inset 0 0 0 2px rgba(255,56,56,.7);}
+#daw.ghost .lanes{filter:sepia(.6) hue-rotate(-40deg) saturate(2.2) brightness(.9);}
+#daw.shake{animation:shake .22s steps(2,end);}
+@keyframes shake{0%,100%{transform:none}25%{transform:translate(4px,-1px)}50%{transform:translate(-4px,1px)}75%{transform:translate(2px,0)}}
+.ctrlbar{display:flex;align-items:center;gap:14px;height:34px;padding:0 10px;border-bottom:1px solid var(--line);background:#0e1611;font-family:var(--font-m);font-size:11px;color:#9fbfb2;}
+.ctrlbar .tp{display:flex;gap:6px;}
+.ctrlbar .tp i{width:20px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;}
+.ctrlbar .tp i.on{background:var(--slime);color:#02110b;border-color:var(--slime);}
+.ctrlbar .pill{padding:2px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);}
+.ctrlbar .pill.on{border-color:var(--gold);color:var(--gold);}
+.ctrlbar .sim{margin-left:auto;font-size:9px;letter-spacing:.16em;color:#6e8a7e;text-transform:uppercase;}
+.arr{flex:1;min-height:0;display:flex;}
+.hdrcol{width:168px;flex:0 0 168px;border-right:1px solid var(--line);display:flex;flex-direction:column;background:#0c130f;}
+.hdrcol .rs{height:26px;border-bottom:1px solid var(--line);font-family:var(--font-m);font-size:9px;letter-spacing:.16em;color:#6e8a7e;display:flex;align-items:center;padding-left:10px;}
+#hdrs{flex:1;overflow:hidden;}
+.thdr{position:relative;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 8px;cursor:pointer;transition:background .15s,box-shadow .2s;overflow:hidden;}
+.thdr .sw{width:6px;align-self:stretch;margin:4px 0;border-radius:2px;}
+.thdr .nm{font-family:var(--font-m);font-size:11px;color:#dce9e3;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.thdr .ty{font-family:var(--font-m);font-size:8px;color:#6e8a7e;letter-spacing:.14em;}
+.thdr .mx{width:34px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;}
+.thdr .mx i{position:absolute;left:0;top:0;bottom:0;width:70%;background:var(--slime);opacity:.6;}
+.thdr.sel{background:rgba(74,166,141,.16);}
+.thdr.titlefocus{box-shadow:inset 0 0 0 2px var(--cyan);background:rgba(0,229,255,.12);}
+.thdr.folded .ty,.thdr.folded .mx{display:none;}
+#daw.mixerfocus .thdr .mx{height:10px;box-shadow:0 0 0 1px var(--cyan),0 0 10px rgba(0,229,255,.5);}
+#daw.mixerfocus .hdrcol .rs{color:var(--cyan);}
+.lanecol{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;}
+.ruler{height:26px;border-bottom:1px solid var(--line);position:relative;background:#0d1511;overflow:hidden;}
+.ruler .bar{position:absolute;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.14);font-family:var(--font-m);font-size:9px;color:#7c968b;padding:2px 0 0 3px;}
+.loopbrace{position:absolute;bottom:2px;height:8px;border-radius:2px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);}
+.loopbrace.on{background:rgba(255,212,71,.55);border-color:var(--gold);box-shadow:0 0 8px rgba(255,212,71,.5);}
+.lanes{flex:1;position:relative;overflow:hidden;}
+.lane{position:relative;border-bottom:1px solid var(--line);background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:var(--beatpx,20px) 100%;}
+.lane.alt{background-color:rgba(255,255,255,.012);}
+.lane .barline{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.11);pointer-events:none;}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--cc) 26%,#0a0f0c);border:1px solid color-mix(in srgb,var(--cc) 70%,#000);transition:box-shadow .15s,opacity .15s;}
+.clip .ct{height:14px;background:color-mix(in srgb,var(--cc) 70%,#000);font-family:var(--font-m);font-size:9px;line-height:14px;padding:0 4px;color:#05100b;white-space:nowrap;overflow:hidden;cursor:grab;font-weight:700;}
+.clip .cb{position:absolute;left:0;right:0;top:14px;bottom:0;cursor:text;}
+.clip .cb svg{position:absolute;inset:0;width:100%;height:100%;}
+.clip.sel{box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.4);}
+.clip.inactive{filter:grayscale(1) brightness(.55);}
+.clip.rev .ct::before{content:'◀ ';}
+.clip .fades{position:absolute;left:0;right:0;top:14px;bottom:0;pointer-events:none;}
+.clip .fh{position:absolute;top:14px;width:8px;height:8px;background:#fff;border-radius:1px;display:none;}
+#daw.fadehandles .clip.audio .fh{display:block;}
+.clip.folded .cb{display:none;}
+.tsel{position:absolute;top:0;bottom:0;background:rgba(0,229,255,.18);border-left:1px solid rgba(0,229,255,.8);border-right:1px solid rgba(0,229,255,.8);pointer-events:none;z-index:3;}
+.tsel-hint{position:absolute;top:0;bottom:0;border:2px dashed var(--cyan);background:rgba(0,229,255,.06);pointer-events:none;z-index:4;animation:hintPulse 1.2s ease-in-out infinite;border-radius:3px;}
+.insert{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none;z-index:5;animation:caret 1s steps(1) infinite;}
+.insert.edge{background:var(--gold);box-shadow:0 0 8px var(--gold);width:3px;animation:none;}
+@keyframes caret{0%,60%{opacity:1}61%,100%{opacity:.25}}
+.playhead{position:absolute;top:0;bottom:0;width:1px;background:var(--fire);box-shadow:0 0 6px var(--fire);pointer-events:none;z-index:6;}
+.playhead.hidden{display:none}
+.target-hi{outline:2px solid var(--cyan)!important;outline-offset:1px;animation:hintPulse 1.2s ease-in-out infinite;}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.0)}50%{box-shadow:0 0 16px 2px rgba(0,229,255,.45)}}
+.pulse-ok{animation:okPulse .5s ease-out;}
+@keyframes okPulse{0%{box-shadow:0 0 0 0 rgba(74,166,141,.9)}100%{box-shadow:0 0 0 14px rgba(74,166,141,0)}}
+.ghostcursor{position:absolute;z-index:30;width:22px;height:22px;pointer-events:none;transition:left .55s cubic-bezier(.3,.8,.3,1),top .55s cubic-bezier(.3,.8,.3,1);display:none;}
+.ghostcursor svg{filter:drop-shadow(0 0 6px var(--cyan));}
+.ghostcursor .gm{position:absolute;left:20px;top:18px;font-family:var(--font-m);font-size:10px;font-weight:700;background:var(--cyan);color:#022;padding:1px 5px;border-radius:3px;white-space:nowrap;}
+.ghostcursor.down svg{transform:scale(.85);}
+.dawcard{position:absolute;z-index:40;right:12px;top:44px;max-width:380px;padding:10px 12px;border-radius:9px;background:rgba(10,5,5,.94);border:1px solid var(--blood);font-family:var(--font-m);font-size:11px;line-height:1.5;color:#f3dcdc;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;}
+.dawcard.show{display:block;animation:fbPop .25s ease-out;}
+.dawcard.amber{border-color:var(--amber);color:#f4e6c8;background:rgba(14,10,2,.94);}
+.dawcard.info{border-color:var(--slime);color:#d9efe6;background:rgba(3,12,8,.94);}
+.dawcard .h{font-family:var(--font-d);font-weight:700;letter-spacing:.08em;font-size:14px;margin-bottom:4px;}
+.dawcard .row{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;}
+@keyframes fbPop{0%{transform:translateY(-6px);opacity:0}100%{transform:none;opacity:1}}
+.resultcard{position:absolute;z-index:35;right:12px;bottom:12px;padding:8px 12px;border-radius:8px;background:rgba(3,12,8,.95);border:1px solid var(--slime);font-family:var(--font-m);font-size:11px;color:#cfe9de;animation:slideIn .3s ease-out;}
+@keyframes slideIn{0%{transform:translateX(30px);opacity:0}100%{transform:none;opacity:1}}
+.floatpts{position:absolute;z-index:45;font-family:var(--font-d);font-weight:700;font-size:20px;color:var(--slime);pointer-events:none;text-shadow:0 0 10px rgba(74,166,141,.7);animation:floatUp 1s ease-out forwards;}
+@keyframes floatUp{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-46px);opacity:0}}
+.stamp{position:absolute;z-index:46;left:50%;top:42%;transform:translate(-50%,-50%);font-family:var(--font-d);font-weight:700;font-size:46px;letter-spacing:.08em;color:var(--slime);text-shadow:0 0 24px rgba(74,166,141,.8);pointer-events:none;animation:stampIn .7s cubic-bezier(.2,1.6,.35,1) forwards;}
+.stamp.gold{color:var(--gold);text-shadow:0 0 24px rgba(255,212,71,.8);}
+.stamp.fire{color:var(--fire);text-shadow:0 0 24px rgba(255,133,0,.8);}
+@keyframes stampIn{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}45%{transform:translate(-50%,-50%) scale(.95);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.dawblur .arr{filter:blur(6px) brightness(.5);}
+
+/* trail + keyboard strip */
+.bottom{padding:8px 14px 10px;display:flex;flex-direction:column;gap:8px;}
+.trail{display:flex;gap:6px;flex-wrap:wrap;min-height:26px;align-items:center;}
+.chip{font-family:var(--font-m);font-size:10px;letter-spacing:.06em;padding:4px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.16);color:#8fa99d;display:flex;align-items:center;gap:5px;}
+.chip.cur{border-color:var(--cyan);color:#d6fbff;}
+.chip.ok{border-color:var(--slime);background:rgba(74,166,141,.2);color:#d8f3e8;}
+.chip.bad{border-color:var(--blood);background:rgba(255,56,56,.15);color:#ffd3d3;}
+.chip.miss{text-decoration:line-through;opacity:.6;}
+.chip.bounce{animation:chipBounce .5s ease;}
+@keyframes chipBounce{0%,100%{transform:none}30%{transform:translateY(-6px)}60%{transform:translateY(2px)}}
+.kbstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.5);min-height:56px;}
+.kbstrip .note{font-family:var(--font-m);font-size:10px;color:#7c968b;letter-spacing:.06em;}
+.kbstrip .note.fb{color:var(--fire);}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;}
+.overlay.show{display:flex;}
+.card{width:min(560px,100%);max-height:100%;overflow:auto;background:linear-gradient(160deg,#0f1a13,#060a08);border:1px solid rgba(74,166,141,.4);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);}
+.card h3{font-size:26px;letter-spacing:.06em;text-transform:uppercase;}
+.card p,.card li{font-family:var(--font-m);font-size:12px;line-height:1.6;color:#cfe1d9;}
+.card ul{padding-left:18px;}
+.card .small{font-size:10px;color:var(--dim);}
+.card.fire{border-color:rgba(255,133,0,.55);}
+.ktest{display:flex;flex-direction:column;gap:6px;}
+.krow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);font-family:var(--font-m);font-size:11px;}
+.krow .nm{flex:1;color:#cfe1d9;}
+.krow .st{font-size:10px;letter-spacing:.12em;text-transform:uppercase;min-width:70px;text-align:right;color:var(--dim);}
+.krow.ok{border-color:var(--slime);}
+.krow.ok .st{color:var(--slime);}
+.krow.leak{border-color:var(--fire);}
+.krow.leak .st{color:var(--fire);}
+.krow.cur{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.25);}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-m);font-size:12px;color:#cfe1d9;}
+.setrow input[type=range]{width:160px;accent-color:var(--slime);}
+.setrow select{background:#0c140f;color:#cfe1d9;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 6px;font-family:var(--font-m);}
+.toggle{width:40px;height:22px;border-radius:12px;background:rgba(255,255,255,.12);position:relative;transition:background .2s;}
+.toggle::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#cfe1d9;transition:left .2s;}
+.toggle.on{background:var(--slime);}
+.toggle.on::after{left:21px;background:#03120b;}
+
+/* results */
+.res{max-width:720px;}
+.res h2{font-size:40px;text-align:center;letter-spacing:.06em;text-transform:uppercase;}
+.res .verdict{font-family:var(--font-m);font-size:12px;color:#9fc0b2;text-align:center;}
+.scorebig{font:700 64px/1 var(--font-d);text-align:center;font-variant-numeric:tabular-nums;}
+.breakdown{font-family:var(--font-m);font-size:10px;color:var(--dim);text-align:center;letter-spacing:.05em;}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.rgrid .stat .v{font-size:20px;}
+.stars{display:flex;justify-content:center;gap:8px;}
+.stars svg{opacity:.18;transition:opacity .3s,transform .3s;}
+.stars .lit svg{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 10px rgba(255,133,0,.7));}
+.prpanel{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.35);}
+.prrow{display:flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:12px;}
+.prrow .k{width:110px;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+.prrow .v{flex:1;color:#cfe1d9;}
+.prrow.beat .v{color:var(--gold);}
+.prrow .d{color:var(--gold);font-weight:700;}
+.prflash{position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(255,212,71,.35),transparent 60%);animation:prFlash 1.2s ease-out forwards;}
+@keyframes prFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.spark{position:fixed;z-index:91;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);pointer-events:none;animation:spark 1.1s ease-out forwards;}
+@keyframes spark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--sx),var(--sy));opacity:0}}
+.xpres{display:flex;flex-direction:column;gap:5px;}
+.xpres .lbl{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:11px;color:#93b0a4;letter-spacing:.08em;}
+.xpres .bar{height:10px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;}
+.xpres .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--slime),var(--cyan));border-radius:6px;transition:width 1.1s cubic-bezier(.3,1,.4,1);}
+.xpres .why{font-family:var(--font-m);font-size:10px;color:var(--dim);}
+.mlog{display:flex;flex-direction:column;gap:4px;font-family:var(--font-m);font-size:11px;color:#e8c9c9;}
+.mlog .t{font-size:9px;letter-spacing:.16em;color:var(--blood);text-transform:uppercase;}
+.practise{display:flex;flex-direction:column;gap:6px;border:1px solid rgba(0,229,255,.3);border-radius:10px;padding:10px 12px;}
+.practise .row{display:flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:11px;color:#cfe1d9;}
+.book{display:flex;align-items:center;gap:10px;justify-content:center;padding:10px;border-radius:10px;border:1px solid rgba(201,154,95,.45);color:#e8cfa9;font-family:var(--font-m);font-size:11px;text-decoration:none;letter-spacing:.06em;}
+.rankup .ins{display:flex;justify-content:center;}
+.rankup .ins svg path{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1s ease-out forwards;}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rankup h3{text-align:center;}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;padding:9px 16px;border-radius:20px;background:rgba(3,12,8,.95);border:1px solid var(--slime);font-family:var(--font-m);font-size:12px;color:#d8f3e8;display:none;}
+.toast.show{display:block;animation:fbPop .25s ease-out;}
+
+/* responsive */
+@media (max-width:1099px){
+  .topbar .brand{display:none}
+  .orders .acts{max-width:200px}
+  .hdrcol{width:120px;flex-basis:120px}
+  .thdr .mx{display:none}
+}
+@media (max-width:759px){
+  .topbar .brand,.topbar .crumb{display:none}
+  .orders{flex-wrap:wrap;min-height:0}
+  .sarge{display:none}
+  .orders .task{font-size:17px}
+  .orders .acts{max-width:none;justify-content:flex-start}
+  .hud .hype{min-width:0;flex:1 1 100%}
+  .hype .track{min-width:60px}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .hdrcol{width:84px;flex-basis:84px}
+  .thdr .ty{display:none}
+  .fswarn{flex-direction:column;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  body:not(.motion-full) *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  body:not(.motion-full) .hype .fill{animation:none!important;}
+}
+body.motion-reduced *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+body.motion-reduced .hype .fill{animation:none!important;}
+
+/* ═══ coach (Sergeant at the action) ═══ */
+#coach{position:absolute;inset:0;pointer-events:none;z-index:22;display:none;}
+#coach.on{display:block;}
+#coach .coach-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.coach-ring{position:absolute;border:2px solid var(--fire);border-radius:10px;box-shadow:0 0 0 4px rgba(255,133,0,.12),0 0 26px rgba(255,133,0,.45);animation:ringPulse 1.4s ease-in-out infinite;transition:left .3s,top .3s,width .3s,height .3s;}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,133,0,.12),0 0 18px rgba(255,133,0,.35)}50%{box-shadow:0 0 0 7px rgba(255,133,0,.06),0 0 34px rgba(255,133,0,.65)}}
+.coach-sarge{position:absolute;transition:left .3s,top .3s;filter:drop-shadow(0 0 10px rgba(74,166,141,.55));}
+.coach-sarge.flip svg{transform:scaleX(-1);}
+.coach-bubble{position:absolute;max-width:380px;min-width:180px;background:rgba(5,9,7,.97);border:1px solid rgba(255,133,0,.7);border-radius:10px;padding:9px 11px 8px;box-shadow:0 10px 30px rgba(0,0,0,.65);transition:left .3s,top .3s;}
+.coach-bubble::before{content:'';position:absolute;left:var(--ax,20px);top:-7px;width:12px;height:12px;background:rgba(5,9,7,.97);border-left:1px solid rgba(255,133,0,.7);border-top:1px solid rgba(255,133,0,.7);transform:translateX(-50%) rotate(45deg);}
+.coach-bubble.above::before{top:auto;bottom:-7px;transform:translateX(-50%) rotate(225deg);}
+.cb-do{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;}
+.cb-do .plus{font-family:var(--font-m);font-size:11px;color:#8aa598;align-self:center;margin-top:-12px;}
+.capwrap{display:inline-flex;flex-direction:column;align-items:center;gap:3px;}
+.capwrap small{font-family:var(--font-m);font-size:8px;letter-spacing:.16em;color:var(--fire);}
+.cb-verb{font-family:var(--font-m);font-size:9px;letter-spacing:.16em;color:var(--fire);align-self:center;}
+.mouseglyph.big{font-size:12px;padding:8px 9px;border-color:rgba(255,133,0,.55);}
+.cb-look{margin-top:7px;font-family:var(--font-m);font-size:11px;line-height:1.5;color:#c4dad1;}
+.cb-note{margin-top:5px;font-family:var(--font-m);font-size:10px;line-height:1.45;color:var(--gold);}
+.ctrlbar .focus{font-size:10px;color:#7c968b;}
+.ctrlbar .focus b{color:#cfe1d9;font-weight:500;}
+.arcade-back{font-family:var(--font-m);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8fb3a5;text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:6px;white-space:nowrap;transition:border-color .15s,color .15s;}
+.arcade-back:hover{border-color:var(--slime);color:var(--slime);}
+
+</style>
+</head>
+<body>
+<div class="atmos"><div class="atmos-void"></div><div class="atmos-fog f1"></div><div class="atmos-fog f2"></div></div>
+<div class="atmos-grain"></div>
+
+<div id="app">
+  <div class="topbar">
+    <a class="arcade-back" id="arcadeBack" href="https://www.droziofficial.com/trials/">‹ Arcade</a>
+    <div class="brand">DR. OZI · <b>HIVE MIND ARCADE</b></div>
+    <div class="crumb" id="crumb"></div>
+    <span class="modebadge hidden" id="modeBadge"></span>
+    <div class="spacer"></div>
+    <div class="plat" id="platToggle" title="Which platform's shortcuts to train">
+      <button data-p="win">WIN</button><button data-p="mac">MAC</button>
+    </div>
+    <button class="tbtn icon" id="soundBtn" title="Sound">♪</button>
+    <button class="tbtn hidden" id="pauseBtn" title="Pause (` key)">Pause</button>
+    <button class="tbtn hidden" id="fsEnterBtn">Enter Full Screen</button>
+    <button class="tbtn hidden" id="fsExitBtn">Exit Full Screen</button>
+    <button class="tbtn danger hidden" id="exitGameBtn">Exit Game</button>
+    <button class="tbtn" id="settingsBtn">Settings</button>
+  </div>
+
+  <!-- TITLE -->
+  <section class="screen center active" id="title">
+    <div class="wrap">
+      <div class="fswarn" data-fswarn></div>
+      <div class="title-hero">
+        <div class="char" id="titleChar"></div>
+        <h1>Ableton <span class="fire">Drill</span> Master</h1>
+        <div class="sub">Hive Mind · Shortcut Boot Camp</div>
+        <div class="proto">PROTOTYPE · UNIT 4 · 42.16 ARRANGEMENT VIEW</div>
+      </div>
+      <div class="title-hero">
+        <div class="rankname" id="tRank">RECRUIT</div>
+        <div class="xpwrap"><div class="bar"><i id="tXpBar"></i></div><div class="lbl"><span id="tLv">LV 1</span><span id="tXp">0 / 100 XP</span></div></div>
+      </div>
+      <div class="statrow">
+        <div class="stat"><div class="v" id="tStreak">0</div><div class="l">Day streak</div></div>
+        <div class="stat"><div class="v" id="tLife">0</div><div class="l">Lifetime XP</div></div>
+        <div class="stat"><div class="v" id="tMastered">0/35</div><div class="l">Locked in</div></div>
+      </div>
+      <div class="btnrow">
+        <button class="bigbtn" id="startBtn">Report for duty</button>
+        <button class="bigbtn fire" id="keyTestBtn">Key test</button>
+      </div>
+      <div class="foot">Simulator — your Ableton isn't touched · Not affiliated with or endorsed by Ableton<br>Progress is stored in this browser</div>
+    </div>
+  </section>
+
+  <!-- HUB -->
+  <section class="screen" id="hub">
+    <div class="wrap">
+      <div class="fswarn" data-fswarn></div>
+      <div class="hubhead">
+        <div><h2>Unit 4 · Arrangement Ops</h2><div class="s">42.16 Arrangement View · 35 shortcuts · 7 lessons + combo drill</div></div>
+        <button class="tbtn" id="hubBack">◀ Title</button>
+      </div>
+      <div class="lessons" id="lessonGrid"></div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="play">
+    <div class="orders">
+      <div class="sarge" id="sargeMini"></div>
+      <div class="txt">
+        <div class="task" id="task">—</div>
+        <div class="say" id="say"></div>
+        <div class="hintrow" id="hintRow"></div>
+      </div>
+      <div class="acts" id="playActs"></div>
+    </div>
+    <div class="hud" id="hud">
+      <div class="hype tier-1" id="hype"><span class="mult" id="hMult">×1</span><div class="track"><i class="halo"></i><i class="fill"></i></div><span class="lab" id="hLab">HYPE</span></div>
+      <span>Score <b id="hScore">0</b></span>
+      <span>Streak <b id="hStreak">0</b></span>
+      <span>Accuracy <b id="hAcc">—</b></span>
+      <span id="hProg">1 / 12</span>
+      <div class="timer hidden" id="hTimer"><i></i></div>
+    </div>
+    <div class="dawwrap">
+      <div id="daw">
+        <div class="ctrlbar" id="ctrlbar"></div>
+        <div class="arr">
+          <div class="hdrcol"><div class="rs">TRACKS</div><div id="hdrs"></div></div>
+          <div class="lanecol" id="laneCol"><div class="ruler" id="ruler"></div><div class="lanes" id="lanes"></div><div class="playhead hidden" id="playhead"></div></div>
+        </div>
+        <div class="ghostcursor" id="ghost"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15 L11.5 22 L14.5 20.5 L11 14 L18 14 Z" fill="#fff" stroke="#022" stroke-width="1.2"/></svg><span class="gm hidden" id="ghostMods"></span></div>
+        <div class="dawcard" id="dawCard"></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="trail" id="trail"></div>
+      <div class="kbstrip" id="kbStrip"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="results">
+    <div class="wrap res" id="resWrap"></div>
+  </section>
+</div>
+
+<!-- overlays -->
+<div class="overlay" id="gate"><div class="card fire" id="gateCard"></div></div>
+<div class="overlay" id="pause"><div class="card">
+  <h3>Paused</h3>
+  <p id="pauseNote">The clock is stopped.</p>
+  <div class="btnrow"><button class="bigbtn" id="resumeBtn">Resume</button><button class="tbtn" id="restartBtn">Restart</button><button class="tbtn" id="pauseHubBtn">Lesson list</button><button class="tbtn danger" id="pauseExitBtn">Exit Game</button></div>
+</div></div>
+<div class="overlay" id="confirm"><div class="card fire"><h3 id="cfT">Quit this drill?</h3><p id="cfD">This run won't count.</p><div class="btnrow"><button class="bigbtn fire" id="cfYes">Quit</button><button class="tbtn" id="cfNo">Keep going</button></div></div></div>
+<div class="overlay" id="keytest"><div class="card" id="ktCard"></div></div>
+<div class="overlay" id="settings"><div class="card" id="setCard"></div></div>
+<div class="overlay rankup" id="rankup"><div class="card" id="rankCard"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const INVENTORY=[["1.1","Toggle Full Screen Mode","F11","Ctrl+Cmd+F"],["1.2","Toggle Second Window","Ctrl+Shift+W","Cmd+Shift+W"],["1.3","Toggle Session/Arrangement View","Tab","Tab"],["1.4","Toggle Between Device/Clip View","Shift+Tab or F12","Shift+Tab or F12"],["1.5","Toggle Device and Clip View","Alt+click view toggle","Option+click view toggle"],["1.6","Toggle Hot-Swap Mode","Q","Q"],["1.7","Toggle Drum Rack/Last Selected Pad","D","D"],["1.8","Hide/Show Info View","Shift+?","Shift+?"],["1.9","Hide/Show Video Window","Ctrl+Alt+V","Cmd+Option+V"],["1.10","Hide/Show Browser","Ctrl+Alt+B or Ctrl+Alt+5","Cmd+Option+B or Cmd+Option+5"],["1.11","Hide/Show Overview","Ctrl+Alt+O","Cmd+Option+O"],["1.12","Hide/Show In/Out","Ctrl+Alt+I","Cmd+Option+I"],["1.13","Hide/Show Sends","Ctrl+Alt+S","Cmd+Option+S"],["1.14","Hide/Show Mixer","Ctrl+Alt+M","Cmd+Option+M"],["1.15","Hide/Show Clip View","Ctrl+Alt+3","Cmd+Option+3"],["1.16","Hide/Show Device View","Ctrl+Alt+4","Cmd+Option+4"],["1.17","Hide/Show the Groove Pool","Ctrl+Alt+6","Cmd+Option+6"],["1.18","Hide/Show the Learn View","Ctrl+Alt+7","Cmd+Option+7"],["1.19","Open the Settings","Ctrl+,","Cmd+,"],["1.20","Close Window/Dialog","Esc","Esc"],["2.1","Move Focus to the Control Bar","Alt+0","Option+0"],["2.2","Move Focus to the Session View","Alt+1","Option+1"],["2.3","Move Focus to the Arrangement View","Alt+2","Option+2"],["2.4","Move Focus to the Clip View","Alt+3","Option+3"],["2.5","Move Focus to the Device View","Alt+4","Option+4"],["2.6","Move Focus to the Browser","Alt+5","Option+5"],["2.7","Move Focus to the Groove Pool","Alt+6","Option+6"],["2.8","Move Focus to the Learn View","Alt+7","Option+7"],["2.9","Move Focus to the Selected Clip Panel","Alt+8","Option+8"],["2.10","Move Focus to the Clip Panels","Alt+Shift+P","Option+Shift+P"],["2.11","Move to Next Focusable Control","Tab","Tab"],["2.12","Move to Previous Focusable Control","Shift+Tab","Shift+Tab"],["2.13","Move to Next Neighbor of Current Control","Ctrl+Tab","Option+Tab"],["2.14","Move to Previous Neighbor of Current Control","Ctrl+Shift+Tab","Option+Shift+Tab"],["3.1","New Live Set","Ctrl+N","Cmd+N"],["3.2","Open Live Set","Ctrl+O","Cmd+O"],["3.3","Save Live Set","Ctrl+S","Cmd+S"],["3.4","Save Live Set As…","Ctrl+Shift+S","Cmd+Shift+S"],["3.5","Quit Live","Ctrl+Q","Cmd+Q"],["3.6","Hide Live","(none on Windows)","Cmd+H"],["3.7","Export Audio/Video","Ctrl+Shift+R","Cmd+Shift+R"],["3.8","Export MIDI File","Ctrl+Shift+E","Cmd+Shift+E"],["4.1","Group Devices","Ctrl+G","Cmd+G"],["4.2","Ungroup Devices","Ctrl+Shift+G","Cmd+Shift+G"],["4.3","Activate/Deactivate All Devices in Group","Alt+click device activator","Option+click device activator"],["4.4","Add Device(s) to Selection","Shift+click","Shift+click"],["4.5","See List of Devices on a Track","Right-click Device View selector","Right-click Device View selector"],["4.6","Reset Parameter Value","Delete or double-click","Delete or double-click"],["4.7","Load Selected Device from Browser","Enter","Enter"],["4.8","Hot-Swap Selected Device","Q","Q"],["4.9","Hide/Show Open Plug-In Windows","Ctrl+Alt+P","Cmd+Option+P"],["4.10","Open Multiple Windows with Show/Hide Plug-In Window Button","Ctrl+click","Cmd+click"],["4.11","Compare A/B: Switch Device State","P","P"],["5.1","Cut","Ctrl+X","Cmd+X"],["5.2","Copy","Ctrl+C","Cmd+C"],["5.3","Paste","Ctrl+V","Cmd+V"],["5.4","Duplicate","Ctrl+D","Cmd+D"],["5.5","Delete","Delete","Delete"],["5.6","Undo","Ctrl+Z","Cmd+Z"],["5.7","Redo","Ctrl+Y","Cmd+Shift+Z"],["5.8","Rename","Ctrl+R","Cmd+R"],["5.9","Select All","Ctrl+A","Cmd+A"],["5.10","Select Multiple Items","Ctrl+click","Cmd+click"],["5.11","Select Multiple Items by First and Last Item","Shift+click","Shift+click"],["5.12","Move to Next Track/Scene When Renaming","Tab","Tab"],["5.13","Ignore Grid Quantization When Dragging","Alt (hold while dragging)","Cmd (hold while dragging)"],["5.14","Modifier: Clips and Slots Across All Tracks","Shift","Shift"],["5.15","Modifier: Time Across All Tracks","Shift","Shift"],["5.16","Modifier: The Selected Part of the Envelope","Alt","Option"],["6.1","Decrement/Increment","Up/Down arrows","Up/Down arrows"],["6.2","Decrement/Increment in Octaves or Fine Adjustments","Shift+Up/Down","Shift+Up/Down"],["6.3","Finer Resolution When Dragging","Shift (hold while dragging)","Shift (hold while dragging)"],["6.4","Return to Default","Delete","Delete"],["6.5","Type In Value","0…9","0…9"],["6.6","Go to Next Field (Bar/Beat/16th)",". or ,",". or ,"],["6.7","Cancel Value Entry","Esc","Esc"],["6.8","Confirm Value Entry","Enter","Enter"],["7.1","Toggle Automation Mode","A","A"],["7.2","Finer Resolution When Dragging","Shift (hold while dragging)","Shift (hold while dragging)"],["7.3","Create Curved Automation Segment","Alt (hold while dragging segment)","Option (hold while dragging segment)"],["7.4","Momentarily Toggle Fade Controls","F","F"],["7.5","Delete Selected Breakpoint Envelope","Ctrl+Delete","Cmd+Delete"],["7.6","Ignore Grid Quantization When Dragging","Alt (hold)","Cmd (hold)"],["8.1","Set Start Marker","Ctrl+F9","Cmd+F9"],["8.2","Set Loop Brace Start","Ctrl+F10","Cmd+F10"],["8.3","Set Loop Brace End","Ctrl+F11","Cmd+F11"],["8.4","Set End Marker","Ctrl+F12","Cmd+F12"],["8.5","Move Start Marker to Position","Ctrl+click","Cmd+click"],["8.6","Move End Marker to Position","Ctrl+Shift+click","Cmd+Shift+click"],["8.7","Nudge Loop Brace Left/Right","Right/Left arrows","Right/Left arrows"],["8.8","Move Loop by Loop Length","Up/Down arrows","Up/Down arrows"],["8.9","Halve/Double Loop Length","Ctrl+Up/Down","Cmd+Up/Down"],["8.10","Shorten/Lengthen Loop","Ctrl+Right/Left","Cmd+Right/Left"],["8.11","Select Material in Loop","Ctrl+Shift+L","Cmd+Shift+L"],["9.1","Zoom In Window","Ctrl++","Cmd++"],["9.2","Zoom Out Window","Ctrl+-","Cmd+-"],["9.3","Zoom In Time Ruler","+","+"],["9.4","Zoom Out Time Ruler","-","-"],["9.5","Scroll Display to Follow Playback","Alt+Shift+F","Option+Shift+F"],["9.6","Scroll Left/Right","Shift+scroll","Shift+scroll"],["9.7","Pan Left/Right of Selection","Ctrl+Alt (+drag)","Cmd+Option (+drag)"],["9.8","Add Items to a Selection","Shift+click or drag","Shift+click or drag"],["9.9","Add Adjacent Clips/Tracks/Scenes to Multi-Selection","Shift+click","Shift+click"],["9.10","Add Nonadjacent Clips/Tracks/Scenes to a Multi-Selection","Ctrl+click","Cmd+click"],["10.1","Switch Between Sample/Envelopes Tabs","Ctrl+Tab","Option+Tab"],["10.2","Switch Between Notes/Envelopes/MPE Tabs","Ctrl+Tab","Option+Tab"],["10.3","Switch to Sample/Notes Tab","Alt+Shift+1","Option+Shift+1"],["10.4","Switch to Envelopes Tab","Alt+Shift+2","Option+Shift+2"],["10.5","Switch to MPE Tab","Alt+Shift+3","Option+Shift+3"],["11.1","Quantize","Ctrl+U","Cmd+U"],["11.2","Quantize Settings…","Ctrl+Shift+U","Cmd+Shift+U"],["11.3","Move Selected Warp Marker","Right/Left arrows","Right/Left arrows"],["11.4","Select Warp Marker","Ctrl+Right/Left","Cmd+Right/Left"],["11.5","Scroll Display to Follow Playback","Ctrl+Shift+F","Option+Shift+F"],["11.6","Move Clip Region with Start Marker","Shift+Right/Left","Shift+Right/Left"],["11.7","Zoom to Clip Selection","Z","Z"],["11.8","Zoom Back from Clip Selection","X","X"],["11.9","Insert Warp Marker","Ctrl+I","Cmd+I"],["11.10","Delete Warp Marker","Delete","Delete"],["11.11","Insert Transient","Ctrl+Shift+I","Cmd+Shift+I"],["11.12","Delete Transient","Ctrl+Shift+Delete","Cmd+Shift+Delete"],["11.13","Fit Content to View Width","W","W"],["11.14","Fit Content to View Height","H","H"],["12.1","Select All Notes","Ctrl+A","Cmd+A"],["12.2","Copy Notes","Ctrl+drag","Option+drag"],["12.3","Chop Selected Notes on Grid or Split Notes at Time Selection Start/End","Ctrl+E","Cmd+E"],["12.4","Chop Notes in Increments of 1","Ctrl+E then drag up/down","Cmd+E then drag up/down"],["12.5","Chop Notes in Increments of 2","Ctrl+Shift+E then drag up/down","Cmd+Shift+E then drag up/down"],["12.6","Split Notes at Exact Location","Hold E, click to split, drag to move","Hold E, click to split, drag to move"],["12.7","Join Notes","Ctrl+J","Cmd+J"],["12.8","Fit Notes to Time Range","Ctrl+Alt+J","Cmd+Option+J"],["12.9","Fit Content to View Width","W","W"],["12.10","Fit Content to View Height","H","H"],["12.11","Quantize","Ctrl+U","Cmd+U"],["12.12","Quantize Settings…","Ctrl+Shift+U","Cmd+Shift+U"],["12.13","Scroll Editor Vertically","Page Up/Down","Page Up/Down"],["12.14","Scroll Editor Vertically in Fine Increments","Shift+Page Up/Down","Shift+Page Up/Down"],["12.15","Scroll Editor Horizontally","Ctrl+Page Up/Down","Cmd+Page Up/Down"],["12.16","Change Velocity from MIDI Note Editor","Alt+drag","Cmd+drag"],["12.17","Move Insert Marker to Beginning","Home","Home or Fn+Left"],["12.18","Move Insert Marker to End","End","End or Fn+Right"],["12.19","Select Next/Previous Note","Alt+Up/Down","Option+Up/Down"],["12.20","Select Next/Previous Note in Same Key Track","Alt+Left/Right","Option+Left/Right"],["12.21","Scroll Display to Follow Playback","Ctrl+Shift+F","Option+Shift+F"],["12.22","Move Clip Region with Start Marker","Shift+Right/Left","Shift+Right/Left"],["12.23","Zoom to Clip Selection","Z","Z"],["12.24","Zoom Back from Clip Selection","X","X"],["12.25","Zoom In/Out Horizontally","+ / -","+ / -"],["12.26","Set Note Selection Velocity","Type 0–127, then Enter","Type 0–127, then Enter"],["12.27","Adjust Note Selection Velocity","Ctrl+Up/Down","Cmd+Up/Down"],["12.28","Adjust Note Selection Velocity Deviation","Ctrl+Shift+Up/Down","Cmd+Shift+Up/Down"],["12.29","Adjust Note Selection Chance","Ctrl+Alt+Up/Down","Cmd+Option+Up/Down"],["12.30","Toggle Full-Size Clip View","Ctrl+Alt+E","Cmd+Option+E"],["12.31","Group Notes (Play All)","Ctrl+G","Cmd+G"],["12.32","Ungroup Notes","Ctrl+Shift+G","Cmd+Shift+G"],["12.33","Apply Current MIDI Tool Settings","Ctrl+Enter","Cmd+Enter"],["12.34","Invert Note Selection","Ctrl+Shift+A","Cmd+Shift+A"],["12.35","Highlight Scale","K","K"],["12.36","Split Arrangement Clip Based on Time Selection","Ctrl+Shift+E","Cmd+Shift+E"],["12.37","Show/Hide MIDI Note Filters","Ctrl+Shift+F","Cmd+Shift+F"],["13.1","Toggle Draw Mode (Pitch Lock Off)","B","B"],["13.2","Narrow Grid","Ctrl+1","Cmd+1"],["13.3","Widen Grid","Ctrl+2","Cmd+2"],["13.4","Triplet Grid","Ctrl+3","Cmd+3"],["13.5","Snap to Grid","Ctrl+4","Cmd+4"],["13.6","Fixed/Zoom-Adaptive Grid","Ctrl+5","Cmd+5"],["13.7","Bypass Snapping While Dragging","Alt (hold)","Cmd (hold)"],["14.1","Sixteenth-Note Quantization","Ctrl+6","Cmd+6"],["14.2","Eighth-Note Quantization","Ctrl+7","Cmd+7"],["14.3","Quarter-Note Quantization","Ctrl+8","Cmd+8"],["14.4","1-Bar Quantization","Ctrl+9","Cmd+9"],["14.5","Quantization Off","Ctrl+0","Cmd+0"],["15.1","Launch Selected Clip/Slot","Enter","Enter"],["15.2","Select Neighboring Clip/Slot","Arrow keys","Arrow keys"],["15.3","Select All Clips/Slots","Ctrl+A","Cmd+A"],["15.4","Copy Clips","Ctrl+drag","Option+drag"],["15.5","Add/Remove Stop Button","Ctrl+E","Cmd+E"],["15.6","Stop Clips in Track with Slot Selection","Ctrl+Enter","Cmd+Enter"],["15.7","Insert MIDI clip","Ctrl+Shift+M","Cmd+Shift+M"],["15.8","Insert Scene","Ctrl+I","Cmd+I"],["15.9","Insert Captured Scene","Ctrl+Shift+I","Cmd+Shift+I"],["15.10","Move Up/Down Between Scenes (One at a Time)","Up/Down arrows","Up/Down arrows"],["15.11","Move Up/Down Between Scenes (Eight at a Time)","Page Up/Down","Page Up/Down"],["15.12","Record to Session View","Ctrl+Shift+F9","Cmd+Shift+F9"],["15.13","Toggle Follow Actions for Selected Clips","Shift+Enter","Shift+Enter"],["15.14","Create Follow Action Chain","Ctrl+Shift+Enter","Cmd+Shift+Enter"],["15.15","Move Selected Track Left/Right","Ctrl+Left/Right","Cmd+Left/Right"],["15.16","Move Nonadjacent Scenes Without Collapsing","Ctrl+Up/Down","Cmd+Up/Down"],["15.17","Drop Browser Clips as a Scene","Ctrl (hold while dropping)","Cmd (hold while dropping)"],["15.18","Deactivate Selected Clip","0","0"],["15.19","Jump to Highlighted Track Title Bar","Esc","Esc"],["15.20","Jump to the First Track of the Current Scene","Home","Home or Fn+Left"],["15.21","Jump to the Last Track of the Current Scene","End","End or Fn+Right"],["15.22","Jump to the Current Scene from the Last Track","End","End or Fn+Right"],["15.23","Solo Selected Chain","S","S"],["16.1","Split Clip at Selection","Ctrl+E","Cmd+E"],["16.2","Consolidate Selection into Clip","Ctrl+J","Cmd+J"],["16.3","Crop Selected Clips","Ctrl+Shift+J","Cmd+Shift+J"],["16.4","Resize Clip When Insert Marker is at Clip Edge","Enter, then Left/Right arrows","Enter, then Left/Right arrows"],["16.5","Slide Waveform","Shift+Alt+drag","Shift+Option+drag"],["16.6","Stretch Warped Clip","Shift+drag in clip title bar","Shift+drag in clip title bar"],["16.7","Select Time Within Clip","Shift+Alt+drag in clip title bar","Shift+Option+drag in clip title bar"],["16.8","Create Fade/Crossfade","Ctrl+Alt+F","Cmd+Option+F"],["16.9","Delete Fades/Crossfades in Selected Clip(s)","Ctrl+Alt+Backspace","Cmd+Option+Delete"],["16.10","Momentarily Toggle Fade Handles","F","F"],["16.11","Toggle Loop Brace","Ctrl+L","Cmd+L"],["16.12","Adjust Loop Brace Length","Ctrl+Left/Right","Cmd+Left/Right"],["16.13","Select Loop Brace Contents","Ctrl+Shift+L","Cmd+Shift+L"],["16.14","Insert Silence","Ctrl+I","Cmd+I"],["16.15","Cut Time","Ctrl+Shift+X","Cmd+Shift+X"],["16.16","Copy Time","Ctrl+Shift+C","Cmd+Shift+C"],["16.17","Paste Time","Ctrl+Shift+V","Cmd+Shift+V"],["16.18","Duplicate Time","Ctrl+Shift+D","Cmd+Shift+D"],["16.19","Delete Time","Ctrl+Shift+Delete","Cmd+Shift+Delete"],["16.20","Fold/Unfold Selected Tracks","U or Left/Right arrows","U or Left/Right arrows"],["16.21","Unfold All Tracks","Alt+U","Option+U"],["16.22","Adjust Height of Selected Tracks/Clips","Alt++ and Alt+-","Option++ and Option+-"],["16.23","Scroll Display to Follow Playback","Ctrl+Shift+F","Option+Shift+F"],["16.24","Scroll Display Left/Right of Selection","Ctrl+Alt+drag","Cmd+Option+drag"],["16.25","Optimize Arrangement Height","H","H"],["16.26","Optimize Arrangement Width","W","W"],["16.27","Deactivate Selection","0","0"],["16.28","Nudge Selection Left/Right","Right/Left arrows","Right/Left arrows"],["16.29","Reverse Audio Clip Selection","R","R"],["16.30","Zoom to Arrangement Time Selection","Z","Z"],["16.31","Zoom Back from Arrangement Time Selection","X","X"],["16.32","Play from Insert Marker in Selected Clip","Ctrl+Space","Option+Space"],["16.33","Move Insert Marker to Playhead Position","Ctrl+Shift+Space","Cmd+Shift+Space"],["16.34","Jump to Highlighted Track Title Bar","Esc","Esc"],["16.35","Move Focus to Mixer","Alt+Shift+M","Option+Shift+M"],["17.1","Show Take Lanes","Ctrl+Alt+U","Cmd+Option+U"],["17.2","Add Selected Take Lane Area to Main Track Lane","Enter","Enter"],["17.3","Audition Selected Take Lane","T","T"],["17.4","Add Take Lane","Shift+Alt+T","Shift+Option+T"],["17.5","Duplicate Selected Take Lane","Ctrl+D","Cmd+D"],["17.6","Replace Main Take Clip with Next/Previous Take","Ctrl+Up/Down","Cmd+Up/Down"],["18.1","Bounce to New Track","Ctrl+B","Cmd+B"],["18.2","Paste Bounced Audio","Ctrl+Alt+V","Cmd+Option+V"],["19.1","Insert Audio Track","Ctrl+T","Cmd+T"],["19.2","Insert MIDI Track","Ctrl+Shift+T","Cmd+Shift+T"],["19.3","Insert Return Track","Ctrl+Alt+T","Cmd+Option+T"],["19.4","Rename Selected Track","Ctrl+R","Cmd+R"],["19.5","Go to Next Track When Renaming","Tab","Tab"],["19.6","Group Selected Tracks","Ctrl+G","Cmd+G"],["19.7","Ungroup Tracks","Ctrl+Shift+G","Cmd+Shift+G"],["19.8","Show Grouped Tracks","+","+"],["19.9","Hide Grouped Tracks","-","-"],["19.10","Collapse/Expand Grouped Tracks","U","U"],["19.11","Hide/Show Return Tracks","Ctrl+Alt+R","Cmd+Option+R"],["19.12","Move Nonadjacent Tracks Without Collapsing","Ctrl+arrow keys","Cmd+arrow keys"],["19.13","Arm Selected Tracks","C","C"],["19.14","Solo Selected Tracks","S","S"],["19.15","Add Device from Browser","Enter","Enter"],["19.16","Deactivate Selected Track","0","0"],["19.17","Freeze/Unfreeze Tracks","Ctrl+Alt+Shift+F","Cmd+Option+Shift+F"],["19.18","Delete Track from Track Title Bar","Delete","Delete"],["20.1","Play from Start Marker/Stop","Space","Space"],["20.2","Continue Play from Stop Point","Shift+Space","Shift+Space"],["20.3","Stop Playback at End of Selection","Ctrl+Space","Option+Space"],["20.4","Play Arrangement View Selection","Space","Space"],["20.5","Move Insert Marker to Beginning","Home","Home or Fn+Left"],["20.6","Record","F9","F9"],["20.7","Arm Recording in Arrangement View","Shift+F9","Shift+F9"],["20.8","Record to Session View","Ctrl+Shift+F9","Cmd+Shift+F9"],["20.9","Back to Arrangement","F10","F10"],["20.10","Activate/Deactivate Track 1…8","F1…F8","F1…F8"],["20.11","Toggle Metronome","O","O"],["21.1","Turn Audio Engine On/Off","Ctrl+Alt+Shift+E","Cmd+Option+Shift+E"],["22.1","Scroll Down/Up","Up/Down arrows","Up/Down arrows"],["22.2","Hide/Show Browser","Ctrl+Alt+B","Cmd+Option+B"],["22.3","Close/Open Folders","Right/Left arrows","Right/Left arrows"],["22.4","Load Selected Item from Browser","Enter","Enter"],["22.5","Preview Selected File","Shift+Enter or Right arrow","Shift+Enter or Right arrow"],["22.6","Search in Browser","Ctrl+F","Cmd+F"],["22.7","Jump to Search Results","Down arrow or Enter","Down arrow or Enter"],["22.8","Assign Color(s) to Selected Browser Item(s)","1…7","1…7"],["22.9","Reset Assigned Color(s) for Selected Browser Item(s)","0","0"],["22.10","Show Similar Files Using Similarity Search","Ctrl+Shift+F","Cmd+Shift+F"],["22.11","Browser History Back","Ctrl+[","Cmd+["],["22.12","Browser History Forward","Ctrl+]","Cmd+]"],["22.13","Hide/Show Filter View","Ctrl+Alt+G","Cmd+Option+G"],["22.14","Hide/Show Tag Editor","Ctrl+Shift+E","Cmd+Shift+E"],["23.1","Swap to Next Similar Sample","Ctrl+Right","Cmd+Right"],["23.2","Swap to Previous Similar Sample","Ctrl+Left","Cmd+Left"],["23.3","Save as Similarity Reference","Ctrl+Up","Cmd+Up"],["23.4","Return to Reference","Ctrl+Down","Cmd+Down"],["23.5","Temporarily Toggle Similar Sample Swap Controls in Drum Racks","Alt (hold)","Option (hold)"],["24.1","Toggle MIDI Map Mode","Ctrl+M","Cmd+M"],["24.2","Toggle Key Map Mode","Ctrl+K","Cmd+K"],["24.3","Computer MIDI Keyboard","M","M"],["24.4","Adjust Computer MIDI Keyboard Octave Range Up/Down","X and Z","X and Z"],["24.5","Adjust Computer MIDI Keyboard Incoming Note Velocity Up/Down","C and V","C and V"],["24.6","Use single-letter shortcuts while Computer MIDI Keyboard is on","Shift+letter (e.g. Shift+S)","Shift+letter (e.g. Shift+S)"],["25.1","Latch: Arrangement automation mode","Hold A (~500 ms)","Hold A (~500 ms)"],["25.2","Latch: Draw Mode","Hold B","Hold B"],["25.3","Latch: Solo selected track","Hold S","Hold S"],["25.4","Latch: Zoom into Arrangement selection","Hold Z","Hold Z"],["25.5","Latch: Track Activator, first eight tracks","Hold F1…F8","Hold F1…F8"],["25.6","Latch: Arrangement/Session toggle","Hold Tab","Hold Tab"],["26.1","Tab: next control","Tab","Tab"],["26.2","Shift+Tab: previous control","Shift+Tab","Shift+Tab"],["26.3","Next control in same mixer row","Ctrl+Tab","Option+Tab"],["26.4","Previous control in same mixer row","Ctrl+Shift+Tab","Option+Shift+Tab"],["26.5","Tab with focus option OFF","Tab = Session/Arrangement toggle","Tab = Session/Arrangement toggle"],["26.6","Wrap Tab Navigation (option)","Navigate menu / Display & Input Settings","Navigate menu / Display & Input Settings"],["26.7","Move Clips with Arrow Keys (option)","Left/Right move clips or time selection","Left/Right move clips or time selection"],["26.8","Settings: move between options","Tab / Shift+Tab","Tab / Shift+Tab"],["26.9","Settings: change focused option","Up/Down arrows or Enter","Up/Down arrows or Enter"],["26.10","Settings: switch Settings tab","Ctrl+Tab / Ctrl+Shift+Tab or Up/Down on chooser","Option+Tab / Option+Shift+Tab or Up/Down on chooser"],["27.1","Move insert marker along envelope","Left/Right arrows","Left/Right arrows"],["27.2","Create breakpoint at insert marker","Enter (Enter again to confirm, or move with arrows first)","Enter (same)"],["27.3","Jump to previous/next breakpoint","Alt+Left/Right","Option+Left/Right"],["27.4","Select breakpoint at insert marker","Enter","Enter"],["27.5","Move insert marker to a breakpoint and select it","Alt+click breakpoint","Option+click breakpoint"],["27.6","Select next/previous breakpoint","Tab / Shift+Tab","Tab / Shift+Tab"],["27.7","Change selected breakpoint value","Type a number or Up/Down arrows","Type a number or Up/Down arrows"],["27.8","Confirm and deselect / cancel","Enter / Esc","Enter / Esc"],["27.9","Delete selected breakpoint","Delete","Delete"],["27.10","Cycle automated envelopes on track","Alt+Up/Down","Option+Up/Down"],["27.11","Cycle all device parameters (with or without automation)","Shift+Alt+Up/Down","Shift+Option+Up/Down"],["28.1","Open a menu by its first letter","Alt+first letter (e.g. Alt+F = File)","—"],["28.2","Navigate menu items / neighbouring menus / choose","Up/Down, Left/Right, Enter","—"],["28.3","Search menu entries","—","Cmd+? then type, Up/Down, Enter"],["29.1","Open context menu","Right-click","Ctrl+click (or right-click)"],["29.2","Open context menu from keyboard","Menu key or Shift+F10","VO+Shift+M"],["29.3","Context-only commands (browser options, Auto-Warp grid marker commands, grid line width, Operator copy/paste, device-specific)","Right-click → item","Ctrl+click → item"]];
+/* ---- input.js ---- */
+/* ═══════════ INPUT: tokens, keycaps, pointer gestures ═══════════ */
+const $ = s => document.querySelector(s);
+const MOD_ORDER=['ctrl','meta','alt','shift'];
+function canon(tok){ const parts=tok.split('+'); let key=parts.pop(); if(key===''&&tok.endsWith('+')){key='plus';parts.pop();}
+  const mods=MOD_ORDER.filter(m=>parts.includes(m)); if(key==='plus'){const i=mods.indexOf('shift'); if(i>=0)mods.splice(i,1);} return [...mods,key].join('+'); }
+function splitTok(tok){ const p=tok.split('+'); const key=p.pop(); return {mods:p,key}; }
+const HW_MAC=/mac|iphone|ipad/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'');
+const IS_TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;}catch(e){return false;}})();
+const UA=navigator.userAgent; const IS_CHROMIUM=/Chrome\/|Edg\//.test(UA)&&!/OPR\//.test(UA);
+function ctrlAsCmd(){ const s=SAVE.d; if(s.platform!=='mac')return false; if(s.ctrlAsCmd==='on')return true; if(s.ctrlAsCmd==='off')return false; return !HW_MAC; }
+function modsFromEvent(e){
+  const P=SAVE.d.platform, m=[];
+  if(P==='mac'){ const cac=ctrlAsCmd(); if(e.ctrlKey&&!cac)m.push('ctrl'); if(e.metaKey||(cac&&e.ctrlKey))m.push('meta'); }
+  else { if(e.ctrlKey)m.push('ctrl'); if(e.metaKey)m.push('meta'); }
+  if(e.altKey)m.push('alt'); if(e.shiftKey)m.push('shift'); return m;
+}
+function keyFromEvent(e){
+  const c=e.code||'', P=SAVE.d.platform;
+  if(/^Key[A-Z]$/.test(c)) return c.slice(3).toLowerCase();
+  if(/^Digit\d$/.test(c)) return c.slice(5);
+  if(/^Numpad\d$/.test(c)) return c.slice(6);
+  const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'enter',NumpadEnter:'enter',Space:'space',Escape:'esc',Tab:'tab',
+    Equal:'plus',NumpadAdd:'plus',Minus:'minus',NumpadSubtract:'minus',Backquote:'`',Home:'home',End:'end',PageUp:'pageup',PageDown:'pagedown'};
+  if(map[c]) return map[c];
+  if(c==='Backspace') return P==='mac'?'delete':'backspace';
+  if(c==='Delete') return 'delete';
+  const k=(e.key||'').toLowerCase(); if(k==='+')return 'plus'; if(k==='-')return 'minus'; if(k===' ')return 'space';
+  return k||c.toLowerCase();
+}
+const MOD_KEYS=new Set(['Control','Shift','Alt','Meta','AltGraph','OS']);
+function tokenFromEvent(e){ return canon([...modsFromEvent(e),keyFromEvent(e)].join('+')); }
+
+/* labels */
+function modLabel(m){ const P=SAVE.d.platform; if(m==='meta') return ctrlAsCmd()?'Cmd (your Ctrl)':'Cmd'; if(m==='alt')return P==='mac'?'Option':'Alt'; if(m==='ctrl')return 'Ctrl'; if(m==='shift')return 'Shift'; return m; }
+const KEY_LABEL={left:'←',right:'→',up:'↑',down:'↓',enter:'Enter',space:'Space',esc:'Esc',backspace:'Backspace',delete:'Delete',plus:'+',minus:'−',tab:'Tab'};
+function keyLabel(k){ return KEY_LABEL[k]||k.toUpperCase(); }
+function tokLabel(tok){ const {mods,key}=splitTok(tok); return [...mods.map(modLabel),keyLabel(key)].join('+'); }
+function capHTML(part,isMod,opts={}){
+  const cls=isMod?('mod-'+part):''; const lbl=isMod?modLabel(part):keyLabel(part);
+  return `<span class="cap ${cls} ${opts.big?'big':''} ${opts.hidden?'hidden-key':''} ${opts.click?'clickable':''}" data-k="${part}" ${opts.click?`data-fallback="${opts.click}"`:''} style="position:relative">${opts.hidden?'?':lbl}</span>`;
+}
+function capsHTML(tok,opts={}){
+  const {mods,key}=splitTok(tok); const parts=[];
+  mods.forEach(m=>parts.push(capHTML(m,true,opts))); parts.push(capHTML(key,false,{...opts,hidden:opts.hideKey}));
+  return `<span class="kc">${parts.join('<span class="plus">+</span>')}</span>`;
+}
+function gestureHTML(g,opts={}){
+  const mods=g.mods[SAVE.d.platform].split('+');
+  const where=g.area==='title'?'drag clip title bar':g.area==='body'?'drag clip body':'drag';
+  return `<span class="kc">${mods.map(m=>capHTML(m,true,opts)).join('<span class="plus">+</span>')}<span class="plus">+</span><span class="mouseglyph">🖱 ${where}</span></span>`;
+}
+/* keys of an action for the current platform (canonical) */
+function actKeys(id){ const a=DATA.actions[id]; if(!a)return []; const P=SAVE.d.platform; const list=a.seq?a.seq[P]:(a.keys?a.keys[P]:[]); return list.map(canon); }
+function actHintHTML(id,level,opts={}){
+  const a=DATA.actions[id]; const P=SAVE.d.platform;
+  if(a.kind==='drag') return gestureHTML(a.gesture,opts);
+  if(a.seq) return a.seq[P].map(t=>capsHTML(canon(t),opts)).join('<span class="plus"> then </span>');
+  const ks=actKeys(id); const acc=a.accept||[0];
+  const shown=acc.map(i=>ks[i]);
+  let h=shown.map(t=>capsHTML(t,{...opts,hideKey:level===2})).join('<span class="plus"> or </span>');
+  if(a.kind==='hold') h+=`<span class="plus"> hold</span>`;
+  return h;
+}
+
+/* inventory lookup for presses outside the simulated lesson */
+const INV_TOK={};
+function buildInvLookup(){
+  const P=SAVE.d.platform; for(const k in INV_TOK)delete INV_TOK[k];
+  const modMap={ctrl:'ctrl',cmd:'meta',alt:'alt',option:'alt',shift:'shift'};
+  INVENTORY.forEach(([id,name,win,mac])=>{
+    const s=P==='mac'?mac:win; if(!s)return;
+    s.split(/\s+or\s+|,\s*|\s+and\s+/).forEach(part=>{
+      part=part.trim(); if(!part||/click|drag|scroll|then|hold|\(|…|\//i.test(part))return;
+      const bits=part.split('+').map(x=>x.trim()).filter(Boolean); if(part.endsWith('++'))bits.push('plus');
+      const mods=[]; let key=null, bad=false;
+      bits.forEach(b=>{const l=b.toLowerCase(); if(modMap[l])mods.push(modMap[l]); else if(!key)key=l; else bad=true;});
+      if(bad||!key)return;
+      const km={'-':'minus','+':'plus',delete:P==='mac'?'delete':'delete',backspace:P==='mac'?'delete':'backspace',escape:'esc',return:'enter','left arrow':'left','right arrow':'right','up arrow':'up','down arrow':'down'};
+      key=km[key]||key; if(key.length>1&&!['enter','space','esc','tab','delete','backspace','left','right','up','down','plus','minus','home','end','pageup','pagedown'].includes(key)&&!/^f\d+$/.test(key))return;
+      const tok=canon([...mods,key].join('+')); (INV_TOK[tok]=INV_TOK[tok]||[]).push({id,name});
+    });
+  });
+}
+
+/* ═══ pointer gestures on the DAW ═══ */
+const PTR={down:null};
+function initPointer(){
+  const daw=$('#daw');
+  daw.addEventListener('contextmenu',e=>e.preventDefault());
+  daw.addEventListener('pointerdown',e=>{
+    if(e.button!==0&&e.pointerType==='mouse')return;
+    const role=e.target.closest('[data-role]'); const lane=e.target.closest('.lane'); const hdr=e.target.closest('.thdr');
+    const mods=[...new Set([...modsFromEvent(e),...TOUCH.latched()])];
+    PTR.down={x:e.clientX,y:e.clientY,role:role?role.dataset.role:null,clip:role?role.dataset.clip:null,track:lane?lane.dataset.track:(hdr?hdr.dataset.track:null),
+      b0:SIM.S?beatAtX(e.clientX):0,mods,moved:false,id:e.pointerId,inLanes:!!e.target.closest('#lanes')};
+    try{daw.setPointerCapture(e.pointerId);}catch(_){}
+    if(GAME.run&&GAME.run.cur&&!GAME.demoing) GAME.run.cur.touched=true;
+    e.preventDefault();
+  });
+  daw.addEventListener('pointermove',e=>{
+    const d=PTR.down; if(!d||d.id!==e.pointerId)return;
+    if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>=8) d.moved=true;
+    if(d.moved) GAME.dragPreview(d,e);
+  });
+  const up=e=>{
+    const d=PTR.down; if(!d||d.id!==e.pointerId)return; PTR.down=null;
+    const upMods=[...new Set([...modsFromEvent(e),...TOUCH.latched()])];
+    const b1=SIM.S?beatAtX(e.clientX):0;
+    const inp={type:d.moved?'drag':'click',role:d.role,clip:d.clip,track:d.track,mods:d.mods,upMods,b0:d.b0,b1,dx:e.clientX-d.x,inLanes:d.inLanes};
+    if(d.moved) inp.dBeats=Math.round((e.clientX-d.x)/SIM.beatPx);
+    GAME.onPointer(inp);
+    TOUCH.consume();
+  };
+  daw.addEventListener('pointerup',up); daw.addEventListener('pointercancel',e=>{PTR.down=null;});
+}
+function sameMods(a,b){ const A=MOD_ORDER.filter(m=>a.includes(m)), B=MOD_ORDER.filter(m=>b.includes(m)); return A.join()===B.join(); }
+
+/* ═══ touch mode: latching modifier strip ═══ */
+const TOUCH={on:false,lat:new Set(),lock:new Set(),
+  latched(){return this.on?[...this.lat,...this.lock]:[];},
+  consume(){this.lat.clear(); renderKbStrip();},
+  tap(m){ if(this.lock.has(m)){this.lock.delete(m);} else if(this.lat.has(m)){this.lat.delete(m);this.lock.add(m);} else this.lat.add(m); renderKbStrip(); }
+};
+
+/* ---- data.js ---- */
+/* ═══════════ DRILL DATA (prototype: 42.16 Arrangement View) ═══════════
+   Keys follow Ableton Live 12 Reference Manual ch. 42.16. Token format: mods + key,
+   mods = ctrl | alt | shift | meta (meta = Cmd). Alt on macOS = Option. */
+const DATA = {};
+
+DATA.actions = {
+  '16.1':{name:'Split Clip at Selection',kind:'press',keys:{win:['ctrl+e'],mac:['meta+e']},setup:'timeInBass',target:'sel',
+    task:'Split the Bass clip at the selected time',brief:'Select the time, then cut it. Every clip the selection touches gets split at its edges.',pri:'P1',sim:'F',browser:'Blocked'},
+  '16.2':{name:'Consolidate Selection into Clip',kind:'press',keys:{win:['ctrl+j'],mac:['meta+j']},setup:'timeAcrossDrums',target:'sel',
+    task:'Glue the selected Drums into one clip',brief:'Consolidate turns everything in the time selection into one clean clip. Great after a run of edits.',pri:'P1',sim:'F',browser:'Blocked'},
+  '16.3':{name:'Crop Selected Clips',kind:'press',keys:{win:['ctrl+shift+j'],mac:['meta+shift+j']},setup:'timeInVox',target:'sel',
+    task:'Crop the Verse Vox down to the selected time',brief:'Crop throws away everything in the clip outside your selection.',pri:'P2',sim:'F',browser:'Blocked'},
+  '16.4':{name:'Resize Clip When Insert Marker is at Clip Edge',kind:'seq',seq:{win:['enter','right'],mac:['enter','right']},setup:'edgeInsert',target:'insert',
+    task:'Lengthen the Verse Vox from its end: Enter, then Right',brief:'With the insert marker sitting on a clip edge, Enter grabs that edge. Then the arrows move it.',pri:'P3',sim:'F',browser:'—'},
+  '16.5':{name:'Slide Waveform',kind:'drag',gesture:{area:'body',mods:{win:'shift+alt',mac:'shift+alt'}},setup:'selVox',target:'body:v1',demo:{clip:'v1',dxPx:60},
+    task:'Slide the audio inside the Verse Vox clip',brief:'Shift+Alt and drag the clip body: the audio slides inside the clip, the clip stays put.',pri:'P2',sim:'P',browser:'—'},
+  '16.6':{name:'Stretch Warped Clip',kind:'drag',gesture:{area:'title',mods:{win:'shift',mac:'shift'}},setup:'selVox',target:'title:v1',demo:{clip:'v1',dxPx:70},
+    task:'Stretch the Verse Vox longer',brief:'Shift and drag the title bar of a warped clip to time-stretch it.',pri:'P2',sim:'P',browser:'—'},
+  '16.7':{name:'Select Time Within Clip',kind:'drag',gesture:{area:'title',mods:{win:'shift+alt',mac:'shift+alt'}},setup:'selVox',target:'title:v1',demo:{clip:'v1',dxPx:80},
+    task:'Select time inside the Verse Vox from its title bar',brief:'Shift+Alt and drag along the title bar to select time inside the clip without moving it.',pri:'P3',sim:'F',browser:'—'},
+  '16.8':{name:'Create Fade/Crossfade',kind:'press',keys:{win:['ctrl+alt+f'],mac:['meta+alt+f']},setup:'timeFadeVox',target:'sel',
+    task:'Fade in the Verse Vox across the selection',brief:'Select time across a clip edge, then create the fade. Across two touching clips you get a crossfade.',pri:'P1',sim:'F',browser:'—'},
+  '16.9':{name:'Delete Fades/Crossfades in Selected Clip(s)',kind:'press',keys:{win:['ctrl+alt+backspace'],mac:['meta+alt+delete']},setup:'voxFades',target:'clip:v1',
+    task:'Delete the fades on the selected clip',brief:'Clears every fade and crossfade on the selected clips in one go.',pri:'P2',sim:'F',browser:'—'},
+  '16.10':{name:'Momentarily Toggle Fade Handles',kind:'hold',keys:{win:['f'],mac:['f']},minMs:350,setup:'plain',target:'lanes',
+    task:'Hold F to show the fade handles, then let go',brief:'Hold F and the fade handles appear on every audio clip. Let go and they hide again.',pri:'P2',sim:'F',browser:'—'},
+  '16.11':{name:'Toggle Loop Brace',kind:'press',keys:{win:['ctrl+l'],mac:['meta+l']},setup:'timeForLoop',target:'sel',
+    task:'Loop the selected bars',brief:'With time selected, this sets the loop brace to it and switches the loop on.',pri:'P1',sim:'F',browser:'Blocked'},
+  '16.12':{name:'Adjust Loop Brace Length',kind:'press',keys:{win:['ctrl+right','ctrl+left'],mac:['meta+right','meta+left']},accept:[0],wrongDir:'That shortens it. Lengthen = right arrow.',setup:'loopSet',target:'loop',
+    task:'Lengthen the loop by a bar',brief:'Ctrl/Cmd with the arrows grows or shrinks the loop brace.',pri:'P2',sim:'F',browser:'—'},
+  '16.13':{name:'Select Loop Brace Contents',kind:'press',keys:{win:['ctrl+shift+l'],mac:['meta+shift+l']},setup:'loopSet',target:'loop',
+    task:'Select everything inside the loop',brief:'Turns the loop brace into a time selection across every track.',pri:'P1',sim:'F',browser:'—'},
+  '16.14':{name:'Insert Silence',kind:'press',keys:{win:['ctrl+i'],mac:['meta+i']},setup:'timeBars5to6',target:'sel',
+    task:'Insert two bars of silence at the selection',brief:'Pushes everything after the selection later, on every track. Room for a break.',pri:'P1',sim:'F',browser:'—'},
+  '16.15':{name:'Cut Time',kind:'press',keys:{win:['ctrl+shift+x'],mac:['meta+shift+x']},setup:'timeBars5to6',target:'sel',
+    task:'Cut these two bars out of the song',brief:'Removes the selected time on every track and keeps it to paste elsewhere.',pri:'P2',sim:'F',browser:'—'},
+  '16.16':{name:'Copy Time',kind:'press',keys:{win:['ctrl+shift+c'],mac:['meta+shift+c']},setup:'timeBars5to6',target:'sel',
+    task:'Copy these two bars of the whole song',brief:'Copies the selected time across every track, ready for Paste Time.',pri:'P2',sim:'F',browser:'Blocked'},
+  '16.17':{name:'Paste Time',kind:'press',keys:{win:['ctrl+shift+v'],mac:['meta+shift+v']},setup:'pasteReady',target:'insert',
+    task:'Paste the copied bars at the insert marker',brief:'Inserts copied time at the insert marker and pushes the rest later.',pri:'P2',sim:'F',browser:'—'},
+  '16.18':{name:'Duplicate Time',kind:'press',keys:{win:['ctrl+shift+d'],mac:['meta+shift+d']},setup:'timeBars5to6',target:'sel',
+    task:'Duplicate these two bars across the song',brief:'Copies the selected time and drops it right after, on every track.',pri:'P1',sim:'F',browser:'Blocked'},
+  '16.19':{name:'Delete Time',kind:'press',keys:{win:['ctrl+shift+delete'],mac:['meta+shift+delete']},setup:'timeBars5to6',target:'sel',
+    task:'Delete these two bars and close the gap',brief:'Removes the selected time on every track and pulls the rest earlier.',pri:'P1',sim:'F',browser:'Drill Mode'},
+  '16.20':{name:'Fold/Unfold Selected Tracks',kind:'press',keys:{win:['u','left','right'],mac:['u','left','right']},accept:[0,1],wrongDir:'Right unfolds. Fold = U (or Left).',setup:'trackSel',target:'header:keys',
+    task:'Fold the selected Keys track',brief:'U folds or unfolds the selected tracks. Left folds, Right unfolds.',pri:'P2',sim:'F',browser:'—'},
+  '16.21':{name:'Unfold All Tracks',kind:'press',keys:{win:['alt+u'],mac:['alt+u']},setup:'folded',target:'hdrs',
+    task:'Unfold every track',brief:'One move to open every folded track.',pri:'P3',sim:'F',browser:'—'},
+  '16.22':{name:'Adjust Height of Selected Tracks/Clips',kind:'press',keys:{win:['alt+plus','alt+minus'],mac:['alt+plus','alt+minus']},accept:[0],wrongDir:'That makes it shorter. Taller = +.',setup:'trackSel',target:'header:keys',
+    task:'Make the selected Keys track taller',brief:'Alt/Option with + or − changes the height of the selected tracks.',pri:'P3',sim:'F',browser:'—'},
+  '16.23':{name:'Scroll Display to Follow Playback',kind:'press',keys:{win:['ctrl+shift+f'],mac:['alt+shift+f']},setup:'plain',target:'ctrl:follow',
+    task:'Turn on Follow so the view tracks the playhead',brief:'Follow keeps the playhead in view while the song plays.',pri:'P3',sim:'F',browser:'—',
+    note:'Windows: 42.16 prints Ctrl+Shift+F, 42.9 prints Alt+Shift+F (check V1).'},
+  '16.24':{name:'Scroll Display Left/Right of Selection',kind:'drag',gesture:{area:'any',mods:{win:'ctrl+alt',mac:'meta+alt'}},setup:'zoomedIn',target:'lanes',demo:{clip:null,dxPx:-120},
+    task:'Scroll the arrangement sideways with a modifier-drag',brief:'Hold Ctrl+Alt (Cmd+Option on Mac) and drag to scroll the display.',pri:'P3',sim:'F',browser:'—'},
+  '16.25':{name:'Optimize Arrangement Height',kind:'press',keys:{win:['h'],mac:['h']},setup:'messyHeights',target:'hdrs',
+    task:'Fit every track into the window height',brief:'H sizes all tracks so they fill the window.',pri:'P1',sim:'F',browser:'—'},
+  '16.26':{name:'Optimize Arrangement Width',kind:'press',keys:{win:['w'],mac:['w']},setup:'zoomedIn',target:'ruler',
+    task:'Zoom out to see the whole song',brief:'W fits the whole song into the window width.',pri:'P1',sim:'F',browser:'—'},
+  '16.27':{name:'Deactivate Selection',kind:'press',keys:{win:['0'],mac:['0']},setup:'selBass',target:'clip:b1',
+    task:'Deactivate the selected Bass clip',brief:'0 mutes the selected clips without deleting them. Press again to bring them back.',pri:'P2',sim:'F',browser:'—'},
+  '16.28':{name:'Nudge Selection Left/Right',kind:'press',keys:{win:['right','left'],mac:['right','left']},accept:[0],wrongDir:'Wrong way. Later = right arrow.',setup:'selBass2',target:'clip:b2',
+    task:'Nudge the selected clip one beat later',brief:'The arrows nudge selected clips along the grid (Move Clips with Arrow Keys is on by default).',pri:'P1',sim:'F',browser:'—'},
+  '16.29':{name:'Reverse Audio Clip Selection',kind:'press',keys:{win:['r'],mac:['r']},setup:'selVox',target:'clip:v1',
+    task:'Reverse the selected vocal',brief:'R flips the selected audio backwards. Audio only.',pri:'P1',sim:'F',browser:'—'},
+  '16.30':{name:'Zoom to Arrangement Time Selection',kind:'press',keys:{win:['z'],mac:['z']},setup:'timeBars5to6',target:'sel',
+    task:'Zoom in on the selection',brief:'Z fills the window with the time selection.',pri:'P1',sim:'F',browser:'—'},
+  '16.31':{name:'Zoom Back from Arrangement Time Selection',kind:'press',keys:{win:['x'],mac:['x']},setup:'zoomedSel',target:'ruler',
+    task:'Zoom back out to where you were',brief:'X undoes the last Z.',pri:'P1',sim:'F',browser:'—'},
+  '16.32':{name:'Play from Insert Marker in Selected Clip',kind:'press',keys:{win:['ctrl+space'],mac:['alt+space']},setup:'clipWithInsert',target:'insert',
+    task:'Play from the insert marker inside the selected clip',brief:'Starts playback right where the insert marker sits.',pri:'P2',sim:'F',browser:'—'},
+  '16.33':{name:'Move Insert Marker to Playhead Position',kind:'press',keys:{win:['ctrl+shift+space'],mac:['meta+shift+space']},setup:'playheadParked',target:'playhead',
+    task:'Bring the insert marker to the playhead',brief:'Drops the insert marker wherever playback stopped.',pri:'P2',sim:'F',browser:'—'},
+  '16.34':{name:'Jump to Highlighted Track Title Bar',kind:'press',keys:{win:['esc'],mac:['esc']},setup:'selBass',target:'header:bass',
+    task:'Jump to the selected clip\'s track title',brief:'Esc hops from a clip to its track\'s title bar.',pri:'P3',sim:'F',browser:'—'},
+  '16.35':{name:'Move Focus to Mixer',kind:'press',keys:{win:['alt+shift+m'],mac:['alt+shift+m']},setup:'plain',target:'hdrs',
+    task:'Move keyboard focus to the mixer',brief:'Sends keyboard focus to the mixer controls.',pri:'P3',sim:'P',browser:'—'},
+  // extras the sim understands, so a wrong-but-real shortcut does something
+  '20.1':{name:'Play / Stop',kind:'press',keys:{win:['space'],mac:['space']},extra:true},
+  '5.5':{name:'Delete',kind:'press',keys:{win:['delete'],mac:['delete']},extra:true},
+};
+
+DATA.lessons = [
+  {id:'L1',title:'Cut & Glue',actions:['16.1','16.2','16.3','16.29','16.27']},
+  {id:'L2',title:'Fades',actions:['16.8','16.9','16.10']},
+  {id:'L3',title:'Time Commands',actions:['16.14','16.15','16.16','16.17','16.18','16.19']},
+  {id:'L4',title:'Loop & Playback',actions:['16.11','16.12','16.13','16.32','16.33','16.23']},
+  {id:'L5',title:'View & Zoom',actions:['16.25','16.26','16.30','16.31','16.24','16.28']},
+  {id:'L6',title:'Tracks & Focus',actions:['16.20','16.21','16.22','16.34','16.35']},
+  {id:'L7',title:'Clip Surgery',actions:['16.5','16.6','16.7','16.4']},
+  {id:'C',title:'Combo Drill',combo:true,combos:['c1','c2','c3']},
+];
+
+DATA.combos = {
+  c1:{name:'Reverse swell',task:'Make a reverse-cymbal swell into the drop',setup:'plain',steps:[
+    {sel:'time',tracks:['crash'],start:31,end:32,label:'Select the last beat of the Crash clip'},
+    {action:'16.1',look:'The blue box is the last beat of the Crash clip.'},{action:'16.29',look:'That last beat is now its own small clip, still selected.'},{action:'16.8',look:'The selection starts right on the front edge of the small piece.'}]},
+  c2:{name:'Extend the hook',task:'Double the hook across all tracks, then see the whole song',setup:'plain',steps:[
+    {sel:'time',tracks:'any',start:32,end:40,label:'Select bars 9–10 (the hook) on any track'},
+    {action:'16.18',look:'The blue box is bars 9–10: the hook.'},{action:'16.26',look:'The song is now longer than the window. Part of it is off screen.'}]},
+  c3:{name:'Loop to section',task:'Turn a 4-bar idea into a 12-bar section',mission:true,setup:'plain',steps:[
+    {sel:'time',tracks:'any',start:0,end:16,label:'Select bars 1–4 on any track'},
+    {action:'16.11',look:'The blue box is bars 1–4: your idea.'},{action:'16.13',look:'The gold loop brace in the ruler now covers bars 1–4.'},{action:'16.18',look:'Bars 1–4 are selected on every track.'},{action:'16.18',look:'The selection moved onto the copy. Once more for 12 bars.'}]},
+};
+
+/* Base arrangement: 12 bars = 48 beats */
+DATA.scenario = () => ({
+  len:48,
+  tracks:[
+    {id:'drums',name:'Drums',type:'audio',color:'#4AA68D',h:1,folded:false,clips:[
+      {id:'d1',name:'Drums A',start:0,len:16},{id:'d2',name:'Drums B',start:16,len:16},{id:'d3',name:'Drums C',start:32,len:16}]},
+    {id:'bass',name:'Bass',type:'midi',color:'#00E5FF',h:1,folded:false,clips:[
+      {id:'b1',name:'Bassline',start:0,len:32},{id:'b2',name:'Bass Drop',start:32,len:16}]},
+    {id:'keys',name:'Keys',type:'midi',color:'#B07FFF',h:1,folded:false,clips:[
+      {id:'k1',name:'Chords',start:8,len:16},{id:'k2',name:'Chords 2',start:24,len:16}]},
+    {id:'vox',name:'Vox',type:'audio',color:'#FF8500',h:1,folded:false,clips:[
+      {id:'v1',name:'Verse Vox',start:16,len:12},{id:'v2',name:'Hook Vox',start:32,len:12}]},
+    {id:'crash',name:'Crash',type:'audio',color:'#FFD447',h:1,folded:false,clips:[
+      {id:'c1',name:'Crash',start:28,len:4}]},
+  ],
+  sel:{kind:null,clips:[],tracks:[],start:0,end:0},
+  insert:{track:'drums',beat:0},
+  loop:{start:0,end:16,on:false},
+  playhead:0,playing:false,follow:false,
+  view:{start:0,end:48},zoomStack:[],
+  clipTime:null,focus:'arrangement',titleTrack:null,
+  fadeHandles:false,edge:null,fitH:false,
+});
+
+/* Setups put the arrangement into the state each prompt needs */
+DATA.setups = {
+  plain:S=>{},
+  timeInBass:S=>setTime(S,['bass'],8,12),
+  timeAcrossDrums:S=>setTime(S,['drums'],12,20),
+  timeInVox:S=>setTime(S,['vox'],20,24),
+  timeFadeVox:S=>setTime(S,['vox'],14,18),
+  timeForLoop:S=>setTime(S,['drums'],16,32),
+  timeBars5to6:S=>setTime(S,['drums'],16,24),
+  selVox:S=>selClips(S,['v1']),
+  selBass:S=>selClips(S,['b1']),
+  selBass2:S=>selClips(S,['b2']),
+  voxFades:S=>{const c=findClip(S,'v1');c.fadeIn=2;c.fadeOut=3;selClips(S,['v1']);},
+  pasteReady:S=>{setTime(S,['drums'],8,12);doCopyTime(S);S.sel={kind:null,clips:[],tracks:[],start:0,end:0};S.insert={track:'drums',beat:24};},
+  loopSet:S=>{S.loop={start:0,end:16,on:true};},
+  clipWithInsert:S=>{selClips(S,['b1']);S.insert={track:'bass',beat:10};},
+  playheadParked:S=>{S.playhead=20;S.insert={track:'drums',beat:4};},
+  zoomedIn:S=>{S.view={start:16,end:28};S.zoomStack=[];},
+  zoomedSel:S=>{setTime(S,['drums'],16,24);S.zoomStack=[{start:0,end:48}];S.view={start:15,end:25};},
+  trackSel:S=>{S.sel={kind:'tracks',clips:[],tracks:['keys'],start:0,end:0};},
+  folded:S=>{trackById(S,'keys').folded=true;trackById(S,'vox').folded=true;trackById(S,'bass').folded=true;},
+  edgeInsert:S=>{S.insert={track:'vox',beat:28};},
+  messyHeights:S=>{trackById(S,'drums').h=3;trackById(S,'keys').folded=true;trackById(S,'crash').h=2;},
+};
+
+/* Sergeant lines */
+DATA.voice = {
+  brief:['Listen up, recruit.','Eyes on the arrangement.','Hands on the keys.','This one matters in every session.'],
+  praise:['Clean.','Good. Again.','That\'s the shape.','Sharp.','Now you\'re moving.','Textbook.'],
+  hype:{3:'Locked in.',5:'On fire.',8:'Drill-ready.',12:'Hive frequency.',16:'Unstoppable.',20:'MAXED. Salute.'},
+  wrong:['Wrong order, recruit.','Not that one.','Check your hands.','Reset. Again.'],
+  idle:['Hands on the keys, recruit.','The clock is not your friend.','Show me what you learned.'],
+  learned:['Learned. Next.','Logged. Moving on.','That one\'s yours.'],
+};
+
+/* ═══ Coach copy: what the beginner is looking at, and what changed ═══
+   look   = names the thing on screen in plain words (shown under the target)
+   result = what just happened, so "invisible" actions still show a change
+   anchor = where the coach points when the action's target is a big area */
+DATA.coach = {
+  '16.1':{look:'The blue box is a time selection on the Bass clip.',result:'Split. The clip is now three pieces: before, inside and after the box.'},
+  '16.2':{look:'The blue box covers the end of Drums A and the start of Drums B.',result:'Glued. Everything inside the box is now one clip.'},
+  '16.3':{look:'The blue box is the part of Verse Vox you want to keep.',result:'Cropped. Everything outside the box is gone.'},
+  '16.4':{look:'The white line on the end of Verse Vox is the insert marker. It sits right on the clip edge.',result:'Enter grabbed the edge, → moved it. The clip is one beat longer.'},
+  '16.5':{look:'The clip body is the waveform area under the coloured title strip.',result:'The audio slid inside the clip. The clip itself stayed put.'},
+  '16.6':{look:'The title bar is the coloured strip with the clip name on it.',result:'Stretched. ⇔ in the title means the audio now plays slower to fill the clip.'},
+  '16.7':{look:'The title bar is the coloured strip with the clip name on it.',result:'Time is selected inside the clip. Nothing moved.'},
+  '16.8':{look:'The blue box crosses the start of Verse Vox.',result:'Fade-in drawn: the white ramp brings the volume up from silence.'},
+  '16.9':{look:'The white diagonal lines at both ends of the clip are fades.',result:'Fades gone. The clip starts and ends at full volume again.'},
+  '16.10':{look:'Fade handles are tiny squares on the top corners of audio clips. They stay hidden until F is held.',result:'The handles showed while F was down and hid when you let go.',anchor:'clip:v1'},
+  '16.11':{look:'The grey bar in the ruler is the loop brace. The blue box is bars 5–8.',result:'Loop on. The brace jumped to your selection and turned gold.'},
+  '16.12':{look:'The gold bar in the ruler is the loop brace (the part that repeats).',result:'The loop is one bar longer.'},
+  '16.13':{look:'The gold bar in the ruler is the loop brace.',result:'Everything under the loop is now selected, on every track.'},
+  '16.14':{look:'The blue box is bars 5–6.',result:'Two empty bars pushed in. Everything after them moved later, on every track.'},
+  '16.15':{look:'The blue box is bars 5–6.',result:'Cut. Those bars are gone from every track and the song closed the gap. They wait for Paste Time.'},
+  '16.16':{look:'The blue box is bars 5–6.',result:'Copied. Nothing moves yet: the bars wait for Paste Time.'},
+  '16.17':{look:'The white line on Drums is the insert marker. Pasted time lands here.',result:'Pasted. The copied bars went in at the marker and pushed the rest later.'},
+  '16.18':{look:'The blue box is bars 5–6.',result:'Duplicated. A copy follows right after, and the selection moved onto it.'},
+  '16.19':{look:'The blue box is bars 5–6.',result:'Deleted. The song closed the gap. Nothing was kept to paste.'},
+  '16.20':{look:'The highlighted name on the left is the selected track: Keys.',result:'Folded. The track shrank to a thin strip. U again opens it.'},
+  '16.21':{look:'Thin strips on the left are folded (closed) tracks.',result:'Every track is open again.',anchor:'header:keys'},
+  '16.22':{look:'The highlighted name on the left is the selected track: Keys.',result:'Keys is taller. On US keyboards + is Shift and =; the game takes either.',note:'+ is the = key (Shift optional here).'},
+  '16.23':{look:'FOLLOW in the control bar says whether the view chases the playhead.',result:'Follow is on: the view now scrolls with playback.'},
+  '16.24':{look:'You are zoomed in, so part of the song is off screen.',result:'Scrolled. Same zoom, a different part of the song.'},
+  '16.25':{look:'The track heights are uneven and one track is folded.',result:'Every track now shares the window height.'},
+  '16.26':{look:'You are zoomed in on a few bars. The ruler shows which ones.',result:'Zoomed out. The whole song fits the window.'},
+  '16.27':{look:'The white outline marks the selected clip: Bassline.',result:'Greyed out: the clip is still there but silent. 0 again brings it back.'},
+  '16.28':{look:'The white outline marks the selected clip: Bass Drop.',result:'Nudged one beat later.'},
+  '16.29':{look:'The white outline marks the selected clip: Verse Vox.',result:'Reversed. ◀ in the title means it now plays backwards.'},
+  '16.30':{look:'The blue box is bars 5–6.',result:'Zoomed in on the box. X takes you back.'},
+  '16.31':{look:'You are zoomed in after a Z. The ruler shows only a few bars.',result:'Back to the view you had before Z.'},
+  '16.32':{look:'The white line inside Bassline is the insert marker.',result:'Playing from the marker. The orange line is the playhead.'},
+  '16.33':{look:'Orange line = playhead (where playback stopped). White line = insert marker.',result:'The insert marker jumped to the playhead.'},
+  '16.34':{look:'The white outline marks the selected clip on the Bass track.',result:'Jumped to the Bass track title on the left. Arrow keys now move between tracks.'},
+  '16.35':{anchor:'mixer',look:'The small bars on each track name are its mixer controls.',result:'Keyboard focus is on the mixer now (lit up on the left).'},
+};
+DATA.voice.idleTrain=['Hands on the keys, recruit.','Take your time. Find the keys under the box.','Press Show me and watch it once more.'];
+DATA.voice.intro='This is a simulator: nothing touches your real Ableton, and every mistake rewinds. Relax.';
+
+/* ---- sim.js ---- */
+/* ═══════════ ARRANGEMENT SIMULATOR ═══════════
+   One state object S. Effects mutate S and return {ok:true} or {ok:false,why,need}.
+   Rendering rebuilds the DOM from S (small enough to redraw every change). */
+const clone = o => JSON.parse(JSON.stringify(o));
+let _uid = 100;
+const newId = p => p + '_' + (++_uid);
+function trackById(S,id){return S.tracks.find(t=>t.id===id);}
+function findClip(S,id){for(const t of S.tracks)for(const c of t.clips)if(c.id===id)return c;return null;}
+function trackOfClip(S,id){return S.tracks.find(t=>t.clips.some(c=>c.id===id));}
+function setTime(S,tracks,s,e){S.sel={kind:'time',clips:[],tracks:[...tracks],start:s,end:e};}
+function selClips(S,ids){S.sel={kind:'clips',clips:[...ids],tracks:[],start:0,end:0};}
+function clearSel(S){S.sel={kind:null,clips:[],tracks:[],start:0,end:0};}
+const cEnd = c => c.start + c.len;
+function hashStr(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+
+function initClip(c){
+  c.offset=c.offset||0;c.rev=!!c.rev;c.inactive=!!c.inactive;c.fadeIn=c.fadeIn||0;c.fadeOut=c.fadeOut||0;
+  c.stretch=c.stretch||1;c.seed=c.seed||hashStr(c.id);return c;
+}
+function buildScenario(setupName){
+  const S=DATA.scenario();
+  S.tracks.forEach(t=>t.clips.forEach(initClip));
+  const fn=DATA.setups[setupName]||DATA.setups.plain; fn(S);
+  return S;
+}
+/* clips touched by the selection */
+function selectedClips(S){
+  if(S.sel.kind==='clips') return S.sel.clips.map(id=>findClip(S,id)).filter(Boolean);
+  if(S.sel.kind==='time'){const out=[];S.sel.tracks.forEach(tid=>{const t=trackById(S,tid);if(t)t.clips.forEach(c=>{if(c.start<S.sel.end&&cEnd(c)>S.sel.start)out.push(c);});});return out;}
+  return [];
+}
+function selTrackIds(S){
+  if(S.sel.kind==='tracks'||S.sel.kind==='time') return S.sel.tracks.slice();
+  if(S.sel.kind==='clips') return [...new Set(S.sel.clips.map(id=>{const t=trackOfClip(S,id);return t&&t.id;}).filter(Boolean))];
+  return [];
+}
+/* split clip c on track t at beat b; returns the right-hand piece (or null) */
+function splitAt(t,c,b){
+  if(b<=c.start+1e-6||b>=cEnd(c)-1e-6) return null;
+  const x0=b-c.start, r=clone(c);
+  r.id=newId(c.id.split('_')[0]); r.start=b; r.len=c.len-x0;
+  if(c.rev){ r.offset=c.offset; c.offset=c.offset+(c.len-x0)/c.stretch; }
+  else { r.offset=c.offset+x0/c.stretch; }
+  c.len=x0; r.fadeIn=0; c.fadeOut=0;
+  t.clips.splice(t.clips.indexOf(c)+1,0,r);
+  return r;
+}
+function splitTrackAt(t,b){ t.clips.slice().forEach(c=>splitAt(t,c,b)); }
+function insertTime(S,at,d,onlyTracks){
+  S.tracks.forEach(t=>{ if(onlyTracks&&!onlyTracks.includes(t.id))return; splitTrackAt(t,at); t.clips.forEach(c=>{if(c.start>=at-1e-6)c.start+=d;}); });
+  S.len+=d;
+  if(S.loop.start>=at){S.loop.start+=d;S.loop.end+=d;}
+}
+function deleteTime(S,s,e){
+  const d=e-s;
+  S.tracks.forEach(t=>{ splitTrackAt(t,s); splitTrackAt(t,e);
+    t.clips=t.clips.filter(c=>!(c.start>=s-1e-6&&cEnd(c)<=e+1e-6));
+    t.clips.forEach(c=>{if(c.start>=e-1e-6)c.start-=d;}); });
+  S.len=Math.max(4,S.len-d);
+  if(S.loop.start>=e){S.loop.start-=d;S.loop.end-=d;}
+}
+function doCopyTime(S){
+  const s=S.sel.start,e=S.sel.end,T=clone(S),out={d:e-s,tracks:{}};
+  T.tracks.forEach(t=>{splitTrackAt(t,s);splitTrackAt(t,e);
+    out.tracks[t.id]=t.clips.filter(c=>c.start>=s-1e-6&&cEnd(c)<=e+1e-6).map(c=>Object.assign(c,{start:c.start-s}));});
+  S.clipTime=out;
+}
+function pasteTime(S,at){
+  const ct=S.clipTime; insertTime(S,at,ct.d);
+  S.tracks.forEach(t=>{(ct.tracks[t.id]||[]).forEach(p=>{const c=clone(p);c.id=newId(p.id.split('_')[0]);c.start=at+p.start;t.clips.push(c);});
+    t.clips.sort((a,b)=>a.start-b.start);});
+}
+const needTime = {ok:false,why:'Nothing happens: there is no time selection.',need:'Select time first.'};
+const needClip = {ok:false,why:'Nothing happens: no clip is selected.',need:'Select a clip first.'};
+const needTrack = {ok:false,why:'Nothing happens: no track is selected.',need:'Select a track first.'};
+
+/* Effects by action id. arg = {keyIndex, drag} */
+const FX = {
+  '16.1':S=>{ if(S.sel.kind!=='time')return needTime; let n=0;
+    S.sel.tracks.forEach(tid=>{const t=trackById(S,tid);t.clips.slice().forEach(c=>{if(splitAt(t,c,S.sel.start))n++;});t.clips.slice().forEach(c=>{if(splitAt(t,c,S.sel.end))n++;});});
+    if(!n) return {ok:false,why:'Nothing to split: the selection lines up with clip edges already.',need:'Select time inside a clip.'};
+    S.anim={type:'split',beats:[S.sel.start,S.sel.end],tracks:S.sel.tracks}; return {ok:true}; },
+  '16.2':S=>{ if(S.sel.kind!=='time')return needTime; const s=S.sel.start,e=S.sel.end; let any=false;
+    S.sel.tracks.forEach(tid=>{const t=trackById(S,tid); if(!t.clips.some(c=>c.start<e&&cEnd(c)>s))return; any=true;
+      splitTrackAt(t,s);splitTrackAt(t,e); t.clips=t.clips.filter(c=>!(c.start>=s-1e-6&&cEnd(c)<=e+1e-6));
+      const nc=initClip({id:newId(tid[0]+'x'),name:'Consolidated',start:s,len:e-s}); t.clips.push(nc); t.clips.sort((a,b)=>a.start-b.start); S.anim={type:'pulse',clips:[nc.id]}; });
+    if(!any) return {ok:false,why:'Nothing to consolidate: no clips in the selection.',need:'Select time over clips.'};
+    return {ok:true}; },
+  '16.3':S=>{ const cl=selectedClips(S); if(!cl.length)return needClip; if(S.sel.kind!=='time') return {ok:false,why:'Crop needs a time selection inside the clip.',need:'Select time inside the clip.'};
+    const s=S.sel.start,e=S.sel.end;
+    cl.forEach(c=>{const t=trackOfClip(S,c.id); const r=splitAt(t,c,e); if(r)t.clips.splice(t.clips.indexOf(r),1); const m=splitAt(t,c,s); if(m){t.clips.splice(t.clips.indexOf(c),1); S.anim={type:'pulse',clips:[m.id]};} else S.anim={type:'pulse',clips:[c.id]}; });
+    return {ok:true}; },
+  '16.4':(S,a)=>{ // a.sub: 0 = Enter, 1 = arrow
+    if(a.sub===0){ const t=trackById(S,S.insert.track); const b=S.insert.beat;
+      const c=t&&t.clips.find(c=>Math.abs(c.start-b)<1e-6||Math.abs(cEnd(c)-b)<1e-6);
+      if(!c) return {ok:false,why:'Enter does nothing here: the insert marker is not on a clip edge.',need:'Put the insert marker on a clip edge.'};
+      S.edge={clip:c.id,side:Math.abs(cEnd(c)-b)<1e-6?'end':'start'}; return {ok:true}; }
+    if(!S.edge) return {ok:false,why:'Press Enter first to grab the edge.',need:'Enter first.'};
+    const c=findClip(S,S.edge.clip), dir=a.dir;
+    if(S.edge.side==='end'){c.len=Math.max(1,c.len+dir);S.insert.beat=cEnd(c);} else {const ns=Math.max(0,c.start+dir);c.len+=c.start-ns;c.start=ns;S.insert.beat=c.start;}
+    S.anim={type:'pulse',clips:[c.id]}; return {ok:true}; },
+  '16.5':(S,a)=>{ const c=a.drag&&findClip(S,a.drag.clip); if(!c)return needClip; const t=trackOfClip(S,c.id);
+    if(t.type!=='audio') return {ok:false,why:'Slide Waveform works on audio clips.',need:'Use an audio clip.'};
+    c.offset=c.offset-a.drag.dBeats/c.stretch; selClips(S,[c.id]); S.anim={type:'pulse',clips:[c.id]}; return {ok:true}; },
+  '16.6':(S,a)=>{ const c=a.drag&&findClip(S,a.drag.clip); if(!c)return needClip; const t=trackOfClip(S,c.id);
+    if(t.type!=='audio') return {ok:false,why:'Stretching needs a warped audio clip.',need:'Use an audio clip.'};
+    const nl=Math.max(1,c.len+a.drag.dBeats); c.stretch=c.stretch*nl/c.len; c.len=nl; selClips(S,[c.id]); S.anim={type:'pulse',clips:[c.id]}; return {ok:true}; },
+  '16.7':(S,a)=>{ const c=a.drag&&findClip(S,a.drag.clip); if(!c)return needClip; const t=trackOfClip(S,c.id);
+    let s=Math.max(c.start,Math.min(a.drag.b0,a.drag.b1)), e=Math.min(cEnd(c),Math.max(a.drag.b0,a.drag.b1)); if(e-s<1)e=Math.min(cEnd(c),s+1);
+    setTime(S,[t.id],s,e); return {ok:true}; },
+  '16.8':S=>{ if(S.sel.kind!=='time')return needTime; const s=S.sel.start,e=S.sel.end; let n=0,ids=[];
+    S.sel.tracks.forEach(tid=>{const t=trackById(S,tid); if(t.type!=='audio')return;
+      t.clips.forEach(c=>{ if(s<=c.start+1e-6&&e>c.start){c.fadeIn=Math.min(c.len,e-c.start);n++;ids.push(c.id);} else if(s<cEnd(c)&&e>=cEnd(c)-1e-6){c.fadeOut=Math.min(c.len,cEnd(c)-s);n++;ids.push(c.id);} });});
+    if(!n) return {ok:false,why:'No fade: the selection has to cross the edge of an audio clip.',need:'Select across an audio clip edge.'};
+    S.anim={type:'fade',clips:ids}; return {ok:true}; },
+  '16.9':S=>{ const cl=selectedClips(S).filter(c=>c.fadeIn||c.fadeOut); if(!cl.length) return {ok:false,why:'Nothing happens: the selected clips have no fades.',need:'Select a clip with fades.'};
+    cl.forEach(c=>{c.fadeIn=0;c.fadeOut=0;}); S.anim={type:'pulse',clips:cl.map(c=>c.id)}; return {ok:true}; },
+  '16.10':(S,a)=>{ S.fadeHandles=!!a.down; return {ok:true}; },
+  '16.11':S=>{ if(S.sel.kind==='time'){S.loop={start:S.sel.start,end:S.sel.end,on:true};} else S.loop.on=!S.loop.on; S.anim={type:'loop'}; return {ok:true}; },
+  '16.12':(S,a)=>{ const d=a.keyIndex===1?-4:4; S.loop.end=Math.max(S.loop.start+4,S.loop.end+d); S.anim={type:'loop'}; return {ok:true}; },
+  '16.13':S=>{ setTime(S,S.tracks.map(t=>t.id),S.loop.start,S.loop.end); return {ok:true}; },
+  '16.14':S=>{ if(S.sel.kind!=='time')return needTime; insertTime(S,S.sel.start,S.sel.end-S.sel.start); S.anim={type:'gap',beats:[S.sel.start,S.sel.end]}; return {ok:true}; },
+  '16.15':S=>{ if(S.sel.kind!=='time')return needTime; doCopyTime(S); const s=S.sel.start; deleteTime(S,s,S.sel.end); clearSel(S); S.insert={track:S.insert.track,beat:s}; S.anim={type:'close',beat:s}; return {ok:true}; },
+  '16.16':S=>{ if(S.sel.kind!=='time')return needTime; doCopyTime(S); S.anim={type:'copy'}; return {ok:true}; },
+  '16.17':S=>{ if(!S.clipTime) return {ok:false,why:'Nothing to paste: no time has been copied.',need:'Copy time first.'};
+    const at=S.sel.kind==='time'?S.sel.start:S.insert.beat; pasteTime(S,at); setTime(S,S.tracks.map(t=>t.id),at,at+S.clipTime.d); S.anim={type:'gap',beats:[at,at+S.clipTime.d]}; return {ok:true}; },
+  '16.18':S=>{ if(S.sel.kind!=='time')return needTime; const s=S.sel.start,e=S.sel.end; doCopyTime(S); const ct=S.clipTime; pasteTime(S,e); S.clipTime=ct;
+    setTime(S,S.tracks.map(t=>t.id),e,e+(e-s)); S.anim={type:'gap',beats:[e,e+(e-s)]}; return {ok:true}; },
+  '16.19':S=>{ if(S.sel.kind!=='time')return needTime; const s=S.sel.start; deleteTime(S,s,S.sel.end); clearSel(S); S.insert={track:S.insert.track,beat:s}; S.anim={type:'close',beat:s}; return {ok:true}; },
+  '16.20':(S,a)=>{ const ids=selTrackIds(S); if(!ids.length)return needTrack;
+    ids.forEach(id=>{const t=trackById(S,id); t.folded = a.keyIndex===0 ? !t.folded : a.keyIndex===1;}); return {ok:true}; },
+  '16.21':S=>{ S.tracks.forEach(t=>t.folded=false); return {ok:true}; },
+  '16.22':(S,a)=>{ const ids=selTrackIds(S); if(!ids.length)return needTrack; ids.forEach(id=>{const t=trackById(S,id); t.h=Math.max(1,Math.min(4,t.h+(a.keyIndex===0?1:-1)));}); S.fitH=false; return {ok:true}; },
+  '16.23':S=>{ S.follow=!S.follow; return {ok:true}; },
+  '16.24':(S,a)=>{ const d=a.drag?a.drag.dBeats:0; if(Math.abs(d)<1) return {ok:false,why:'Drag further to scroll.',need:'Drag sideways.'};
+    const w=S.view.end-S.view.start; if(w>=S.len) return {ok:false,why:'Nothing to scroll: the whole song already fits.',need:'Zoom in first.'};
+    let ns=Math.max(0,Math.min(S.len-w,S.view.start-d)); if(Math.abs(ns-S.view.start)<0.5) ns=Math.max(0,Math.min(S.len-w,S.view.start+d)); S.view={start:ns,end:ns+w}; return {ok:true}; },
+  '16.25':S=>{ S.tracks.forEach(t=>{t.h=1;t.folded=false;}); S.fitH=true; return {ok:true}; },
+  '16.26':S=>{ S.view={start:0,end:S.len}; return {ok:true}; },
+  '16.27':S=>{ const cl=selectedClips(S); if(!cl.length)return needClip; cl.forEach(c=>c.inactive=!c.inactive); S.anim={type:'pulse',clips:cl.map(c=>c.id)}; return {ok:true}; },
+  '16.28':(S,a)=>{ if(S.sel.kind!=='clips')return needClip; const d=a.keyIndex===1?-1:1; const cl=selectedClips(S);
+    if(cl.some(c=>c.start+d<0)) return {ok:false,why:'Already at the start of the song.',need:''}; cl.forEach(c=>c.start+=d); S.anim={type:'pulse',clips:cl.map(c=>c.id)}; return {ok:true}; },
+  '16.29':S=>{ const cl=selectedClips(S).filter(c=>trackOfClip(S,c.id).type==='audio'); if(!cl.length) return {ok:false,why:'Reverse only works on audio clips.',need:'Select an audio clip.'};
+    cl.forEach(c=>{c.rev=!c.rev;}); S.anim={type:'flip',clips:cl.map(c=>c.id)}; return {ok:true}; },
+  '16.30':S=>{ if(S.sel.kind!=='time')return needTime; S.zoomStack.push(clone(S.view)); S.view={start:S.sel.start,end:S.sel.end}; return {ok:true}; },
+  '16.31':S=>{ if(!S.zoomStack.length) return {ok:false,why:'Nothing to zoom back from.',need:'Zoom in with Z first.'}; S.view=S.zoomStack.pop(); return {ok:true}; },
+  '16.32':S=>{ if(S.sel.kind!=='clips')return needClip; S.playhead=S.insert.beat; S.playing=true; return {ok:true}; },
+  '16.33':S=>{ S.insert={track:S.insert.track,beat:Math.round(S.playhead)}; S.anim={type:'insert'}; return {ok:true}; },
+  '16.34':S=>{ const ids=selTrackIds(S); if(!ids.length||S.sel.kind==='tracks') return {ok:false,why:'Nothing happens: select a clip first.',need:'Select a clip.'};
+    S.titleTrack=ids[0]; S.sel={kind:'tracks',clips:[],tracks:[ids[0]],start:0,end:0}; return {ok:true}; },
+  '16.35':S=>{ S.focus='mixer'; return {ok:true}; },
+  '20.1':S=>{ S.playing=!S.playing; return {ok:true}; },
+  '5.5':S=>{ if(S.sel.kind==='clips'){S.sel.clips.forEach(id=>{const t=trackOfClip(S,id);t.clips=t.clips.filter(c=>c.id!==id);});clearSel(S);return {ok:true};}
+    if(S.sel.kind==='time'){const s=S.sel.start,e=S.sel.end;S.sel.tracks.forEach(tid=>{const t=trackById(S,tid);splitTrackAt(t,s);splitTrackAt(t,e);t.clips=t.clips.filter(c=>!(c.start>=s-1e-6&&cEnd(c)<=e+1e-6));});return {ok:true};}
+    return {ok:false,why:'Nothing selected to delete.',need:'Select something first.'}; },
+};
+/* specificity: which actions are "live" for a key in the current state */
+function keyActiveIn(S,id){
+  if(id==='16.4') return !!S.edge || true;
+  return true;
+}
+
+/* ═══ rendering ═══ */
+const SIM = {S:null, beatPx:16, hint:null, target:null};
+function laneHeights(S,avail){
+  const units=S.tracks.reduce((a,t)=>a+(t.folded?0:t.h),0), folded=S.tracks.filter(t=>t.folded).length*22;
+  const fit=units?Math.floor((avail-folded)/units):48;
+  let unit=S.fitH?Math.max(26,fit):Math.max(22,Math.min(64,fit));
+  return S.tracks.map(t=>t.folded?22:Math.round(unit*t.h));
+}
+function waveSVG(c,isAudio,color,len){
+  const W=Math.max(8,Math.round(len*6)); let d='';
+  if(isAudio){
+    const n=Math.max(8,Math.round(len*5));
+    for(let i=0;i<n;i++){ const x=(i+0.5)/n*len; let src=c.rev? c.offset+(len-x)/c.stretch : c.offset+x/c.stretch;
+      const k=Math.floor(src*5), r=((Math.sin((k+1)*12.9898+c.seed%997)*43758.5453)%1+1)%1;
+      const env=0.35+0.65*Math.abs(Math.sin(src*Math.PI/4+c.seed%7)); const a=Math.max(.06,r*env*0.95);
+      const X=(i/n*W).toFixed(1), bw=(W/n*0.7).toFixed(1); d+=`<rect x="${X}" y="${(50-a*45).toFixed(1)}" width="${bw}" height="${(a*90).toFixed(1)}"/>`; }
+  } else {
+    for(let b=0;b<Math.ceil(len);b++){ const src=c.offset+b; const r=((Math.sin((Math.floor(src)+3)*78.233+c.seed%991)*12345.678)%1+1)%1;
+      if(r<0.25) continue; const y=10+Math.floor(r*8)*9; d+=`<rect x="${(b/len*W).toFixed(1)}" y="${y}" width="${(W/len*0.8).toFixed(1)}" height="7" rx="1"/>`; }
+  }
+  let fades='';
+  if(c.fadeIn) fades+=`<polygon points="0,0 ${(c.fadeIn/len*W).toFixed(1)},0 0,100" fill="rgba(0,0,0,.55)"/><line x1="0" y1="100" x2="${(c.fadeIn/len*W).toFixed(1)}" y2="0" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  if(c.fadeOut) fades+=`<polygon points="${(W-c.fadeOut/len*W).toFixed(1)},0 ${W},0 ${W},100" fill="rgba(0,0,0,.55)"/><line x1="${(W-c.fadeOut/len*W).toFixed(1)}" y1="0" x2="${W}" y2="100" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  return `<svg viewBox="0 0 ${W} 100" preserveAspectRatio="none"><g fill="${color}" opacity=".85">${d}</g>${fades}</svg>`;
+}
+function renderDAW(S, opts={}){
+  SIM.S=S;
+  const daw=$('#daw'), lanesEl=$('#lanes'), hdrs=$('#hdrs'), ruler=$('#ruler');
+  daw.classList.toggle('fadehandles',!!S.fadeHandles);
+  daw.classList.toggle('mixerfocus',S.focus==='mixer');
+  const W=lanesEl.clientWidth||800, H=lanesEl.clientHeight||220;
+  const span=Math.max(1,S.view.end-S.view.start); const bp=W/span; SIM.beatPx=bp;
+  const X=b=>(b-S.view.start)*bp;
+  // ctrl bar
+  $('#ctrlbar').innerHTML=`<div class="tp"><i class="${S.playing?'on':''}" title="Play">▶</i><i title="Stop">■</i></div>
+    <span class="pill ${S.loop.on?'on':''}" data-role="loopSwitch">LOOP</span>
+    <span class="pill ${S.follow?'on':''}" data-role="ctrl:follow">FOLLOW</span>
+    <span>${(S.len/4)|0} bars</span>
+    <span class="focus" title="Live sends shortcuts to whichever area has keyboard focus">Keyboard focus: <b>${S.focus==='mixer'?'Mixer':S.titleTrack?'Track title':'Arrangement'}</b></span>
+    <span class="sim">Arrangement · simulator</span>`;
+  // ruler
+  let rh=''; const barStep=bp*4<26?(bp*4<13?4:2):1;
+  for(let bar=0;bar*4<=S.len;bar++){ if(bar%barStep)continue; const x=X(bar*4); if(x<-20||x>W+2)continue; rh+=`<div class="bar" style="left:${x}px">${bar+1}</div>`; }
+  rh+=`<div class="loopbrace ${S.loop.on?'on':''}" data-role="loop" style="left:${X(S.loop.start)}px;width:${(S.loop.end-S.loop.start)*bp}px"></div>`;
+  ruler.innerHTML=rh;
+  // heights
+  const hs=laneHeights(S,H);
+  let hh='',lh='';
+  const selTracks=new Set(S.sel.kind==='tracks'?S.sel.tracks:[]);
+  S.tracks.forEach((t,i)=>{
+    hh+=`<div class="thdr ${selTracks.has(t.id)?'sel':''} ${S.titleTrack===t.id?'titlefocus':''} ${t.folded?'folded':''}" data-role="header" data-track="${t.id}" style="height:${hs[i]}px">
+      <span class="sw" style="background:${t.color}"></span><span class="nm">${t.name}</span><span class="ty">${t.type==='audio'?'AUDIO':'MIDI'}</span><span class="mx"><i></i></span></div>`;
+    let inner='';
+    for(let bar=0;bar*4<=S.len;bar++){const x=X(bar*4); if(x>=0&&x<=W) inner+=`<i class="barline" style="left:${x}px"></i>`;}
+    t.clips.forEach(c=>{
+      const x=X(c.start), w=c.len*bp; if(x+w<-2||x>W+2)return;
+      const sel=(S.sel.kind==='clips'&&S.sel.clips.includes(c.id));
+      inner+=`<div class="clip ${t.type} ${sel?'sel':''} ${c.inactive?'inactive':''} ${c.rev?'rev':''} ${t.folded?'folded':''}" data-clip="${c.id}" style="left:${x}px;width:${Math.max(3,w)}px;--cc:${t.color}">
+        <div class="ct" data-role="clip.titleBar" data-clip="${c.id}">${c.name}${c.stretch!==1?' ⇔':''}</div>
+        <div class="cb" data-role="clip.body" data-clip="${c.id}">${t.folded?'':waveSVG(c,t.type==='audio',t.color,c.len)}</div>
+        <i class="fh" style="left:${(c.fadeIn/c.len)*100}%;margin-left:-4px"></i><i class="fh" style="right:${(c.fadeOut/c.len)*100}%;margin-right:-4px"></i></div>`;
+    });
+    if(S.sel.kind==='time'&&S.sel.tracks.includes(t.id)) inner+=`<div class="tsel" data-role="sel" style="left:${X(S.sel.start)}px;width:${(S.sel.end-S.sel.start)*bp}px"></div>`;
+    if(SIM.hint&&SIM.hint.tracks.includes(t.id)) inner+=`<div class="tsel-hint" style="left:${X(SIM.hint.start)}px;width:${(SIM.hint.end-SIM.hint.start)*bp}px"></div>`;
+    if(S.insert&&S.insert.track===t.id&&S.sel.kind!=='time') inner+=`<div class="insert ${S.edge?'edge':''}" data-role="insert" style="left:${X(S.insert.beat)-1}px"></div>`;
+    lh+=`<div class="lane ${i%2?'alt':''}" data-track="${t.id}" style="height:${hs[i]}px;--beatpx:${bp}px;background-position:${X(0)}px 0">${inner}</div>`;
+  });
+  hdrs.innerHTML=hh; lanesEl.innerHTML=lh;
+  const ph=$('#playhead'); const px=X(S.playhead); ph.classList.toggle('hidden',px<0||px>W||(!S.playing&&S.playhead===0)); ph.style.left=(px)+'px'; ph.style.top='0';
+  applyTargetHi();
+  if(S.anim&&!opts.noAnim) playAnim(S.anim); S.anim=null;
+}
+function applyTargetHi(){
+  document.querySelectorAll('.target-hi').forEach(e=>e.classList.remove('target-hi'));
+  if(SIM.coach) return renderCoach();
+  hideCoach();
+  targetEls(SIM.target).forEach(e=>e&&e.classList.add('target-hi'));
+}
+function targetEls(t){
+  if(!t)return []; let els=[];
+  const [k,v]=t.split(':');
+  if(k==='sel') els=[...document.querySelectorAll('#lanes .tsel')];
+  else if(k==='clip') els=[...document.querySelectorAll(`#lanes .clip[data-clip="${v}"]`)];
+  else if(k==='title') els=[...document.querySelectorAll(`#lanes .ct[data-clip="${v}"]`)];
+  else if(k==='body') els=[...document.querySelectorAll(`#lanes .cb[data-clip="${v}"]`)];
+  else if(k==='header') els=[...document.querySelectorAll(`.thdr[data-track="${v}"]`)];
+  else if(k==='hdrs') els=[$('#hdrs')];
+  else if(k==='ruler') els=[$('#ruler')];
+  else if(k==='loop') els=[...document.querySelectorAll('.loopbrace')];
+  else if(k==='insert') els=[...document.querySelectorAll('#lanes .insert')];
+  else if(k==='playhead') els=[$('#playhead')];
+  else if(k==='lanes') els=[$('#lanes')];
+  else if(k==='ctrl') els=[...document.querySelectorAll(`[data-role="ctrl:${v}"]`)];
+  else if(k==='mixer') els=[...document.querySelectorAll('.thdr .mx')];
+  else if(k==='hint') els=[...document.querySelectorAll('#lanes .tsel-hint')];
+  return els.filter(Boolean);
+}
+
+/* ═══ COACH: the Sergeant stands beside the thing to act on, circles it,
+   and puts the keys right under it (Training, and Reps at mastery New) ═══ */
+function coachDoHTML(st,sub){
+  const P=SAVE.d.platform; const wrap=(inner,lbl)=>`<span class="capwrap">${inner}<small>${lbl}</small></span>`;
+  const plus='<span class="plus">+</span>';
+  if(st.sel) return `<span class="cb-verb">DRAG</span><span class="mouseglyph">🖱 ${st.sel.label}</span>`;
+  const a=DATA.actions[st.a];
+  if(a.kind==='drag'){ const mods=a.gesture.mods[P].split('+');
+    return mods.map(m=>wrap(capHTML(m,true,{big:true}),'HOLD')).join(plus)+plus+wrap(`<span class="mouseglyph big">🖱 drag ${a.gesture.area==='title'?'the title bar':a.gesture.area==='body'?'the clip body':'anywhere'} ↔</span>`,'THEN DRAG'); }
+  if(a.seq){ const ks=a.seq[P].map(canon);
+    return ks.map((t,i)=>wrap(capHTML(t,false,{big:true}),i<sub?'DONE ✓':i===sub?'TAP NOW':'THEN TAP')).join('<span class="plus">then</span>'); }
+  const tok=actKeys(st.a)[(a.accept||[0])[0]]; const {mods,key}=splitTok(tok);
+  return mods.map(m=>wrap(capHTML(m,true,{big:true}),'HOLD')).join(plus)+(mods.length?plus:'')+wrap(capHTML(key,false,{big:true}),a.kind==='hold'?'HOLD IT DOWN':mods.length?'THEN TAP':'TAP');
+}
+function hideCoach(){ const el=document.getElementById('coach'); if(el)el.classList.remove('on'); const sm=document.getElementById('sargeMini'); if(sm)sm.style.visibility=''; }
+function renderCoach(){
+  const daw=$('#daw'); let el=document.getElementById('coach');
+  if(!el){ el=document.createElement('div'); el.id='coach';
+    el.innerHTML=`<svg class="coach-line"><defs><marker id="cArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF8500"/></marker></defs><line x1="0" y1="0" x2="0" y2="0" stroke="#FF8500" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#cArrow)"/></svg>
+      <div class="coach-ring"></div><div class="coach-sarge">${charSVG('cs',.62)}</div><div class="coach-bubble"><div class="cb-do"></div><div class="cb-look"></div><div class="cb-note"></div></div>`;
+    daw.appendChild(el); }
+  const st=SIM.coach.step; const els=st.sel?targetEls('hint'):targetEls((DATA.coach[st.a]&&DATA.coach[st.a].anchor)||DATA.actions[st.a].target);
+  if(!els.length){ el.classList.remove('on'); return; }
+  const dr=daw.getBoundingClientRect(); let L=1e9,T=1e9,R=-1e9,B=-1e9;
+  els.forEach(e=>{const r=e.getBoundingClientRect(); L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom);});
+  L=Math.max(L,dr.left+2)-dr.left; R=Math.min(R,dr.right-2)-dr.left; T=Math.max(T,dr.top+2)-dr.top; B=Math.min(B,dr.bottom-2)-dr.top;
+  if(R-L<14){const cx=(L+R)/2;L=cx-7;R=cx+7;}
+  const pad=6, ring=el.querySelector('.coach-ring'); ring.style.left=(L-pad)+'px'; ring.style.top=(T-pad)+'px'; ring.style.width=(R-L+pad*2)+'px'; ring.style.height=(B-T+pad*2)+'px';
+  const bub=el.querySelector('.coach-bubble');
+  el.querySelector('.cb-do').innerHTML=coachDoHTML(st,SIM.coach.sub||0);
+  const cc=st.a&&DATA.coach[st.a]; el.querySelector('.cb-look').textContent=st.sel?'The dashed box shows exactly where to drag. Press at its left edge, let go at its right edge.':(st.look||(cc?cc.look:''));
+  const note=[]; if(cc&&cc.note)note.push(cc.note);
+  if(st.a&&actKeys(st.a).some(t=>t.endsWith('delete'))&&SAVE.d.platform==='mac') note.push('Mac “Delete” is the ⌫ key above Return.');
+  if(st.a&&SAVE.d.platform==='mac'&&ctrlAsCmd()&&actKeys(st.a).some(t=>t.includes('meta'))) note.push('You are on a PC keyboard: your Ctrl key plays Cmd.');
+  el.querySelector('.cb-note').textContent=note.join(' '); el.querySelector('.cb-note').style.display=note.length?'':'none';
+  el.classList.add('on'); const W=daw.clientWidth,H=daw.clientHeight;
+  const bw=bub.offsetWidth, bh=bub.offsetHeight; const cx=(L+R)/2;
+  let bx=Math.max(8,Math.min(W-bw-8,cx-bw/2)), by, below=true;
+  if(B+pad+14+bh<H-6) by=B+pad+14; else if(T-pad-14-bh>40){ by=T-pad-14-bh; below=false; } else { by=Math.max(40,Math.min(H-bh-6,T+8)); }
+  bub.style.left=bx+'px'; bub.style.top=by+'px'; bub.classList.toggle('above',!below);
+  bub.style.setProperty('--ax',Math.max(14,Math.min(bw-14,cx-bx))+'px');
+  // sergeant at eye level beside the target, else beside the bubble
+  const sg=el.querySelector('.coach-sarge'), sw=40, sh=68; const cy=(T+B)/2; let sx,sy,tx,ty;
+  let flip=false;
+  if(L-pad-sw-26>4){ sx=L-pad-sw-26; sy=cy-sh*.32; tx=L-pad-2; ty=cy; }
+  else if(R+pad+sw+26<W-4){ sx=R+pad+26; sy=cy-sh*.32; tx=R+pad+2; ty=cy; flip=true; }
+  else { sx=bx-sw-14>4?bx-sw-14:bx+bw+14; sy=by+bh/2-sh*.4; tx=Math.max(L,Math.min(R,sx+sw/2)); ty=below?B+pad:T-pad; }
+  sg.classList.toggle('flip',flip);
+  sy=Math.max(36,Math.min(H-sh-4,sy)); sg.style.left=sx+'px'; sg.style.top=sy+'px';
+  const hx=sx<tx?sx+sw-4:sx+4, hy=sy+sh*.42; const ln=el.querySelector('line'); ln.setAttribute('x1',hx); ln.setAttribute('y1',hy); ln.setAttribute('x2',tx+(sx<tx?-4:4)); ln.setAttribute('y2',ty);
+  const sm=document.getElementById('sargeMini'); if(sm)sm.style.visibility='hidden';
+}
+function playAnim(a){
+  if(document.body.classList.contains('motion-reduced'))return;
+  if(a.clips) a.clips.forEach(id=>{const el=document.querySelector(`#lanes .clip[data-clip="${id}"]`); if(el){el.classList.remove('pulse-ok');void el.offsetWidth;el.classList.add('pulse-ok');}});
+  if(a.type==='split'){ const S=SIM.S; a.beats.forEach(b=>{a.tracks.forEach(tid=>{const lane=document.querySelector(`.lane[data-track="${tid}"]`); if(!lane)return;
+    const bl=document.createElement('i'); bl.style.cssText=`position:absolute;top:0;bottom:0;left:${(b-S.view.start)*SIM.beatPx-1}px;width:2px;background:#fff;box-shadow:0 0 10px #fff;z-index:8;transition:opacity .5s`; lane.appendChild(bl); setTimeout(()=>bl.style.opacity='0',250); setTimeout(()=>bl.remove(),800);});}); }
+}
+/* beat under a client x */
+function beatAtX(clientX){ const r=$('#lanes').getBoundingClientRect(); const S=SIM.S; return S.view.start+(clientX-r.left)/SIM.beatPx; }
+
+/* playback: the playhead moves at 120 BPM while S.playing */
+let _pl=null;
+function playLoop(t){
+  const S=SIM.S; if(_pl==null)_pl=t; const dt=Math.min(.1,(t-_pl)/1000); _pl=t;
+  if(S&&S.playing&&UI.cur==='play'&&!(GAME.run&&GAME.run.paused)){
+    S.playhead+=dt*2;
+    if(S.loop.on&&S.playhead>=S.loop.end&&S.playhead-dt*2<S.loop.end) S.playhead=S.loop.start;
+    if(S.playhead>=S.len){S.playhead=S.len;S.playing=false;renderDAW(S,{noAnim:true});}
+    const w=S.view.end-S.view.start;
+    if(S.follow&&(S.playhead>S.view.end||S.playhead<S.view.start)){ const ns=Math.max(0,Math.min(S.len-w,S.playhead)); S.view={start:ns,end:ns+w}; renderDAW(S,{noAnim:true}); }
+    const ph=$('#playhead'); const px=(S.playhead-S.view.start)*SIM.beatPx; ph.style.left=px+'px'; ph.classList.toggle('hidden',px<0||px>$('#lanes').clientWidth);
+  }
+  requestAnimationFrame(playLoop);
+}
+
+/* ---- shell.js ---- */
+/* ═══════════ SAVE · SOUND · HYPE METER · FULL SCREEN · MASCOT ═══════════ */
+const DEV=/[?&]dev=1/.test(location.search);
+const SAVE_KEY='drozi_drill_master_v1';
+const blankPlat=()=>({a:{},l:{},c:{},pr:{}});
+const DEFAULTS={v:1,platform:HW_MAC?'mac':'win',platformAuto:true,ctrlAsCmd:'auto',sound:true,volume:0.7,motion:'system',
+  xp:0,day:{streak:0,last:null},leaky:{win:[],mac:[]},keyTested:false,unlockAll:false,
+  prog:{win:blankPlat(),mac:blankPlat()},history:[],ach:{}};
+function deepMerge(base,over){ if(!over||typeof over!=='object'||Array.isArray(over))return over===undefined?base:over;
+  const out=Array.isArray(base)?base.slice():Object.assign({},base); for(const k in over){ out[k]=(base&&typeof base[k]==='object'&&base[k]&&!Array.isArray(base[k]))?deepMerge(base[k],over[k]):over[k]; } return out; }
+const SAVE={d:null,
+  load(){ let raw=null; try{raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){}
+    this.d=deepMerge(clone(DEFAULTS),raw||{});
+    if(this.d.platformAuto) this.d.platform=HW_MAC?'mac':'win'; },
+  persist(){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(this.d));}catch(e){} },
+  P(){ return this.d.prog[this.d.platform]; },
+  act(id){ const p=this.P(); return p.a[id]||(p.a[id]={tc:0,m:0,clean:0,reps:0,ok:0,bad:0,seen:null,miss:0}); },
+  les(id){ const p=this.P(); return p.l[id]||(p.l[id]={trained:false,reps:0,best:0}); },
+  combo(id){ const p=this.P(); return p.c[id]||(p.c[id]={runs:0,learned:false}); },
+  reset(){ try{localStorage.removeItem(SAVE_KEY);}catch(e){} location.reload(); }
+};
+function touchDay(){ const d=new Date(), k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); const day=SAVE.d.day;
+  if(day.last===k)return; const y=new Date(d-864e5), yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  day.streak=day.last===yk?day.streak+1:1; day.last=k; }
+
+/* levels & ranks */
+const xpForLevel=lv=>Math.round(100*Math.pow(lv,1.35));
+function levelInfo(xp){ let lv=1,x=xp,need=xpForLevel(1); while(x>=need){x-=need;lv++;need=xpForLevel(lv);} return {lv,into:x,need}; }
+const RANKS=[[1,'Recruit','#4AA68D'],[4,'Private','#4AA68D'],[8,'Corporal','#00E5FF'],[13,'Sergeant','#00E5FF'],[19,'Staff Sergeant','#FF8500'],[25,'Lieutenant','#FF8500'],[32,'Captain','#FFD447'],[39,'Major','#FFD447'],[46,'Colonel','#FFF6C8'],[52,'Drill Master','#FF3838']];
+function rankFor(lv){ let r=RANKS[0]; for(const x of RANKS){ if(lv>=x[0]&&(x[1]!=='Drill Master'||SAVE.d.ach.gauntlet3))r=x; } return {name:r[1],color:r[2],idx:RANKS.indexOf(r)}; }
+
+/* ═══ sound (synth, no files) ═══ */
+const SFX={ctx:null,
+  ac(){ if(!SAVE.d.sound)return null; if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}} if(this.ctx.state==='suspended')this.ctx.resume(); return this.ctx; },
+  tone(f,dur,type='sine',vol=.2,delay=0,glide){ const c=this.ac(); if(!c)return; const t=c.currentTime+delay, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t); if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+dur);
+    const v=vol*SAVE.d.volume; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+0.05); },
+  tick(tier){ this.tone(520+tier*90,.07,'square',.08); },
+  buzz(){ this.tone(110,.28,'sawtooth',.14,0,70); },
+  thud(){ this.tone(150,.16,'sine',.25,0,60); },
+  miss(){ this.tone(300,.06,'square',.08); },
+  dbl(){ this.tone(700,.05,'square',.07); this.tone(700,.05,'square',.07,.09); },
+  chord(){ [523,659,784].forEach((f,i)=>this.tone(f,.32,'triangle',.08,i*.02)); },
+  stinger(){ [392,523,659,880].forEach((f,i)=>this.tone(f,.18,'square',.06,i*.06)); },
+  chime(){ this.tone(1046,.4,'sine',.12); this.tone(1568,.5,'sine',.07,.08); },
+  fanfare(){ [523,659,784,1046,784,1046].forEach((f,i)=>this.tone(f,.22,'triangle',.11,i*.11)); },
+  glass(){ this.tone(2400,.08,'sine',.08,0,1200); },
+};
+
+/* ═══ Dr. Ozi Hype Meter behaviour (tiers, flicker, hits, count-up) ═══ */
+const LAMPS=['#eaf0f0','#c4f6ff','#d4d0b9','#ff7100','#ff1600'];
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+function hypeTier(pct){ return Math.max(1,Math.min(5,Math.floor(pct/20)+1)); }
+function setHype(el,pct,opts={}){
+  pct=Math.max(0,Math.min(100,pct)); const tier=hypeTier(pct), prev=+(el.dataset.tier||1);
+  el.style.setProperty('--fill',pct+'%'); el.style.setProperty('--halo',pct>0?.85:0); el.classList.toggle('empty',pct<=0); const lamp=LAMPS[tier-1];
+  el.style.setProperty('--lamp',lamp); el.style.setProperty('--lamp-a55',rgba(lamp,.55)); el.style.setProperty('--lamp-a30',rgba(lamp,.3));
+  for(let i=1;i<=5;i++) el.classList.toggle('tier-'+i,i===tier); el.dataset.tier=tier;
+  if(opts.hit) retrigger(el,opts.heavy?'heavy':'hit');
+  if(tier!==prev||opts.charge) retrigger(el,'level-up');
+  return {tier,changed:tier!==prev,lamp};
+}
+function retrigger(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['_t'+cls]); el['_t'+cls]=setTimeout(()=>el.classList.remove(cls),900); }
+/* jittery count-up (Hype Meter number behaviour) */
+function countUp(el,from,to,ms,fmt=v=>Math.round(v).toLocaleString()){
+  if(el._cu)cancelAnimationFrame(el._cu); const t0=performance.now(); let lastStep=0;
+  if(document.body.classList.contains('motion-reduced')||ms<=0){el.textContent=fmt(to);return;}
+  const f=now=>{ const t=Math.min(1,(now-t0)/ms); if(now-lastStep>=50||t>=1){ lastStep=now; const e=1-Math.pow(1-t,3);
+      let v=from+(to-from)*e; if(t<1) v+= (Math.random()*2-1)*3*(1-0.8*t)*Math.max(1,Math.abs(to-from)/200); el.textContent=fmt(t>=1?to:Math.max(0,v)); }
+    if(t<1) el._cu=requestAnimationFrame(f); };
+  el._cu=requestAnimationFrame(f);
+}
+const LADDER=[[0,1],[1,1],[2,2],[4,3],[8,5],[16,8],[32,12],[64,16],[100,20]];
+function multFor(s){let m=1;for(const [t,x] of LADDER)if(s>=t)m=x;return m;}
+function streakPct(s){ if(s>=100)return 100; let i=0; while(i<LADDER.length-1&&s>=LADDER[i+1][0])i++; const a=LADDER[i][0],b=LADDER[i+1][0]; return (i+(s-a)/(b-a))/(LADDER.length-1)*100; }
+
+/* ═══ full screen + keyboard lock ═══ */
+const FS={
+  isFull(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); },
+  needed(){ return !DEV&&!TOUCH.on&&!this.isFull(); },
+  async enter(){
+    const el=document.documentElement;
+    try{ if(el.requestFullscreen) await el.requestFullscreen({navigationUI:'hide'}); else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else return 'This browser has no full screen mode.'; }
+    catch(e){ return 'Full screen was refused ('+(e&&e.message||'blocked')+'). Click the button again.'; }
+    try{ if(navigator.keyboard&&navigator.keyboard.lock) await navigator.keyboard.lock(); }catch(e){}
+    return null;
+  },
+  async exit(){ try{navigator.keyboard&&navigator.keyboard.unlock&&navigator.keyboard.unlock();}catch(e){}
+    try{ if(document.fullscreenElement) await document.exitFullscreen(); else if(document.webkitFullscreenElement) document.webkitExitFullscreen(); }catch(e){} },
+  locked(){ return this.isFull()&&!!(navigator.keyboard&&navigator.keyboard.lock); }
+};
+
+/* ═══ mascot (HUB silhouette + drill-sergeant hat) ═══ */
+function charSVG(id,scale){ scale=scale||1;const w=64*scale,h=110*scale;
+ return `<svg id="${id}" width="${w}" height="${h}" viewBox="0 -8 64 110" style="overflow:visible" class="sargesvg">
+  <ellipse cx="31" cy="97" rx="16" ry="4" fill="#000" opacity=".4"/>
+  <g fill="#070907"><path d="M20 52 L16 95 L25 95 L28 58 L28 52 Z"/><path d="M42 52 L46 95 L37 95 L34 58 L34 52 Z"/>
+  <path d="M19 28 Q10 33 9 50 L16 52 Q17 39 23 32 Z"/><path d="M43 28 Q52 33 53 50 L46 52 Q45 39 39 32 Z"/>
+  <path d="M18 22 Q17 16 25 14 L37 14 Q45 16 44 22 L43 58 Q31 63 19 58 Z"/><circle cx="31" cy="14" r="13.5"/></g>
+  <g fill="#0a0e0b" stroke="rgba(74,166,141,.45)" stroke-width=".8"><ellipse cx="31" cy="4.5" rx="21" ry="3.4"/>
+  <path d="M21 4 Q21.5 -5 26 -7.5 L28.5 -4.5 L31 -8 L33.5 -4.5 L36 -7.5 Q40.5 -5 41 4 Z"/></g>
+  <circle cx="26.5" cy="14" r="2.4" fill="#fff" class="eye" style="filter:drop-shadow(0 0 6px #fff)"/>
+  <circle cx="35.5" cy="14" r="2.4" fill="#fff" class="eye" style="filter:drop-shadow(0 0 6px #fff)"/></svg>`;}
+function startEyes(){
+  const cols=['#4AA68D','#00E5FF','#FF8500','#FFD447','#FFFFFF'];
+  setInterval(()=>{document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('r','0.4');setTimeout(()=>e.setAttribute('r','2.4'),130);});},3200);
+  setInterval(()=>{const c=cols[Math.floor(Math.random()*cols.length)];document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('fill',c);e.style.filter=`drop-shadow(0 0 6px ${c})`;});
+    setTimeout(()=>document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('fill','#fff');e.style.filter='drop-shadow(0 0 6px #fff)';}),700);},5200);
+}
+function spawnMotes(){ for(let i=0;i<22;i++){ const m=document.createElement('div'); m.className='mote'; const s=1+Math.random()*2.4;
+  m.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${40+Math.random()*60}vh;--mx:${(Math.random()*80-40)}px;--my:${-(80+Math.random()*220)}px;animation:moteFloat ${9+Math.random()*12}s linear ${-Math.random()*20}s infinite`; document.body.appendChild(m);} }
+function toast(msg,ms=2200){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),ms); }
+function applyMotion(){ const m=SAVE.d.motion; document.body.classList.toggle('motion-reduced',m==='reduced'||(m==='system'&&matchMedia('(prefers-reduced-motion: reduce)').matches)); document.body.classList.toggle('motion-full',m==='full'); }
+
+/* ---- game.js ---- */
+/* ═══════════ GAME ENGINE: Training · Reps · Final Drill ═══════════ */
+const PAR={press:1.5,click:2,drag:3,hold:1.2,seq:3,sel:3};
+const lessonById=id=>DATA.lessons.find(l=>l.id===id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function sayLine(group,avoid){ const g=DATA.voice[group]; if(!g)return ''; let s; let n=0; do{s=rnd(g);}while(s===avoid&&g.length>1&&++n<8); return s; }
+function stepKind(st){ if(st.sel)return 'sel'; const a=DATA.actions[st.a]; return a.seq?'seq':a.kind; }
+function promptPar(p){ return p.steps.reduce((t,s)=>t+PAR[stepKind(s)],0); }
+function singlePrompt(id){ const a=DATA.actions[id]; return {kind:'single',id,title:a.task,setup:a.setup,steps:[{a:id}]}; }
+function comboPrompt(cid){ const c=DATA.combos[cid];
+  return {kind:'combo',id:cid,title:c.task,name:c.name,setup:c.setup,steps:c.steps.map(s=>s.sel?{sel:s}:{a:s.action,look:s.look})}; }
+function shuffleNoRepeat(list){
+  for(let tries=0;tries<200;tries++){ const a=list.slice().sort(()=>Math.random()-.5); if(a.every((x,i)=>i===0||x!==a[i-1]))return a; }
+  return list.slice();
+}
+function lessonActions(L){ return L.combo?[...new Set(L.combos.flatMap(c=>DATA.combos[c].steps.filter(s=>s.action).map(s=>s.action)))]:L.actions; }
+function comboMastery(cid){ return Math.min(...DATA.combos[cid].steps.filter(s=>s.action).map(s=>SAVE.act(s.action).m)); }
+function lessonTrained(L){ return L.combo? L.combos.every(c=>SAVE.combo(c).learned) : SAVE.les(L.id).trained; }
+function canReps(L){ return SAVE.d.unlockAll||lessonTrained(L); }
+function canFinal(L){ return SAVE.d.unlockAll||(lessonTrained(L)&&lessonActions(L).every(id=>SAVE.act(id).m>=1)); }
+function drillIdFor(L){ return L.combo?'combo-u4':'lesson-'+L.id; }
+function prKey(L){ return (TOUCH.on?'touch':'kb')+'|'+drillIdFor(L); }
+
+const GAME={
+  run:null,busy:false,demoing:false,held:new Set(),
+  /* ── start a mode ── */
+  start(lid,mode,opts={}){
+    const L=lessonById(lid); const run={L,mode,opts,isCombo:!!L.combo,prompts:[],pi:-1,streak:0,best:0,maxMult:1,stepPts:0,cleanBonus:0,speedRaw:0,
+      correct:0,mistakes:0,missed:0,log:[],actMiss:{},masteryUps:[],failed:0,timedOut:false,ended:false,
+      active:0,lastTick:null,paused:false,tier:L.combo?1.5:1,trainState:null,sayLast:''};
+    this.run=run;
+    if(mode==='train') this.buildTraining(run);
+    else if(mode==='reps') run.prompts=this.buildReps(L,opts.only,opts.count||20);
+    else run.prompts=this.buildFinal(L);
+    if(mode==='final'){ run.limit=2*run.prompts.reduce((t,p)=>t+promptPar(p),0)+10; }
+    UI.enterPlay(run);
+    this.clock(true);
+    this.next();
+  },
+  buildTraining(run){
+    if(run.isCombo){ run.trainState={queue:run.L.combos.slice(),phase:'demo',clean:0}; }
+    else { run.trainState={queue:run.L.actions.slice(),count:0}; }
+  },
+  buildReps(L,only,count){
+    const out=[]; let last=null;
+    if(L.combo&&!only){ for(let i=0;i<Math.min(count,9);i++){ const pool=L.combos.filter(c=>c!==last); const w=pool.map(c=>(4-comboMastery(c))*(SAVE.act(DATA.combos[c].steps.find(s=>s.action).action).miss?2:1)+1);
+        const c=weighted(pool,w); out.push(comboPrompt(c)); last=c; } return out; }
+    const ids=only||L.actions;
+    for(let i=0;i<count;i++){ const pool=ids.length>1?ids.filter(x=>x!==last):ids; const w=pool.map(id=>(4-SAVE.act(id).m)*(SAVE.act(id).miss?2:1)+0.5);
+      const id=weighted(pool,w); out.push(singlePrompt(id)); last=id; }
+    return out;
+  },
+  buildFinal(L){
+    if(L.combo){ const list=[]; L.combos.forEach(c=>{for(let i=0;i<3;i++)list.push(c);}); return shuffleNoRepeat(list).map(comboPrompt); }
+    const n=L.actions.length, list=[]; const each=Math.floor(12/n); L.actions.forEach(id=>{for(let i=0;i<each;i++)list.push(id);});
+    const extra=L.actions.slice().sort(()=>Math.random()-.5); let k=0; while(list.length<12)list.push(extra[k++%n]);
+    return shuffleNoRepeat(list).map(singlePrompt);
+  },
+  /* ── clock (active time only) ── */
+  clock(reset){ const r=this.run; if(!r)return; if(reset){r.active=0;} r.lastTick=performance.now();
+    clearInterval(this._ci); this._ci=setInterval(()=>this.tick(),100); },
+  tick(){ const r=this.run; if(!r||r.ended)return; const now=performance.now(); if(!r.paused&&!this.demoing) r.active+=(now-r.lastTick)/1000; r.lastTick=now;
+    if(r.mode==='final'){ const left=Math.max(0,1-r.active/r.limit); const t=$('#hTimer'); t.firstElementChild.style.width=(left*100)+'%'; t.classList.toggle('low',left<.2);
+      if(r.active>=r.limit&&!r.ended) this.timeUp(); }
+    if(r.mode==='train'&&r.cur&&!r.paused&&!this.demoing&&!this.busy&&r.active-r.cur.lastInput>8&&!r.cur.nudged){ r.cur.nudged=true; UI.say(sayLine('idleTrain',r.sayLast)); }
+  },
+  /* ── next prompt ── */
+  next(){
+    const r=this.run; if(!r||r.ended)return;
+    if(r.mode==='train') return this.nextTraining();
+    r.pi++; if(r.pi>=r.prompts.length) return this.finish();
+    this.beginPrompt(r.prompts[r.pi]);
+  },
+  nextTraining(){
+    const r=this.run, ts=r.trainState;
+    if(!ts.queue.length) return this.finish();
+    if(r.isCombo){ const cid=ts.queue[0]; const p=comboPrompt(cid); p.walk=ts.phase!=='full';
+      this.beginPrompt(p,{demo:ts.phase==='demo'}); if(ts.phase==='demo')ts.phase='walk'; return; }
+    const id=ts.queue[0]; this.beginPrompt(singlePrompt(id),{demo:ts.count===0});
+  },
+  beginPrompt(p,o={}){
+    const r=this.run; const S=buildScenario(p.setup); _uid=100;
+    r.cur={p,step:0,sub:0,mist:0,stepMist:0,t0:r.active,peeked:false,lastInput:r.active,nudged:false,snap:null};
+    this.renderPrompt(S);
+    if(o.demo){ const cur=r.cur; setTimeout(()=>{ if(this.run===r&&r.cur===cur&&cur.step===0&&!cur.touched&&!r.ended) this.demo(); },350); }
+  },
+  renderPrompt(S){ const r=this.run; SIM.S=S; this.updateHints(); renderDAW(S,{noAnim:true}); UI.orders(r); UI.trail(r); UI.hud(r); },
+  curStep(){ const c=this.run.cur; return c.p.steps[c.step]; },
+  hintLevel(){ const r=this.run; if(r.mode==='train')return r.hintOff?3:0; if(r.mode==='final')return 4;
+    const c=r.cur; if(c.peekHold)return 0;
+    if(c.p.kind==='combo') return comboMastery(c.p.id);
+    return SAVE.act(c.p.id).m; },
+  updateHints(){ const r=this.run, st=this.curStep(); const lv=this.hintLevel();
+    SIM.target=null; SIM.hint=null; SIM.coach=null;
+    if(st&&lv===0){ if(st.sel){SIM.hint={tracks:st.sel.tracks==='any'?SIM.S.tracks.map(t=>t.id):st.sel.tracks,start:st.sel.start,end:st.sel.end};}
+      else SIM.target=DATA.actions[st.a].target||null;
+      SIM.coach={step:st,sub:r.cur?r.cur.sub:0}; }
+  },
+  refresh(){ this.updateHints(); renderDAW(SIM.S); UI.orders(this.run); UI.trail(this.run); UI.hud(this.run); },
+
+  /* ── demo: keycaps press in order, ghost cursor for mouse steps ── */
+  async demo(fromStep,keepState){
+    const r=this.run; if(!r||this.demoing)return; this.demoing=true; UI.setDemo(true);
+    try{ await this._demo(r,fromStep,keepState); }catch(e){ console.error('demo failed',e); }
+    this.demoing=false; UI.setDemo(false); if(r.cur)r.cur.lastInput=r.active;
+  },
+  async _demo(r,fromStep,keepState){
+    const c=r.cur, S=SIM.S, snap=clone(S); const steps=c.p.steps.slice(fromStep==null?0:fromStep);
+    const wait=ms=>new Promise(res=>setTimeout(res,ms*(r.slow?2:r.fast?.25:1)));
+    for(const st of steps){ if(!this.run||this.run!==r)break;
+      SIM.coach={step:st,sub:0,demo:true}; if(st.sel)SIM.hint={tracks:st.sel.tracks==='any'?SIM.S.tracks.map(t=>t.id):st.sel.tracks,start:st.sel.start,end:st.sel.end}; else SIM.target=DATA.actions[st.a].target||null; renderDAW(SIM.S,{noAnim:true}); await wait(350);
+      if(st.sel){ await UI.ghostDrag(st.sel,null); setTime(SIM.S,st.sel.tracks==='any'?['drums']:st.sel.tracks,st.sel.start,st.sel.end); renderDAW(SIM.S); await wait(450); continue; }
+      const a=DATA.actions[st.a], P=SAVE.d.platform;
+      if(a.kind==='drag'){ const dr=await UI.ghostDrag(null,a); const res=FX[st.a](SIM.S,{drag:dr}); renderDAW(SIM.S); await wait(600); continue; }
+      if(a.seq){ for(let i=0;i<2;i++){ await UI.demoCaps(canon(a.seq[P][i])); FX['16.4'](SIM.S,{sub:i,dir:1}); renderDAW(SIM.S); await wait(400);} continue; }
+      if(a.kind==='hold'){ UI.demoCaps(actKeys(st.a)[0],900); FX[st.a](SIM.S,{down:true}); renderDAW(SIM.S); await wait(900); FX[st.a](SIM.S,{down:false}); renderDAW(SIM.S); await wait(300); continue; }
+      const tok=actKeys(st.a)[(a.accept||[0])[0]]; await UI.demoCaps(tok); FX[st.a](SIM.S,{keyIndex:(a.accept||[0])[0]}); renderDAW(SIM.S); await wait(700);
+    }
+    if(this.run===r&&!keepState){ await wait(500); SIM.S=snap; this.refresh(); UI.say('Your turn. Same keys, right where the box is.'); }
+  },
+
+  /* ── input judging ── */
+  accept(){ const r=this.run; return r&&!r.ended&&!r.paused&&!this.busy&&!this.demoing&&r.cur; },
+  onKeyDown(tok){
+    if(!this.accept())return; const r=this.run, c=r.cur, st=this.curStep(); c.lastInput=r.active; c.nudged=false; c.touched=true;
+    if(!st)return;
+    // hold step
+    if(st.a&&DATA.actions[st.a].kind==='hold'&&actKeys(st.a).includes(tok)){ c.holdT=performance.now(); FX[st.a](SIM.S,{down:true}); renderDAW(SIM.S); return; }
+    // sequence step (Enter, then arrow)
+    if(st.a&&DATA.actions[st.a].seq){ const ks=actKeys(st.a);
+      if(c.sub===0&&tok===ks[0]){ const res=FX[st.a](SIM.S,{sub:0}); if(!res.ok)return this.contextErr(res); c.sub=1; this.updateHints(); renderDAW(SIM.S); UI.trail(r); UI.orders(r); return; }
+      if(c.sub===1&&(tok===ks[1]||tok==='left')){ if(tok==='left'){ return this.wrongAction('16.4',{sub:1,dir:-1},'Right shortcut, wrong direction: Left shrinks it.'); }
+        const res=FX[st.a](SIM.S,{sub:1,dir:1}); if(!res.ok)return this.contextErr(res); return this.correct(); }
+    }
+    // expected press
+    if(st.a&&DATA.actions[st.a].kind==='press'&&!DATA.actions[st.a].seq){ const a=DATA.actions[st.a]; const ks=actKeys(st.a); const ki=ks.indexOf(tok);
+      if(ki>=0){ const acc=a.accept||ks.map((_,i)=>i);
+        if(!acc.includes(ki)) return this.wrongAction(st.a,{keyIndex:ki},a.wrongDir||'Right shortcut, wrong direction.');
+        c.snap=clone(SIM.S); const res=FX[st.a](SIM.S,{keyIndex:ki}); if(!res.ok){SIM.S=c.snap;return this.contextErr(res);} return this.correct(); } }
+    this.judgeOther(tok);
+  },
+  onKeyUp(tok){
+    const r=this.run; if(!r||!r.cur||r.ended)return; const c=r.cur, st=this.curStep();
+    if(st&&st.a&&DATA.actions[st.a].kind==='hold'&&c.holdT&&actKeys(st.a).includes(tok)){
+      const held=performance.now()-c.holdT; c.holdT=null; FX[st.a](SIM.S,{down:false}); renderDAW(SIM.S);
+      if(this.busy||this.demoing||r.paused)return;
+      if(held>=DATA.actions[st.a].minMs) return this.correct();
+      UI.card('amber','Hold it, recruit','Keep it down a moment longer, then let go.'); SFX.thud();
+    }
+  },
+  /* resolve a press that is not the expected step */
+  judgeOther(tok){
+    const r=this.run, c=r.cur, S=SIM.S;
+    const cands=Object.keys(DATA.actions).filter(id=>actKeys(id).includes(tok));
+    if(cands.length){
+      const later=c.p.steps.slice(c.step+1).find(s=>s.a&&cands.includes(s.a));
+      if(later) return this.mistake('order',`This first: ${this.stepLabel(this.curStep())}.`,{bounce:true});
+      const done=c.p.steps.slice(0,c.step).find(s=>s.a&&cands.includes(s.a));
+      if(done) return this.mistake('extra','Once is enough.');
+      // pick the candidate that does something in this state
+      for(const id of cands){ const a=DATA.actions[id]; const ki=actKeys(id).indexOf(tok); const args={keyIndex:ki,sub:0,dir:1,down:true};
+        if(a.kind==='drag'||id==='16.4')continue; const T=clone(S); const res=FX[id](T,args); if(res.ok) return this.wrongAction(id,args,`You pressed ${tokLabel(tok)}: ${DATA.actions[id].name}.`); }
+      return this.mistake('miss',`Nothing happens here. ${tokLabel(tok)} is ${DATA.actions[cands[0]].name}.`);
+    }
+    const inv=INV_TOK[tok];
+    if(inv) return this.mistake('wrong',`${tokLabel(tok)} is ${inv[0].name} (${inv[0].id}), not this one.`,{pressed:tok});
+    this.mistake('miss',`No such command here: ${tokLabel(tok)}.`,{pressed:tok});
+  },
+  stepLabel(st){ if(!st)return ''; if(st.sel)return st.sel.label.toLowerCase(); return DATA.actions[st.a].name; },
+  wrongAction(id,args,msg){
+    const r=this.run, S=SIM.S, snap=clone(S); const T=clone(S); FX[id](T,args);
+    const reduced=document.body.classList.contains('motion-reduced');
+    this.busy=true;
+    if(!reduced){ renderDAW(T); $('#daw').classList.add('ghost'); retrigger($('#daw'),'shake'); }
+    this.mistake('wrong',msg||`That's ${DATA.actions[id].name}.`,{other:id,silentBusy:true});
+    setTimeout(()=>{ if(this.run!==r)return; $('#daw').classList.remove('ghost'); SIM.S=snap; renderDAW(SIM.S,{noAnim:true}); if(!(r.cur&&r.cur.failing)) this.busy=false; },600);
+  },
+  contextErr(res){ this.mistake('context',res.why+(res.need?' '+res.need:''),{amber:true}); },
+
+  /* ── pointer input ── */
+  dragPreview(d,e){
+    if(!this.accept()||!d.inLanes)return; const S=SIM.S;
+    if(d.mods.length===0&&d.role!=='clip.titleBar'&&d.track){ const b0=Math.round(d.b0),b1=Math.round(beatAtX(e.clientX)); const s=Math.max(0,Math.min(b0,b1)),en=Math.min(S.len,Math.max(b0,b1));
+      if(en>s){ setTime(S,[d.track],s,en); renderDAW(S,{noAnim:true}); } }
+    const g=$('#ghostMods'); if(d.mods.length){ g.classList.remove('hidden'); }
+  },
+  onPointer(inp){
+    if(!this.accept())return; const r=this.run, c=r.cur, S=SIM.S, st=this.curStep(); c.lastInput=r.active; c.nudged=false; c.touched=true;
+    if(inp.type==='click'){
+      if(inp.role==='header'||(!inp.inLanes&&inp.track)){ S.sel={kind:'tracks',clips:[],tracks:[inp.track],start:0,end:0}; S.titleTrack=null; S.focus='arrangement'; renderDAW(S,{noAnim:true}); return; }
+      if(inp.clip){ if(inp.mods.includes('shift')&&S.sel.kind==='clips') S.sel.clips=[...new Set([...S.sel.clips,inp.clip])]; else selClips(S,[inp.clip]);
+        S.insert={track:trackOfClip(S,inp.clip).id,beat:Math.max(0,Math.round(inp.b0))}; S.edge=null; S.titleTrack=null; renderDAW(S,{noAnim:true}); return; }
+      if(inp.track&&inp.inLanes){ clearSel(S); S.insert={track:inp.track,beat:Math.max(0,Math.round(inp.b0))}; S.edge=null; S.titleTrack=null; renderDAW(S,{noAnim:true}); return; }
+      return;
+    }
+    // drag
+    const mods=inp.mods, P=SAVE.d.platform;
+    if(!sameMods(inp.mods,inp.upMods)&&mods.length){ return this.mistake('context','Keep the modifiers held until you let go.',{amber:true}); }
+    const area=inp.role==='clip.titleBar'?'title':inp.role==='clip.body'?'body':'any';
+    const gestId=Object.keys(DATA.actions).find(id=>{const a=DATA.actions[id]; if(a.kind!=='drag')return false; const gm=a.gesture.mods[P].split('+');
+      return sameMods(gm,mods)&&(a.gesture.area==='any'||a.gesture.area===area);});
+    if(gestId){
+      const args={drag:{clip:inp.clip,dBeats:inp.dBeats,b0:inp.b0,b1:inp.b1}};
+      if(st&&st.a===gestId){
+        const want=DATA.actions[gestId].target||''; const wc=want.split(':')[1];
+        if(wc&&inp.clip!==wc&&!(want.startsWith('lanes'))){ return this.mistake('context',`Right move, wrong clip: use the ${findClip(S,wc)?findClip(S,wc).name:'highlighted clip'}.`,{amber:true}); }
+        const snap=clone(S); const res=FX[gestId](S,args); if(!res.ok){SIM.S=snap;return this.contextErr(res);} return this.correct(); }
+      const T=clone(S); if(FX[gestId](T,args).ok) return this.wrongAction(gestId,args);
+      return this.mistake('miss','That drag does nothing here.');
+    }
+    if(mods.length){ const exp=st&&st.a&&DATA.actions[st.a].kind==='drag'?DATA.actions[st.a]:null;
+      return this.mistake('miss',exp?`Check your modifiers: ${exp.gesture.mods[P].split('+').map(modLabel).join('+')}.`:'That modifier-drag does nothing here.'); }
+    // plain drag = time selection (lenient)
+    if(area==='title'){ toast('Moving clips is not part of this drill.'); return; }
+    if(!inp.track)return;
+    const b0=Math.round(inp.b0),b1=Math.round(inp.b1), s=Math.max(0,Math.min(b0,b1)), e=Math.min(S.len,Math.max(b0,b1));
+    if(e>s){ setTime(S,[inp.track],s,e); S.edge=null; S.titleTrack=null; renderDAW(S,{noAnim:true}); }
+    if(st&&st.sel){ const want=st.sel; const okTrack=want.tracks==='any'||want.tracks.includes(inp.track);
+      if(okTrack&&s===want.start&&e===want.end) return this.correct();
+      UI.card('amber','Not quite',`${want.label} (beats ${want.start+1}–${want.end}). Drag again.`); SFX.thud(); }
+  },
+  /* ── outcomes ── */
+  correct(){
+    const r=this.run, c=r.cur;
+    const before=multFor(r.streak);
+    r.correct++; r.streak++; r.best=Math.max(r.best,r.streak); const m=multFor(r.streak); r.maxMult=Math.max(r.maxMult,m);
+    const pts=100*m; r.stepPts+=pts; c.step++; c.sub=0; c.stepMist=0; if(SIM.S.edge&&c.p.steps[c.step-1].a==='16.4')SIM.S.edge=null;
+    const doneStep=c.p.steps[c.step-1]; if(r.mode==='train'&&c.p.kind==='single'&&doneStep.a&&DATA.coach[doneStep.a]&&!r.hintOff) UI.card('info','What changed',DATA.coach[doneStep.a].result,'',2000);
+    const tierInfo=UI.hype(r,{hit:true,heavy:m>before});
+    SFX.tick(tierInfo.tier);
+    if(m>before) UI.multPop(m);
+    if([10,25,50].includes(r.streak)) UI.stamp({10:'ON FIRE',25:'LOCKED IN',50:'DRILL READY'}[r.streak],'gold');
+    if(r.mode!=='train') UI.floatPts('+'+pts);
+    this.updateHints(); renderDAW(SIM.S); UI.trail(r); UI.hud(r);
+    if(c.step>=c.p.steps.length) return this.promptDone();
+    UI.orders(r); UI.say(sayLine('praise',r.sayLast));
+  },
+  mistake(kind,msg,o={}){
+    const r=this.run, c=r.cur; const st=this.curStep();
+    c.mist++; c.stepMist++;
+    const train=r.mode==='train';
+    if(!train){ if(c.stepMist<=3) r.mistakes++; r.log.push({kind,msg,need:st?this.stepNeed(st):''});
+      const aid=st&&st.a; if(aid){ r.actMiss[aid]=(r.actMiss[aid]||0)+1; if(r.mode==='reps'){const A=SAVE.act(aid); if(A.m>0){A.m--; r.masteryUps.push({id:aid,down:true,m:A.m});} A.clean=0; A.bad++;} } }
+    if(r.streak>0&&!train){ SFX.glass(); }
+    if(!train){ r.streak=0; UI.hype(r,{cool:true}); }
+    const title={wrong:'Wrong action',context:'Not yet',order:'Out of order',extra:'Extra',miss:'Miss'}[kind];
+    const need=st?this.stepNeedHTML(st, r.mode==='final'):'';
+    UI.card(o.amber?'amber':'',title,msg,need,r.mode==='final'?800:(o.amber?2500:2200));
+    if(o.bounce) UI.bounceChip(c.step);
+    if(o.pressed) UI.flashCaps();
+    ({wrong:SFX.buzz,context:SFX.thud,order:SFX.dbl,extra:SFX.dbl,miss:SFX.miss})[kind].call(SFX);
+    UI.trail(r,{bad:true}); UI.hud(r); UI.say(sayLine('wrong',r.sayLast));
+    if(r.mode==='final'&&c.mist>=3){ c.failing=true; this.busy=true; this.later(r,()=>this.failPrompt(),650); return; }
+    if(r.mode!=='final'&&c.mist===3&&!this.demoing){ this.later(r,()=>{ if(r.cur===c)this.demo(c.step); },900); }
+  },
+  stepNeed(st){ if(st.sel)return st.sel.label; const a=DATA.actions[st.a]; return a.name+' — '+(a.kind==='drag'?a.gesture.mods[SAVE.d.platform].split('+').map(modLabel).join('+')+' + drag':(a.seq?a.seq[SAVE.d.platform].map(t=>tokLabel(canon(t))).join(', then '):tokLabel(actKeys(st.a)[(a.accept||[0])[0]]))); },
+  stepNeedHTML(st,hidden){ if(hidden)return ''; if(st.sel)return `<span class="mouseglyph">🖱 ${st.sel.label}</span>`; return `<b>${DATA.actions[st.a].name}:</b> `+actHintHTML(st.a,0); },
+  failPrompt(){
+    const r=this.run, c=r.cur; const rem=c.p.steps.length-c.step; r.missed+=rem; r.failed++;
+    r.log.push({kind:'missed',msg:`Prompt failed: ${c.p.title}`,need:c.p.steps.slice(c.step).map(s=>this.stepNeed(s)).join(' → ')});
+    this.busy=true; UI.say('Watch. Then we move.');
+    r.fast=true; this.demo(c.step,true).then(()=>{ r.fast=false; if(this.run!==r)return; this.busy=false; UI.trail(r,{missFrom:c.step}); this.later(r,()=>this.next(),400); });
+  },
+  promptDone(){
+    const r=this.run, c=r.cur, p=c.p, steps=p.steps.length; const clean=c.mist===0; const t=r.active-c.t0;
+    if(clean&&r.mode!=='train'){ r.cleanBonus+=50*steps; UI.stamp('CLEAN'); SFX.chord(); }
+    if(clean&&r.mode==='final'){ const par=promptPar(p); if(t<par) r.speedRaw+=40*steps*(par-t)/par; }
+    if(r.mode==='reps'){ p.steps.filter(s=>s.a).forEach(s=>{ const A=SAVE.act(s.a); A.reps++; A.ok++; A.seen=Date.now();
+        if(clean&&!c.peeked){ A.clean++; if(A.clean>=3&&A.m<3){A.m++;A.clean=0;r.masteryUps.push({id:s.a,m:A.m}); UI.masteryChip(s.a,A.m); SFX.chime();} }
+        else if(c.peeked) A.clean=0; }); SAVE.persist(); }
+    if(r.mode==='train') return this.trainDone(clean);
+    this.busy=true; this.later(r,()=>{this.busy=false; this.next();},clean?650:450);
+  },
+  trainDone(clean){
+    const r=this.run, ts=r.trainState;
+    if(r.isCombo){ const cid=ts.queue[0];
+      if(ts.phase==='walk'){ ts.phase='full'; ts.clean=0; UI.say('Now the full run. Hints stay on.'); }
+      else { if(clean)ts.clean++; if(ts.clean>=2){ const C=SAVE.combo(cid); C.learned=true; C.runs++; SAVE.persist(); UI.stamp('LEARNED','gold'); SFX.chime(); ts.queue.shift(); ts.phase='demo'; } else UI.say(clean?'Clean. One more clean run.':'Again. Clean this time.'); }
+    } else { ts.count++; const id=ts.queue[0]; const A=SAVE.act(id); A.tc=Math.max(A.tc,ts.count);
+      if(ts.count>=3){ UI.stamp('LEARNED','gold'); SFX.chime(); UI.say(sayLine('learned')); ts.queue.shift(); ts.count=0; if(!ts.queue.length){SAVE.les(r.L.id).trained=true;} SAVE.persist(); }
+      else UI.say(`Again. ${ts.count} of 3.`); }
+    this.busy=true; this.later(r,()=>{this.busy=false; this.next();},700);
+  },
+  timeUp(){ const r=this.run; if(r.ended)return; r.timedOut=true;
+    const c=r.cur; let rem=c?c.p.steps.length-c.step:0; for(let i=r.pi+1;i<r.prompts.length;i++) rem+=r.prompts[i].steps.length; r.missed+=rem;
+    if(rem) r.log.push({kind:'missed',msg:`Time ran out with ${rem} step${rem>1?'s':''} left.`,need:''});
+    UI.stamp("TIME'S UP",'fire'); this.finish(); },
+  finish(){
+    const r=this.run; if(r.ended)return; r.ended=true; clearInterval(this._ci); this.busy=false;
+    if(r.mode==='train'){ touchDay(); SAVE.persist(); return UI.trainResults(r); }
+    if(r.mode==='reps'){ const Ls=SAVE.les(r.L.id); Ls.reps+=r.prompts.length; Ls.best=Math.max(Ls.best,r.best);
+      Object.keys(DATA.actions).forEach(id=>{ if(SAVE.P().a[id]) SAVE.P().a[id].miss=r.actMiss[id]?1:0; });
+      touchDay(); SAVE.persist(); return UI.repsResults(r); }
+    // Final Drill: score, PRs, XP
+    const acc=r.correct/Math.max(1,r.correct+r.mistakes+r.missed);
+    const speed=Math.min(r.speedRaw,0.15*r.stepPts);
+    const score=Math.round((r.stepPts+r.cleanBonus+speed)*acc*acc);
+    let stars=acc>=.95?3:acc>=.8?2:acc>=.6?1:0; if(r.timedOut)stars=Math.min(stars,1);
+    const cleanTime=(!r.failed&&!r.timedOut&&acc>=.95)?Math.round(r.active*10)/10:null;
+    const accPct=Math.round(acc*1000)/10;
+    const key=prKey(r.L), P=SAVE.P(); const old=P.pr[key]||{score:0,acc:0,time:null,streak:0,stars:0};
+    const tier=r.tier*(TOUCH.on?.5:1); const xp={score:0,acc:0,time:0,streak:0};
+    if(score>old.score) xp.score=Math.floor((score-old.score)/5*tier);
+    if(accPct>old.acc) xp.acc=Math.floor(2*Math.floor(accPct-old.acc)*tier);
+    if(cleanTime!=null&&(old.time==null||cleanTime<old.time)){ const base=old.time==null?r.limit:old.time; xp.time=Math.floor(20*tier*Math.max(0,base-cleanTime)); }
+    if(r.best>old.streak) xp.streak=Math.floor(3*(r.best-old.streak)*tier);
+    const total=xp.score+xp.acc+xp.time+xp.streak;
+    const nw={score:Math.max(old.score,score),acc:Math.max(old.acc,accPct),time:cleanTime!=null&&(old.time==null||cleanTime<old.time)?cleanTime:old.time,streak:Math.max(old.streak,r.best),stars:Math.max(old.stars||0,stars)};
+    P.pr[key]=nw; const before=levelInfo(SAVE.d.xp); SAVE.d.xp+=total; const after=levelInfo(SAVE.d.xp);
+    if(acc>=1) SAVE.d.ach.cleanSweep=true; if(r.maxMult>=12) SAVE.d.ach.lockedIn=true;
+    SAVE.d.history.unshift({d:Date.now(),drill:drillIdFor(r.L),plat:SAVE.d.platform,score,acc:accPct,stars}); SAVE.d.history=SAVE.d.history.slice(0,20);
+    touchDay(); SAVE.persist();
+    UI.finalResults(r,{acc,accPct,score,speed,stars,cleanTime,old,nw,xp,total,before,after});
+  },
+  later(r,fn,ms){ setTimeout(()=>{ if(this.run===r&&!r.ended) fn(); },ms); },
+  /* ── pause ── */
+  pause(fromFS){ const r=this.run; if(!r||r.ended||r.paused)return; r.paused=true; this.tick(); UI.paused(true,fromFS); },
+  resume(){ const r=this.run; if(!r||r.ended)return; r.paused=false; r.lastTick=performance.now(); UI.paused(false); },
+  quit(){ const r=this.run; if(r){r.ended=true;} clearInterval(this._ci); this.run=null; this.busy=false; this.demoing=false; },
+  restartPrompt(){ const r=this.run; if(!r||!r.cur)return; r.streak=0; UI.hype(r,{cool:true}); this.beginPrompt(r.cur.p); },
+};
+function weighted(items,w){ const t=w.reduce((a,b)=>a+b,0); let x=Math.random()*t; for(let i=0;i<items.length;i++){x-=w[i];if(x<=0)return items[i];} return items[items.length-1]; }
+
+/* ---- ui.js ---- */
+/* ═══════════ UI: screens, HUD, feedback, results, overlays ═══════════ */
+const UI={cur:'title',
+  show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id)); this.cur=id; document.body.classList.toggle('playing',id==='play'); this.topbar(); },
+  topbar(){
+    const r=GAME.run, playing=this.cur==='play'&&r&&!r.ended, full=FS.isFull();
+    $('#arcadeBack').classList.toggle('hidden',!(this.cur==='title'||this.cur==='hub'));
+    $('#fsEnterBtn').classList.toggle('hidden',full||TOUCH.on);
+    $('#fsExitBtn').classList.toggle('hidden',!full);
+    $('#exitGameBtn').classList.toggle('hidden',!(this.cur==='play'||this.cur==='results'));
+    $('#pauseBtn').classList.toggle('hidden',!playing);
+    const locked=playing&&r.mode==='final'; const pt=$('#platToggle'); pt.classList.toggle('locked',locked); pt.title=locked?'Finish or quit the drill to switch.':'Which platform\'s shortcuts to train';
+    pt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===SAVE.d.platform));
+    $('#soundBtn').style.opacity=SAVE.d.sound?1:.4;
+    const mb=$('#modeBadge'); if(this.cur==='play'&&r){ mb.classList.remove('hidden'); mb.className='modebadge '+(r.mode==='final'?'final':r.mode==='reps'?'reps':''); mb.textContent={train:'Training',reps:'Reps',final:'Final Drill'}[r.mode]; } else mb.classList.add('hidden');
+    $('#crumb').textContent=(this.cur==='play'||this.cur==='results')&&r?`Unit 4 · ${r.L.combo?'Combo Drill':r.L.id+' '+r.L.title}`:'';
+  },
+  fsWarn(){
+    const html=TOUCH.on?`<div class="t">TOUCH MODE</div><div class="d">Full screen not needed.</div>`:
+      `<div class="t">FULL SCREEN ONLY</div><div class="d">The game can only be played in full screen. Otherwise your browser reacts to the shortcuts instead of the game.${IS_CHROMIUM?'':'<span class="b2">Best in Chrome or Edge: they let the game catch every shortcut. In Firefox or Safari a few shortcuts use the on-screen keyboard instead.</span>'}</div>`;
+    document.querySelectorAll('[data-fswarn]').forEach(e=>e.innerHTML=html);
+  },
+  /* ── title ── */
+  title(){
+    this.show('title'); this.fsWarn();
+    const li=levelInfo(SAVE.d.xp), rk=rankFor(li.lv);
+    $('#tRank').textContent=rk.name.toUpperCase(); $('#tRank').style.color=rk.color;
+    $('#tLv').textContent='LV '+li.lv; $('#tXp').textContent=`${li.into} / ${li.need} XP`; $('#tXpBar').style.width=(li.into/li.need*100)+'%';
+    $('#tStreak').textContent=SAVE.d.day.streak; $('#tLife').textContent=SAVE.d.xp.toLocaleString();
+    const ids=DATA.lessons.filter(l=>!l.combo).flatMap(l=>l.actions); $('#tMastered').textContent=ids.filter(id=>SAVE.act(id).m>=3).length+'/'+ids.length;
+  },
+  /* ── lesson list ── */
+  hub(){
+    this.show('hub'); this.fsWarn(); const g=$('#lessonGrid'); let h='';
+    DATA.lessons.forEach(L=>{
+      const rows=L.combo?L.combos.map(cid=>{const C=DATA.combos[cid],cm=comboMastery(cid),ln=SAVE.combo(cid).learned;
+          return `<div class="arow"><span class="nm">${C.name}${C.mission?' ★':''}</span>${dots(ln,cm)}</div>`;}).join('')
+        :L.actions.map(id=>{const A=SAVE.act(id);return `<div class="arow"><span class="nm" title="${DATA.actions[id].name}">${DATA.actions[id].name}</span>${dots(A.tc>=3,A.m)}</div>`;}).join('');
+      const pr=SAVE.P().pr[prKey(L)]; const tr=lessonTrained(L);
+      h+=`<div class="lcard ${L.combo?'combo':''}"><div class="lt"><span class="n">${L.combo?'Combo Drill':L.id+' · '+L.title}</span><span class="k">${L.combo?L.combos.length+' combos':L.actions.length+' shortcuts'}</span></div>
+        <div class="alist">${rows}</div>
+        <div class="prline"><span>${pr?`PR <b>${pr.score.toLocaleString()}</b> · ${'★'.repeat(pr.stars||0)}${'☆'.repeat(3-(pr.stars||0))}`:'No PR yet'}</span><span>${tr?'Trained ✓':''}</span></div>
+        <div class="lmodes"><button data-l="${L.id}" data-m="train" class="${tr?'done':''}">Training</button>
+          <button data-l="${L.id}" data-m="reps" ${canReps(L)?'':'disabled title="Finish Training first"'}>Reps</button>
+          <button data-l="${L.id}" data-m="final" class="fin" ${canFinal(L)?'':'disabled title="Every shortcut at Familiar or better unlocks this"'}>Final Drill</button></div></div>`;
+    });
+    g.innerHTML=h;
+    g.querySelectorAll('.lmodes button').forEach(b=>b.onclick=()=>startWithGate(b.dataset.l,b.dataset.m));
+  },
+  /* ── play ── */
+  enterPlay(r){ this.show('play'); $('#sargeMini').innerHTML=charSVG('sm',.42); $('#hTimer').classList.toggle('hidden',r.mode!=='final');
+    $('#hype').classList.remove('cooling'); setHype($('#hype'),0); $('#hMult').textContent='×1'; $('#play').style.boxShadow='none';
+    document.querySelectorAll('#hud > span').forEach((s,i)=>{ if(i<3) s.classList.toggle('hidden',i===1||(r.mode==='train'&&i!==1)); });
+    $('#daw').classList.remove('dawblur'); renderKbStrip(); },
+  orders(r){
+    const c=r.cur; if(!c)return; const st=GAME.curStep(); const lv=GAME.hintLevel();
+    let task=c.p.title; if(r.mode==='train'&&!r.isCombo) task+=` <span style="font-size:13px;color:#7c968b;font-family:var(--font-m)">· ${r.trainState.count+1} of 3</span>`;
+    $('#task').innerHTML=r.paused&&r.mode==='final'?'— paused —':task;
+    let hint='';
+    if(st&&lv<=2){
+      if(st.sel) hint=`<span class="mouseglyph">🖱 ${st.sel.label}</span>`;
+      else { hint=actHintHTML(st.a,lv); if(lv===0&&r.mode==='train'&&DATA.actions[st.a].note) hint+=`<span class="note" style="font-family:var(--font-m);font-size:10px;color:#9a8">${DATA.actions[st.a].note}</span>`;
+        if(st.a==='16.4'&&c.sub===1) hint=`<span style="font-family:var(--font-m);font-size:11px;color:var(--slime)">Edge grabbed ✓ now</span> `+capsHTML(canon(DATA.actions['16.4'].seq[SAVE.d.platform][1])); }
+      if(c.p.kind==='combo'&&lv<=1&&!st.sel) hint=`<span style="font-family:var(--font-m);font-size:11px;color:#9fc0b2">${DATA.actions[st.a].name}:</span> `+hint;
+    }
+    $('#hintRow').innerHTML=hint;
+    if(r.mode==='train'&&c.step===0&&!c.saidBrief){ c.saidBrief=true; const a=c.p.kind==='single'?DATA.actions[c.p.id]:null; let line=a?a.brief:`${c.p.name}. Step by step.`; if(!SAVE.d.seenIntro){ line=DATA.voice.intro+' '+line; SAVE.d.seenIntro=true; SAVE.persist(); } this.say(line); }
+    let acts='';
+    if(r.mode==='train') acts=`<button class="tbtn" id="aShow">Show me</button><button class="tbtn" id="aSlow">${r.slow?'Normal speed':'Slow'}</button><button class="tbtn" id="aHint">${r.hintOff?'Hints on':'Hints off'}</button>`;
+    else if(r.mode==='reps') acts=`<button class="tbtn" id="aPeek" title="Hold to see the keys. A peeked rep never levels up mastery.">Peek (hold)</button><span style="font-family:var(--font-m);font-size:10px;color:#7c968b;align-self:center">${['New','Familiar','Solid','Locked In'][Math.min(3,lv===0&&c.peekHold?(c.p.kind==='combo'?comboMastery(c.p.id):SAVE.act(c.p.id).m):lv)]}</span>`;
+    $('#playActs').innerHTML=acts;
+    const sh=$('#aShow'); if(sh) sh.onclick=()=>GAME.demo(r.cur.step);
+    const sl=$('#aSlow'); if(sl) sl.onclick=()=>{r.slow=!r.slow; this.orders(r);};
+    const hi=$('#aHint'); if(hi) hi.onclick=()=>{r.hintOff=!r.hintOff; GAME.refresh();};
+    const pk=$('#aPeek'); if(pk){ const on=()=>{ if(!r.cur)return; r.cur.peekHold=true; r.cur.peeked=true; GAME.refresh(); }, off=()=>{ if(!r.cur||!r.cur.peekHold)return; r.cur.peekHold=false; GAME.refresh(); };
+      pk.onpointerdown=on; pk.onpointerup=off; pk.onpointerleave=off; }
+  },
+  say(t){ if(!t)return; $('#say').textContent=t; if(GAME.run)GAME.run.sayLast=t; },
+  trail(r,o={}){
+    const c=r.cur; if(!c)return; const lv=GAME.hintLevel();
+    $('#trail').innerHTML=c.p.steps.map((s,i)=>{ let cls=i<c.step?'ok':i===c.step?'cur':''; if(i===c.step&&o.bad)cls='bad'; if(o.missFrom!=null&&i>=o.missFrom)cls='miss bad';
+      const lbl=(r.mode==='train'||lv<=1)?(s.sel?'Select time':DATA.actions[s.a].name):'Step '+(i+1);
+      return `<span class="chip ${cls}" data-i="${i}">${i<c.step?'✓':cls.includes('bad')?'✕':'•'} ${lbl}</span>`; }).join('')
+      +`<span class="chip" style="margin-left:auto;border-style:dashed">${r.mode==='train'?(r.isCombo?(r.trainState.phase==='full'?'Full run':'Walkthrough'):'Training'):`Prompt ${r.pi+1}/${r.prompts.length}`}</span>`;
+  },
+  bounceChip(i){ const el=document.querySelector(`#trail .chip[data-i="${i}"]`); if(el){el.textContent='This first: '+el.textContent.replace(/^[•✕✓]\s*/,''); retrigger(el,'bounce');} },
+  hud(r){
+    const acc=r.correct+r.mistakes+r.missed?Math.round(r.correct/(r.correct+r.mistakes+r.missed)*100)+'%':'—';
+    const sc=$('#hScore'); const prev=+(sc.dataset.v||0); const now=Math.round(r.stepPts); if(prev!==now){ countUp(sc,prev,now,350); sc.dataset.v=now; } if(!now){sc.textContent='0';sc.dataset.v=0;}
+    $('#hStreak').textContent=r.streak; $('#hAcc').textContent=acc;
+    $('#hProg').textContent=r.mode==='train'?(r.isCombo?`Combo ${r.L.combos.length-r.trainState.queue.length+1}/${r.L.combos.length}`:`Shortcut ${r.L.actions.length-r.trainState.queue.length+1}/${r.L.actions.length}`):`${Math.min(r.pi+1,r.prompts.length)} / ${r.prompts.length}`;
+  },
+  hype(r,o={}){
+    const el=$('#hype'); const m=multFor(r.streak);
+    if(o.cool){ el.classList.add('cooling'); setTimeout(()=>el.classList.remove('cooling'),650); }
+    const res=setHype(el,streakPct(r.streak),{hit:o.hit,heavy:o.heavy});
+    const mt=$('#hMult'); if(mt.textContent!=='×'+m){ mt.textContent='×'+m; retrigger(mt,'bump'); }
+    $('#hLab').textContent=r.streak?'STREAK '+r.streak:'HYPE';
+    $('#play').style.boxShadow=res.tier>=3&&!o.cool?`inset 0 0 70px -30px ${res.lamp}`:'none';
+    return res;
+  },
+  multPop(m){ if(m>=20){this.stamp('MAXED','gold'); this.say(DATA.voice.hype[20]);} else { this.stamp('×'+m,'fire'); if(DATA.voice.hype[m])this.say(DATA.voice.hype[m]); } SFX.stinger(); },
+  stamp(t,cls=''){ const el=document.createElement('div'); el.className='stamp '+cls; el.textContent=t; $('#daw').appendChild(el); setTimeout(()=>el.remove(),800); },
+  floatPts(t){ const el=document.createElement('div'); el.className='floatpts'; el.textContent=t; const d=$('#daw'); el.style.left=(d.clientWidth/2-20)+'px'; el.style.top='40%'; d.appendChild(el); setTimeout(()=>el.remove(),1000); },
+  card(kind,title,msg,need='',ms=2200){ const c=$('#dawCard'); c.className='dawcard show '+(kind||''); c.innerHTML=`<div class="h">${title}</div><div>${msg}</div>${need?`<div class="row">${need}</div>`:''}`; clearTimeout(c._h); c._h=setTimeout(()=>c.classList.remove('show'),ms); },
+  flashCaps(){ document.querySelectorAll('#kbStrip .cap.lit').forEach(c=>{c.style.boxShadow='0 0 14px #FF3838';setTimeout(()=>c.style.boxShadow='',220);}); },
+  masteryChip(id,m){ const names=['New','Familiar','Solid','Locked In']; this.card('info','Mastery up',`${DATA.actions[id].name}: ${names[m-1]} → ${names[m]}`,'',1400); },
+  setDemo(on){ $('#daw').style.cursor=on?'progress':''; const b=$('#aShow'); if(b)b.disabled=on; },
+  async demoCaps(tok,hold=350){
+    const hr=$('#hintRow'); const keep=hr.innerHTML; hr.innerHTML=capsHTML(tok,{big:true});
+    const caps=[...hr.querySelectorAll('.cap')]; const slow=GAME.run&&GAME.run.slow?2:GAME.run&&GAME.run.fast?.35:1;
+    for(const c of caps){ c.classList.add('lit'); this.litStrip(c.dataset.k,true); await sleep(150*slow); }
+    await sleep(hold*slow); caps.forEach(c=>{c.classList.remove('lit'); this.litStrip(c.dataset.k,false);}); await sleep(120);
+    if(GAME.run&&!GAME.run.ended&&GAME.run.mode!=='final') hr.innerHTML=keep;
+  },
+  litStrip(k,on){ document.querySelectorAll(`#kbStrip .cap[data-k="${k}"], #coach .cap[data-k="${k}"]`).forEach(c=>c.classList.toggle('lit',on)); },
+  async ghostDrag(sel,a){
+    const daw=$('#daw'), g=$('#ghost'), gm=$('#ghostMods'), dr=daw.getBoundingClientRect(); const S=SIM.S; const slow=GAME.run&&GAME.run.slow?2:GAME.run&&GAME.run.fast?.35:1;
+    let x0,y0,x1,y1,clip=null;
+    if(sel){ const tid=sel.tracks==='any'?'drums':sel.tracks[0]; const lane=document.querySelector(`.lane[data-track="${tid}"]`); const lr=lane.getBoundingClientRect();
+      x0=lr.left+(sel.start-S.view.start)*SIM.beatPx; x1=lr.left+(sel.end-S.view.start)*SIM.beatPx; y0=y1=lr.top+lr.height/2; gm.classList.add('hidden'); }
+    else { clip=a.demo.clip; let el=clip?document.querySelector(`#lanes ${a.gesture.area==='title'?'.ct':'.cb'}[data-clip="${clip}"]`):$('#lanes');
+      const er=el.getBoundingClientRect(); x0=er.left+er.width*(a.demo.dxPx<0?.75:.3); y0=er.top+Math.min(er.height/2,30); x1=x0+a.demo.dxPx; y1=y0;
+      gm.textContent=a.gesture.mods[SAVE.d.platform].split('+').map(modLabel).join('+'); gm.classList.remove('hidden'); }
+    g.style.display='block'; g.style.transition='none'; g.style.left=(dr.width*.5)+'px'; g.style.top=(dr.height*.85)+'px'; void g.offsetWidth; g.style.transition='';
+    g.style.left=(x0-dr.left)+'px'; g.style.top=(y0-dr.top)+'px'; await sleep(600*slow);
+    g.classList.add('down'); await sleep(200*slow);
+    g.style.transition=`left ${.6*slow}s ease-in-out, top ${.6*slow}s ease-in-out`; g.style.left=(x1-dr.left)+'px'; g.style.top=(y1-dr.top)+'px'; await sleep(650*slow);
+    g.classList.remove('down'); g.style.transition=''; setTimeout(()=>{g.style.display='none';gm.classList.add('hidden');},400);
+    const b0=beatAtX(x0),b1=beatAtX(x1); return {clip,dBeats:Math.round((x1-x0)/SIM.beatPx),b0,b1};
+  },
+  paused(on,fromFS){
+    const r=GAME.run; $('#daw').classList.toggle('dawblur',on&&r&&r.mode==='final');
+    if(r)this.orders(r);
+    $('#pause').classList.toggle('show',on&&!fromFS);
+    $('#pauseNote').textContent=r&&r.mode==='final'?'The clock is stopped. The drill is hidden while paused.':'Take a breath, recruit.';
+  },
+  tryResume(){ if(FS.needed()) return showGate('resume'); $('#pause').classList.remove('show'); GAME.resume(); },
+  /* ── results ── */
+  trainResults(r){
+    this.show('results'); const L=r.L;
+    $('#resWrap').innerHTML=`<h2>Training complete</h2><div class="verdict">${L.combo?'Combo Drill':L.id+' · '+L.title} · ${SAVE.d.platform==='mac'?'macOS':'Windows'} keys</div>
+      <div class="title-hero">${charSVG('rs',.9)}</div>
+      <div class="verdict">${L.combo?'Every combo learned.':'Every shortcut learned.'} Reps unlocked: hints fade as each one sticks.</div>
+      <div class="btnrow"><button class="bigbtn" id="rReps">Start Reps</button><button class="tbtn" id="rHub">Lesson list</button></div>`;
+    $('#rReps').onclick=()=>startWithGate(L.id,'reps'); $('#rHub').onclick=()=>{GAME.quit();this.hub();};
+  },
+  repsResults(r){
+    this.show('results'); const L=r.L; const acc=Math.round(r.correct/Math.max(1,r.correct+r.mistakes+r.missed)*100);
+    const ups=r.masteryUps.map(u=>`<div class="row">${u.down?'▼':'▲'} ${DATA.actions[u.id].name} → <b style="color:${u.down?'var(--blood)':'var(--gold)'}">${['New','Familiar','Solid','Locked In'][u.m]}</b></div>`).join('')||'<div class="row" style="color:#7c968b">No level changes this set. 3 clean reps in a row (no peeking) moves a shortcut up.</div>';
+    $('#resWrap').innerHTML=`<h2>Set complete</h2><div class="verdict">${L.combo?'Combo Drill':L.id+' · '+L.title} · Reps don't save a score or pay XP</div>
+      <div class="rgrid"><div class="stat"><div class="v">${acc}%</div><div class="l">Accuracy</div></div><div class="stat"><div class="v">${r.best}</div><div class="l">Best streak</div></div>
+      <div class="stat"><div class="v">×${r.maxMult}</div><div class="l">Top multiplier</div></div><div class="stat"><div class="v">${Math.round(r.stepPts).toLocaleString()}</div><div class="l">Points</div></div></div>
+      <div class="practise"><div class="row" style="color:var(--cyan);letter-spacing:.14em;font-size:10px">MASTERY</div>${ups}</div>
+      ${canFinal(L)?'':`<div class="verdict">Final Drill unlocks when every shortcut here is at least Familiar.</div>`}
+      <div class="btnrow"><button class="bigbtn" id="rAgain">Keep going</button>${canFinal(L)?'<button class="bigbtn fire" id="rFinal">Final Drill</button>':''}<button class="tbtn" id="rHub">Lesson list</button></div>`;
+    $('#rAgain').onclick=()=>startWithGate(L.id,'reps',r.opts); const f=$('#rFinal'); if(f)f.onclick=()=>startWithGate(L.id,'final'); $('#rHub').onclick=()=>{GAME.quit();this.hub();};
+  },
+  finalResults(r,R){
+    this.show('results'); const L=r.L; const W=$('#resWrap'); const anyPR=R.total>0;
+    const title=r.timedOut?"Time's up":R.acc>=1?'Flawless':'Drill complete';
+    const prRow=(k,label,oldV,newV,beat,fmt)=>`<div class="prrow ${beat?'beat':''}" data-pr="${k}"><span class="k">${label}</span><span class="v">${beat?`${fmt(oldV)} → <b>${fmt(newV)}</b>`:`PR to beat: ${fmt(oldV)}`}</span>${beat?'<span class="d">▲ PR</span>':''}</div>`;
+    const fresh=!SAVE.P().pr[prKey(L)]||R.old.score===0&&R.old.acc===0; const fT=v=>v==null?'—':v.toFixed(1)+' s', fN=v=>fresh&&!v?'—':(v||0).toLocaleString(), fP=v=>fresh&&!v?'—':(v||0)+'%';
+    const groups={}; r.log.forEach(l=>{(groups[l.kind]=groups[l.kind]||[]).push(l);});
+    const gname={wrong:'Wrong action',context:'Context',order:'Out of order',extra:'Extra',miss:'Miss',missed:'Missed'};
+    const mlog=Object.keys(groups).map(k=>`<div class="t">${gname[k]}</div>`+groups[k].map(l=>`<div>✕ ${l.msg}${l.need?` <span style="color:#9fc0b2">— needed ${l.need}</span>`:''}</div>`).join('')).join('');
+    const worst=Object.entries(r.actMiss).sort((a,b)=>b[1]-a[1]||SAVE.act(a[0]).m-SAVE.act(b[0]).m).slice(0,3).map(x=>x[0]);
+    const par=r.prompts.reduce((t,p)=>t+promptPar(p),0);
+    W.innerHTML=`<h2>${title}</h2><div class="verdict">${L.combo?'Combo Drill Final':'Lesson Final · '+L.id+' '+L.title} · ${SAVE.d.platform==='mac'?'macOS':'Windows'}${TOUCH.on?' · touch':''} · tier ×${r.tier}</div>
+      <div class="scorebig" id="rScore">0</div>
+      <div class="breakdown">step points ${Math.round(r.stepPts).toLocaleString()} + clean ${r.cleanBonus.toLocaleString()} + speed ${Math.round(R.speed)} × accuracy² ${(R.acc*R.acc).toFixed(3)}</div>
+      <div class="stars" id="rStars">${[1,2,3].map(i=>`<span data-s="${i}"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21.2l1.6-7L2 9.5l7.1-.6z" fill="#FF8500"/></svg></span>`).join('')}</div>
+      <div class="rgrid"><div class="stat"><div class="v">${R.accPct}%</div><div class="l">Accuracy</div></div><div class="stat"><div class="v">${r.active.toFixed(1)}s</div><div class="l">Time · par ${par.toFixed(0)}s</div></div>
+        <div class="stat"><div class="v">${r.best}</div><div class="l">Best streak</div></div><div class="stat"><div class="v">×${r.maxMult}</div><div class="l">Top multiplier</div></div></div>
+      <div class="prpanel">${prRow('score','Score',R.old.score,R.score,R.xp.score>0,fN)}${prRow('acc','Accuracy',R.old.acc,R.accPct,R.xp.acc>0,fP)}
+        ${prRow('time','Clean time',R.old.time,R.cleanTime,R.xp.time>0,fT)}${prRow('streak','Streak',R.old.streak,r.best,R.xp.streak>0,fN)}</div>
+      <div class="xpres"><div class="lbl"><span id="rLv">LV ${R.before.lv}</span><span id="rXpGain">${anyPR?'+0 XP':R.old.score?'No PR, no XP. Beat '+R.old.score.toLocaleString()+' to earn XP.':'No PR, no XP. Land some steps to set your first record.'}</span></div>
+        <div class="hype tier-1" id="rHype" style="min-width:0"><span class="mult" id="rXpNum" style="font-size:16px;min-width:70px">${R.before.into}</span><div class="track"><i class="halo"></i><i class="fill"></i></div><span class="lab" id="rNeed">/ ${R.before.need} XP</span></div>
+        <div class="why">${anyPR?['score','acc','time','streak'].filter(k=>R.xp[k]).map(k=>`${{score:'Score PR',acc:'Accuracy PR',time:'Clean-time PR',streak:'Streak PR'}[k]} +${R.xp[k]}`).join(' · '):'XP only comes from beating your own records.'}</div></div>
+      ${mlog?`<div class="mlog">${mlog}</div>`:''}
+      ${worst.length?`<div class="practise"><div class="row" style="color:var(--cyan);letter-spacing:.14em;font-size:10px">PRACTISE NEXT</div>${worst.map(id=>`<div class="row"><span style="flex:1">${DATA.actions[id].name}</span>${actHintHTML(id,0)}</div>`).join('')}<div class="row"><button class="tbtn" id="rRepsOn">Reps on these (10)</button></div></div>`:''}
+      <div class="btnrow"><button class="bigbtn" id="rRetry">Retry</button><button class="tbtn" id="rNext">Next lesson</button><button class="tbtn" id="rHub">Lesson list</button></div>
+      ${R.stars===3&&R.xp.score>0?`<a class="book" href="https://whop.com/dr-ozi-1on1/" target="_blank" rel="noopener">Want this speed in your real sessions? Book a 1-on-1 with Dr. Ozi →</a>`:''}`;
+    $('#rRetry').onclick=()=>startWithGate(L.id,'final');
+    $('#rHub').onclick=()=>{GAME.quit();this.hub();};
+    const idx=DATA.lessons.indexOf(L); $('#rNext').onclick=()=>{ const n=DATA.lessons[(idx+1)%DATA.lessons.length]; GAME.quit(); startWithGate(n.id,'train'); };
+    const ro=$('#rRepsOn'); if(ro) ro.onclick=()=>{ const ids=worst.filter(id=>!L.combo||true); const host=DATA.lessons.find(l=>!l.combo&&l.actions.includes(ids[0]))||L; startWithGate(host.id,'reps',{only:ids,count:10}); };
+    // reveal
+    let skipped=false; const steps=[]; const at=(ms,fn)=>steps.push({ms,fn}); const T=[];
+    at(100,()=>countUp($('#rScore'),0,R.score,skipped?0:1100));
+    for(let i=1;i<=3;i++) at(1300+i*300,()=>{ if(i<=R.stars){ const s=W.querySelector(`[data-s="${i}"]`); s.classList.add('lit'); if(!skipped)SFX.tone(600+i*200,.15,'triangle',.1);} });
+    at(2500,()=>{ if(anyPR){ prCelebrate(skipped); } });
+    at(3000,()=>xpFill(R,skipped));
+    const run=()=>steps.forEach(s=>T.push(setTimeout(s.fn,s.ms)));
+    run();
+    const skip=e=>{ if(skipped)return; skipped=true; T.forEach(clearTimeout); steps.forEach(s=>s.fn()); W.removeEventListener('pointerdown',skip,true); };
+    W.addEventListener('pointerdown',skip,true);
+  },
+};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function dots(learned,m){ return `<span class="mdots" title="${learned?'Learned':'Not learned'} · ${['New','Familiar','Solid','Locked In'][m]}"><i class="${learned?'on':''}"></i><i class="${m>=1?'on':''}"></i><i class="${m>=2?'on':''}"></i><i class="${m>=3?'on l3':''}"></i></span>`; }
+function prCelebrate(skipped){
+  if(skipped||document.body.classList.contains('motion-reduced')){ return; }
+  const f=document.createElement('div'); f.className='prflash'; document.body.appendChild(f); setTimeout(()=>f.remove(),1300);
+  const st=document.createElement('div'); st.className='stamp gold'; st.textContent='NEW PR'; st.style.position='fixed'; document.body.appendChild(st); setTimeout(()=>st.remove(),900);
+  for(let i=0;i<28;i++){ const s=document.createElement('div'); s.className='spark'; s.style.left='50vw'; s.style.top='40vh'; const a=Math.random()*Math.PI*2,d=80+Math.random()*220; s.style.setProperty('--sx',Math.cos(a)*d+'px'); s.style.setProperty('--sy',Math.sin(a)*d+'px'); document.body.appendChild(s); setTimeout(()=>s.remove(),1200); }
+  SFX.fanfare();
+}
+function xpFill(R,skipped){
+  const el=$('#rHype'); if(!el)return; const b=R.before,a=R.after;
+  setHype(el,b.into/b.need*100);
+  if(!R.total)return;
+  countUp($('#rXpGain'),0,R.total,skipped?0:1100,v=>'+'+Math.round(v)+' XP');
+  const finish=()=>{ $('#rLv').textContent='LV '+a.lv; $('#rNeed').textContent='/ '+a.need+' XP'; setHype(el,a.into/a.need*100,{charge:true,heavy:true,hit:true}); countUp($('#rXpNum'),0,a.into,skipped?0:600);
+    if(a.lv>b.lv){ SFX.chime(); const rb=rankFor(b.lv),ra=rankFor(a.lv); if(ra.name!==rb.name) setTimeout(()=>rankUp(ra),skipped?0:700); } };
+  if(a.lv>b.lv){ setHype(el,100,{hit:true}); countUp($('#rXpNum'),b.into,b.need,skipped?0:700); setTimeout(()=>{ setHype(el,0); finish(); },skipped?0:900); }
+  else { setHype(el,a.into/a.need*100,{hit:true}); countUp($('#rXpNum'),b.into,a.into,skipped?0:1100); }
+}
+function rankUp(rk){
+  const ov=$('#rankup'); $('#rankCard').innerHTML=`<div class="ins"><svg width="120" height="90" viewBox="0 0 120 90"><path d="M15 30 L60 8 L105 30" stroke="${rk.color}" stroke-width="7" fill="none"/><path d="M15 52 L60 30 L105 52" stroke="${rk.color}" stroke-width="7" fill="none"/><path d="M15 74 L60 52 L105 74" stroke="${rk.color}" stroke-width="7" fill="none"/></svg></div>
+    <h3 style="color:${rk.color}">${rk.name}</h3><p style="text-align:center">Promoted, ${rk.name}.</p><div class="btnrow"><button class="bigbtn" id="rkOk">Salute</button></div>`;
+  ov.classList.add('show'); SFX.fanfare(); $('#rkOk').onclick=()=>ov.classList.remove('show');
+}
+
+/* ═══ keyboard strip (also the on-screen fallback and touch keypad) ═══ */
+function renderKbStrip(){
+  const r=GAME.run, el=$('#kbStrip'); if(!r){el.innerHTML='';return;}
+  const P=SAVE.d.platform; const mods=P==='mac'?['meta','alt','shift']:['ctrl','alt','shift'];
+  const keys=new Set(); lessonActions(r.L).forEach(id=>{ actKeys(id).forEach(t=>keys.add(splitTok(t).key)); });
+  if(r.isCombo) ['left','right'].forEach(k=>keys.delete(k));
+  const leakyKeys=new Set((SAVE.d.leaky[P]||[]).map(t=>splitTok(t).key)); if(!IS_CHROMIUM) leakyKeys.add('esc');
+  let h='';
+  if(TOUCH.on){
+    h+=mods.map(m=>`<button class="cap big ${'mod-'+m} ${TOUCH.lat.has(m)||TOUCH.lock.has(m)?'lit':''}" data-latch="${m}" style="${TOUCH.lock.has(m)?'text-decoration:underline':''}">${modLabel(m)}</button>`).join('');
+    h+='<span class="note">then</span>'+[...keys].map(k=>`<button class="cap big clickable" data-k="${k}" data-fallback="${k}">${keyLabel(k)}</button>`).join('');
+    h+='<span class="note">Tap a modifier to latch it (tap again to lock). Drags use the latched modifiers.</span>';
+  } else {
+    h+=mods.map(m=>capHTML(m,true)).join('')+'<span class="note">·</span>'+[...keys].map(k=>capHTML(k,false,{click:leakyKeys.has(k)?k:null})).join('');
+    h+=leakyKeys.size?`<span class="note fb">Orange keys: if your browser keeps the shortcut, hold the real modifiers and click the key.</span>`:'<span class="note">Keys light as you press them · ` pauses</span>';
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-latch]').forEach(b=>b.onclick=()=>TOUCH.tap(b.dataset.latch));
+  el.querySelectorAll('[data-fallback]').forEach(b=>{
+    b.onpointerdown=e=>{ e.preventDefault(); const k=b.dataset.fallback; const m=[...new Set([...modsFromEvent(e),...TOUCH.latched()])]; b._tok=canon([...m,k].join('+')); b.classList.add('lit');
+      if(GAME.run&&GAME.run.cur){ const st=GAME.curStep(); if(st&&st.a&&DATA.actions[st.a].kind==='hold'&&actKeys(st.a).includes(canon(k))){ b._hold=canon(k); return GAME.onKeyDown(canon(k)); } }
+      GAME.onKeyDown(b._tok); TOUCH.lat.clear(); };
+    b.onpointerup=b.onpointerleave=()=>{ b.classList.remove('lit'); if(b._hold){ const k=b._hold; b._hold=null; GAME.onKeyUp(k); } if(TOUCH.on) renderKbStrip(); };
+  });
+}
+function lightKeys(e,pressed){
+  const m=new Set(e?modsFromEvent(e):[]); document.querySelectorAll('#play .cap[data-k]').forEach(c=>{ const k=c.dataset.k; if(c.closest('#hintRow')&&GAME.demoing)return; const on=m.has(k)||pressed.has(k); if(!c.dataset.fallback||!TOUCH.on) c.classList.toggle('lit',on); });
+}
+
+/* ═══ gate, confirm, settings, key test ═══ */
+let pendingStart=null;
+function startWithGate(lid,mode,opts){
+  const go=()=>{ GAME.quit(); GAME.start(lid,mode,opts||{}); };
+  if(FS.needed()){ pendingStart=go; showGate('start'); } else go();
+}
+function showGate(kind,err){
+  const resume=kind==='resume';
+  $('#gateCard').innerHTML=`<h3>Full screen only</h3><p>The game can only be played in full screen. Otherwise your browser reacts to the shortcuts instead of the game.</p>
+    ${IS_CHROMIUM?'<p class="small">Chrome/Edge: Drill Mode also locks the keyboard, so Ctrl/Cmd shortcuts reach the game. To leave full screen, hold Esc or use Exit Full Screen.</p>':'<p class="small">Best in Chrome or Edge. In this browser a few shortcuts use the on-screen keyboard instead, and one press of Esc leaves full screen.</p>'}
+    ${err?`<p style="color:var(--blood)">${err}</p>`:''}
+    <div class="btnrow"><button class="bigbtn fire" id="gEnter">${resume?'Back to Full Screen':'Enter Full Screen'}</button><button class="tbtn danger" id="gExit">Exit Game</button></div>
+    ${!SAVE.d.keyTested?'<p class="small">First time? <button class="tbtn" id="gKT">Run the key test</button> to find any keys your browser keeps.</p>':''}`;
+  $('#gate').classList.add('show'); $('#pause').classList.remove('show');
+  $('#gEnter').onclick=async()=>{ const e=await FS.enter(); if(e) return showGate(kind,e); $('#gate').classList.remove('show');
+    if(pendingStart){ const f=pendingStart; pendingStart=null; f(); } else if(GAME.run&&GAME.run.paused){ GAME.resume(); } UI.topbar(); };
+  $('#gExit').onclick=()=>{ $('#gate').classList.remove('show'); pendingStart=null; exitGame(true); };
+  const kt=$('#gKT'); if(kt) kt.onclick=()=>{ $('#gate').classList.remove('show'); KT.open(); };
+}
+function exitGame(force){
+  const r=GAME.run;
+  if(!force&&r&&!r.ended&&r.mode==='final'){ GAME.pause(); $('#pause').classList.remove('show'); $('#confirm').classList.add('show');
+    $('#cfYes').onclick=()=>{ $('#confirm').classList.remove('show'); exitGame(true); }; $('#cfNo').onclick=()=>{ $('#confirm').classList.remove('show'); UI.tryResume(); }; return; }
+  GAME.quit(); FS.exit(); $('#pause').classList.remove('show'); $('#gate').classList.remove('show'); UI.hub();
+}
+function setPlatform(p){
+  const r=GAME.run; if(UI.cur==='play'&&r&&!r.ended&&r.mode==='final'){ toast('Finish or quit the drill to switch.'); return; }
+  if(SAVE.d.platform===p)return; SAVE.d.platform=p; SAVE.d.platformAuto=false; SAVE.persist(); buildInvLookup();
+  toast(p==='mac'?'Switched to macOS — keys updated.':'Switched to Windows — keys updated.');
+  UI.topbar(); if(UI.cur==='hub')UI.hub(); if(UI.cur==='title')UI.title();
+  if(UI.cur==='play'&&r&&!r.ended){ renderKbStrip(); GAME.restartPrompt(); }
+}
+function openSettings(){
+  const d=SAVE.d; const ov=$('#settings');
+  $('#setCard').innerHTML=`<h3>Settings</h3>
+    <div class="setrow">Platform<select id="sPlat"><option value="win">Windows</option><option value="mac">macOS</option></select></div>
+    <div class="setrow">Use Ctrl as Cmd<select id="sCac"><option value="auto">Auto (${!HW_MAC?'on for Mac keys here':'off on a Mac'})</option><option value="on">On</option><option value="off">Off</option></select></div>
+    <div class="setrow">Sound<div class="toggle ${d.sound?'on':''}" id="sSnd"></div></div>
+    <div class="setrow">Volume<input type="range" id="sVol" min="0" max="1" step="0.05" value="${d.volume}"></div>
+    <div class="setrow">Motion<select id="sMot"><option value="system">System</option><option value="reduced">Reduced</option><option value="full">Full</option></select></div>
+    <div class="setrow">Touch mode<div class="toggle ${TOUCH.on?'on':''}" id="sTouch"></div></div>
+    <div class="setrow">Unlock every mode (prototype testing)<div class="toggle ${d.unlockAll?'on':''}" id="sUnl"></div></div>
+    <div class="btnrow"><button class="tbtn" id="sKT">Re-run key test</button><button class="tbtn danger" id="sReset">Reset progress</button><button class="bigbtn" id="sClose">Done</button></div>
+    <p class="small">Progress is saved in this browser only (key ${SAVE_KEY}).</p>`;
+  $('#sPlat').value=d.platform; $('#sCac').value=d.ctrlAsCmd; $('#sMot').value=d.motion;
+  $('#sPlat').onchange=e=>setPlatform(e.target.value);
+  $('#sCac').onchange=e=>{d.ctrlAsCmd=e.target.value;SAVE.persist();renderKbStrip();};
+  $('#sSnd').onclick=e=>{d.sound=!d.sound;e.target.classList.toggle('on',d.sound);SAVE.persist();UI.topbar();};
+  $('#sVol').oninput=e=>{d.volume=+e.target.value;SAVE.persist();};
+  $('#sMot').onchange=e=>{d.motion=e.target.value;SAVE.persist();applyMotion();};
+  $('#sTouch').onclick=e=>{TOUCH.on=!TOUCH.on;e.target.classList.toggle('on',TOUCH.on);UI.fsWarn();UI.topbar();renderKbStrip();};
+  $('#sUnl').onclick=e=>{d.unlockAll=!d.unlockAll;e.target.classList.toggle('on',d.unlockAll);SAVE.persist();if(UI.cur==='hub')UI.hub();};
+  $('#sKT').onclick=()=>{ov.classList.remove('show');KT.open();};
+  $('#sReset').onclick=()=>{ if($('#sReset').dataset.c){SAVE.reset();} else {$('#sReset').dataset.c=1;$('#sReset').textContent='Click again to erase everything';} };
+  $('#sClose').onclick=()=>{ov.classList.remove('show'); if(GAME.run&&GAME.run.paused&&UI.cur==='play')$('#pause').classList.add('show');};
+  ov.classList.add('show');
+}
+/* key test: which browser-conflict shortcuts reach the page */
+const KT={active:false,rows:[],i:0,
+  list(){ const P=SAVE.d.platform; const ids=['16.1','16.2','16.3','16.11','16.16','16.18','16.19'];
+    const rows=ids.map(id=>({tok:actKeys(id)[0],name:DATA.actions[id].name})); rows.push({tok:'esc',name:'Jump to track title (Esc)'}); return rows; },
+  open(){ this.rows=this.list().map(r=>({...r,st:''})); this.i=-1; this.active=false; this.render(); $('#keytest').classList.add('show'); },
+  render(){
+    const started=this.i>=0;
+    $('#ktCard').innerHTML=`<h3>Key test</h3><p>Press each shortcut when it lights up. Anything your browser keeps for itself gets an on-screen key instead, so you can still train it.</p>
+      <div class="ktest">${this.rows.map((r,i)=>`<div class="krow ${r.st} ${i===this.i?'cur':''}"><span class="nm">${r.name}</span>${capsHTML(r.tok)}<span class="st">${r.st==='ok'?'✓ arrives':r.st==='leak'?'✕ kept':i===this.i?'press it':''}</span></div>`).join('')}</div>
+      <div class="btnrow">${!started?`<button class="bigbtn fire" id="ktGo">${FS.isFull()||DEV||TOUCH.on?'Start':'Enter Full Screen & start'}</button>`:this.i<this.rows.length?'<button class="tbtn" id="ktLeak">It didn\'t reach the game</button>':''}<button class="tbtn" id="ktClose">${this.i>=this.rows.length?'Done':'Close'}</button></div>
+      <p class="small">${SAVE.d.platform==='mac'?'macOS':'Windows'} keys · ${FS.locked()?'keyboard lock on':'no keyboard lock'}</p>`;
+    const go=$('#ktGo'); if(go) go.onclick=async()=>{ if(!FS.isFull()&&!DEV&&!TOUCH.on){ const e=await FS.enter(); if(e){toast(e);return;} } this.active=true; this.i=0; this.render(); };
+    const lk=$('#ktLeak'); if(lk) lk.onclick=()=>this.mark('leak');
+    $('#ktClose').onclick=()=>this.close();
+  },
+  mark(st){ if(this.i<0||this.i>=this.rows.length)return; this.rows[this.i].st=st; this.i++; if(this.i>=this.rows.length)this.done(); this.render(); },
+  key(e){ if(!this.active)return; if(/^F\d+$/.test(e.key))return; e.preventDefault(); e.stopPropagation(); if(e.repeat||MOD_KEYS.has(e.key))return;
+    const tok=tokenFromEvent(e); if(this.i<this.rows.length&&tok===canon(this.rows[this.i].tok)) this.mark('ok'); },
+  done(){ this.active=false; const P=SAVE.d.platform; SAVE.d.leaky[P]=this.rows.filter(r=>r.st==='leak').map(r=>canon(r.tok)); SAVE.d.keyTested=true; SAVE.persist();
+    const n=SAVE.d.leaky[P].length; toast(n?`${n} key${n>1?'s':''} kept by the browser: they get an on-screen key.`:'Every key reached the game.'); },
+  close(){ if(this.active&&this.i<this.rows.length){ this.rows.slice(this.i).forEach(r=>{}); } this.active=false; $('#keytest').classList.remove('show'); renderKbStrip(); }
+};
+
+/* ---- boot.js ---- */
+/* ═══════════ BOOT & GLOBAL WIRING ═══════════ */
+const PRESSED=new Set();
+function boot(){
+  SAVE.load(); TOUCH.on=IS_TOUCH; applyMotion(); buildInvLookup();
+  $('#titleChar').innerHTML=charSVG('tc',1.5); startEyes(); spawnMotes(); initPointer();
+  $('#platToggle').querySelectorAll('button').forEach(b=>b.onclick=()=>setPlatform(b.dataset.p));
+  $('#soundBtn').onclick=()=>{SAVE.d.sound=!SAVE.d.sound;SAVE.persist();UI.topbar();};
+  $('#settingsBtn').onclick=()=>{ if(GAME.run&&!GAME.run.ended&&UI.cur==='play') GAME.pause(); $('#pause').classList.remove('show'); openSettings(); };
+  $('#startBtn').onclick=()=>UI.hub(); $('#hubBack').onclick=()=>UI.title(); $('#keyTestBtn').onclick=()=>KT.open();
+  $('#fsEnterBtn').onclick=async()=>{ const e=await FS.enter(); if(e)toast(e); else if(GAME.run&&GAME.run.paused&&UI.cur==='play'){ $('#gate').classList.remove('show'); GAME.resume(); } UI.topbar(); };
+  $('#fsExitBtn').onclick=async()=>{ const playing=UI.cur==='play'&&GAME.run&&!GAME.run.ended; if(playing&&!DEV)GAME.pause(true); await FS.exit(); if(playing&&!DEV)showGate('resume'); UI.topbar(); };
+  $('#exitGameBtn').onclick=()=>exitGame(false);
+  $('#pauseBtn').onclick=()=>{ const r=GAME.run; if(!r)return; r.paused?UI.tryResume():GAME.pause(); };
+  $('#resumeBtn').onclick=()=>UI.tryResume();
+  $('#restartBtn').onclick=()=>{ const r=GAME.run; $('#pause').classList.remove('show'); if(r) startWithGate(r.L.id,r.mode,r.opts); };
+  $('#pauseHubBtn').onclick=()=>{ $('#pause').classList.remove('show'); GAME.quit(); UI.hub(); };
+  $('#pauseExitBtn').onclick=()=>{ $('#pause').classList.remove('show'); exitGame(false); };
+  document.addEventListener('fullscreenchange',onFS); document.addEventListener('webkitfullscreenchange',onFS);
+  window.addEventListener('resize',()=>{ if(UI.cur==='play'&&SIM.S) renderDAW(SIM.S,{noAnim:true}); });
+  window.addEventListener('blur',()=>{ PRESSED.clear(); lightKeys(null,PRESSED); if(KT.active) KT.mark('leak'); });
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden&&KT.active) KT.mark('leak'); if(document.hidden&&GAME.run&&!GAME.run.ended&&UI.cur==='play'&&GAME.run.mode==='final') GAME.pause(); });
+  document.addEventListener('keydown',onKeyDown,true); document.addEventListener('keyup',onKeyUp,true);
+  UI.title(); requestAnimationFrame(playLoop);
+  if(DEV) window.DM={GAME,SIM,SAVE,DATA,UI,FX,canon,startWithGate,setPlatform,KT,TOUCH,renderDAW,buildScenario};
+}
+function onFS(){ UI.topbar(); const r=GAME.run;
+  if(!FS.isFull()&&UI.cur==='play'&&r&&!r.ended&&!DEV&&!TOUCH.on&&!$('#gate').classList.contains('show')){ GAME.pause(true); showGate('resume'); }
+  setTimeout(()=>{ if(UI.cur==='play'&&SIM.S) renderDAW(SIM.S,{noAnim:true}); },120); }
+function playing(){ return UI.cur==='play'&&GAME.run&&!GAME.run.ended; }
+function onKeyDown(e){
+  if(KT.active) return KT.key(e);
+  if($('#settings').classList.contains('show')||$('#confirm').classList.contains('show'))return;
+  if(!playing())return;
+  if(/^F\d+$/.test(e.key))return;
+  e.preventDefault(); e.stopPropagation();
+  if(e.code==='Backquote'){ if(!e.repeat){ GAME.run.paused?UI.tryResume():GAME.pause(); } return; }
+  if(GAME.run.paused||$('#gate').classList.contains('show'))return;
+  if(!MOD_KEYS.has(e.key)) PRESSED.add(keyFromEvent(e));
+  lightKeys(e,PRESSED);
+  if(e.repeat||MOD_KEYS.has(e.key))return;
+  GAME.onKeyDown(tokenFromEvent(e));
+}
+function onKeyUp(e){
+  if(KT.active){e.preventDefault();return;}
+  if(!playing())return; e.preventDefault();
+  const k=keyFromEvent(e); PRESSED.delete(k); lightKeys(e,PRESSED);
+  if(!MOD_KEYS.has(e.key)) GAME.onKeyUp(canon(k));
+}
+document.addEventListener('DOMContentLoaded',boot);
+
+</script>
+</body>
+</html>
