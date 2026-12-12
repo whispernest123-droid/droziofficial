@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freq Exorcist · Dr. Ozi · Hive Mind Arcade</title>
+<meta name="description" content="EQ ear training with a horror twist: find the possessed frequency and seal it. Free in the Dr. Ozi Hive Mind Arcade.">
+<meta property="og:title" content="Freq Exorcist · Dr. Ozi">
+<meta property="og:description" content="Find the possessed frequency and seal it. Free EQ ear training in the Hive Mind Arcade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.droziofficial.com/freqexorcist/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='17' r='11' fill='%23140c22'/%3E%3Ccircle cx='12' cy='16' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='16' r='2.6' fill='%23fff'/%3E%3Ccircle cx='25' cy='25' r='3' fill='%23FFD447'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ atmosphere (shared with the Arcade) ═══ */
+.atmos{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.atmos-void{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 120%,rgba(74,166,141,.10),transparent 55%),radial-gradient(90% 60% at 50% -10%,rgba(20,40,30,.5),transparent 60%),linear-gradient(to bottom,#060a07 0%,#04070500 30%,#03060420 70%,#070d09 100%);}
+.atmos-fog{position:absolute;left:-30%;right:-30%;height:60%;background:radial-gradient(ellipse 60% 100% at 30% 50%,rgba(120,150,135,.10),transparent 70%),radial-gradient(ellipse 50% 100% at 70% 50%,rgba(90,120,105,.09),transparent 70%);}
+.atmos-fog.f1{top:10%;animation:fogDrift1 46s linear infinite;}
+.atmos-fog.f2{top:45%;animation:fogDrift2 62s linear infinite;opacity:.85;}
+@keyframes fogDrift1{0%{transform:translateX(-6%)}50%{transform:translateX(6%)}100%{transform:translateX(-6%)}}
+@keyframes fogDrift2{0%{transform:translateX(5%)}50%{transform:translateX(-5%)}100%{transform:translateX(5%)}}
+.atmos-grain{position:fixed;inset:-50%;opacity:.06;mix-blend-mode:overlay;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift 4s steps(2) infinite;}
+@keyframes grainShift{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-2%)}100%{transform:translate(0,0)}}
+.mote{position:fixed;border-radius:50%;background:rgba(180,210,195,.5);pointer-events:none;box-shadow:0 0 6px rgba(150,200,175,.4);z-index:1;}
+@keyframes moteFloat{0%{transform:translate(0,0);opacity:0}10%{opacity:.7}100%{transform:translate(var(--mx),var(--my));opacity:0}}
+body.playing .atmos,body.playing .atmos-grain{opacity:.3;}
+
+
+/* hype meter (Dr. Ozi Hype Meter logic) */
+.hype{--lamp:#eaf0f0;--lamp-a55:rgba(234,240,240,.55);--lamp-a30:rgba(234,240,240,.3);--fill:0%;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 10px;border-radius:999px;background:rgba(4,6,5,.92);box-shadow:0 0 0 1px rgba(255,255,255,.07);min-width:250px;}
+.hype .mult{display:inline-block;font:700 22px/1 var(--font-d);color:var(--pure);min-width:44px;text-align:right;font-variant-numeric:tabular-nums;}
+.hype .mult.bump{animation:number-breach .58s cubic-bezier(.2,.8,.2,1);}
+.hype .track{flex:1;position:relative;height:8px;border-radius:5px;min-width:110px;background:linear-gradient(180deg,rgba(5,7,8,.9),rgba(62,69,69,.7) 43%,rgba(8,10,11,.94));box-shadow:inset 0 0 0 1px rgba(211,222,220,.22),0 0 2px #000;}
+.hype .halo{position:absolute;z-index:0;top:50%;left:var(--fill);width:90px;height:50px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(250,253,252,.22) 0%,var(--lamp-a30) 32%,transparent 74%);filter:blur(12px);opacity:var(--halo,0);pointer-events:none;transition:opacity .3s;}
+.hype .fill{position:absolute;z-index:1;left:1px;top:1px;height:6px;width:max(0px,calc(var(--fill) - 2px));border-radius:5px;background:linear-gradient(180deg,var(--lamp),#faffff 49%,var(--lamp));box-shadow:0 0 4px 1px rgba(237,246,244,.7),0 0 14px 4px var(--lamp-a55),0 0 34px 10px var(--lamp-a30);transition:width .25s ease-out;}
+.hype .lab{font:700 9px/1 var(--font-m);letter-spacing:.22em;color:rgba(255,255,255,.55);white-space:nowrap;}
+.hype.tier-1 .fill{animation:flicker-1 5.8s steps(1,end) infinite;}
+.hype.tier-2 .fill{animation:flicker-2 4.7s steps(1,end) infinite;}
+.hype.tier-3 .fill{animation:flicker-3 3.6s steps(1,end) infinite;}
+.hype.tier-4 .fill{animation:flicker-4 2.7s steps(1,end) infinite;}
+.hype.tier-5 .fill{animation:flicker-5 1.9s steps(1,end) infinite;}
+.hype.level-up .fill{animation:level-charge .82s ease-out;}
+.hype.hit{animation:meter-hit .28s steps(2,end);}
+.hype.heavy{animation:heavy-hit .48s steps(2,end);}
+.hype.empty .fill{visibility:hidden;}
+.hype.cooling .fill{transition:width .6s ease-in;filter:saturate(.3) brightness(.6);}
+@keyframes meter-hit{0%,100%{translate:0 0}25%{translate:2px -1px}55%{translate:-1px 1px}}
+@keyframes heavy-hit{0%,100%{translate:0 0}18%{translate:-2px 1px}36%{translate:2px -1px}55%{translate:-1px -1px}78%{translate:1px 0}}
+@keyframes number-breach{0%{transform:scale(1.22)}40%{transform:scale(.97)}100%{transform:none}}
+@keyframes level-charge{0%{filter:brightness(2.4)}100%{filter:brightness(1)}}
+@keyframes flicker-1{0%,68%,73%,100%{opacity:1;filter:brightness(1)}69%{opacity:.22;filter:brightness(.25)}71%{opacity:.82;filter:brightness(.85)}72%{opacity:.48;filter:brightness(.5)}}
+@keyframes flicker-2{0%,52%,56%,100%{opacity:1;filter:brightness(1)}53%{opacity:.12;filter:brightness(.15)}54%{opacity:.9;filter:brightness(1.1)}55%{opacity:.4;filter:brightness(.45)}}
+@keyframes flicker-3{0%,36%,39%,45%,49%,100%{opacity:1;filter:brightness(1)}37%{opacity:.05;filter:brightness(.08)}38%{opacity:.96;filter:brightness(1.2)}46%{opacity:.18;filter:brightness(.2)}48%{opacity:.8;filter:brightness(.8)}}
+@keyframes flicker-4{0%,24%,27%,40%,44%,100%{opacity:1;filter:brightness(1)}25%{opacity:.04;filter:brightness(.06)}26%{opacity:.92;filter:brightness(1.25)}41%{opacity:.1;filter:brightness(.12)}43%{opacity:.85;filter:brightness(.9)}}
+@keyframes flicker-5{0%,18%,21%,27%,31%,38%,43%,100%{opacity:1;filter:brightness(1)}19%{opacity:.02;filter:brightness(.03)}20%{opacity:.95;filter:brightness(1.3)}28%{opacity:.06;filter:brightness(.08)}30%{opacity:.8;filter:brightness(.9)}39%{opacity:.1;filter:brightness(.1)}41%{opacity:.9;filter:brightness(1.1)}}
+
+
+:root{--pitch:#000;--sludge:#0d1a0f;--slime:#4AA68D;--fire:#FF8500;--blood:#FF3838;--pure:#fff;--cyan:#00E5FF;--gold:#FFD447;--purple:#B07FFF;
+  --font-d:'Oswald',sans-serif;--font-m:'JetBrains Mono',monospace;--line:rgba(255,255,255,.09);--dim:#7c968b;--poss:#7a1fff;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;background:#000;color:#fff;font-family:var(--font-d);}
+body{overflow-x:hidden;}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+button:disabled{cursor:not-allowed;opacity:.38;}
+.hidden{display:none!important;}
+#app{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.55);backdrop-filter:blur(4px);flex-wrap:wrap;min-height:48px;}
+.arcade-back{font-family:var(--font-m);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8fb3a5;text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:6px;white-space:nowrap;}
+.arcade-back:hover{border-color:var(--slime);color:var(--slime);}
+.crumb{font-family:var(--font-m);font-size:11px;color:#c9dcd3;letter-spacing:.06em;}
+.badge{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;padding:3px 8px;border-radius:20px;border:1px solid var(--slime);color:var(--slime);text-transform:uppercase;}
+.badge.intermediate{border-color:var(--cyan);color:var(--cyan)}.badge.expert{border-color:var(--fire);color:var(--fire)}
+.spacer{flex:1}
+.tbtn{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border:1px solid rgba(255,255,255,.16);border-radius:6px;color:#cfe1d9;white-space:nowrap;}
+.tbtn:hover:not(:disabled){border-color:var(--slime);background:rgba(74,166,141,.12);}
+.tbtn.on{border-color:var(--purple);color:#e2d1ff;background:rgba(176,127,255,.14);}
+.screen{display:none;flex:1;}
+.screen.active{display:flex;flex-direction:column;}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding:20px 16px 44px;display:flex;flex-direction:column;gap:16px;}
+h1{font-weight:700;font-size:clamp(40px,8vw,76px);line-height:.92;letter-spacing:.03em;text-transform:uppercase;text-align:center;text-shadow:0 0 30px rgba(122,31,255,.35);}
+h1 .p{color:var(--purple)}
+h2{font-size:30px;letter-spacing:.05em;text-transform:uppercase;}
+.sub{font-family:var(--font-m);font-size:11px;letter-spacing:.3em;color:#8fb3a5;text-transform:uppercase;text-align:center;}
+.proto{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;color:var(--gold);border:1px dashed rgba(255,212,71,.5);padding:4px 10px;border-radius:4px;align-self:center;}
+.hero{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.char{filter:drop-shadow(0 0 22px rgba(122,31,255,.35));}
+.statrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.stat{min-width:110px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.4);text-align:center;}
+.stat .v{font-size:22px;font-weight:700;}
+.stat .l{font-family:var(--font-m);font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-top:2px;}
+.xpwrap{width:min(420px,90vw);}
+.xpwrap .bar{height:8px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;}
+.xpwrap .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .6s;}
+.xpwrap .lbl{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:10px;color:#7c968b;margin-top:5px;}
+.rankname{font-weight:700;letter-spacing:.14em;font-size:15px;}
+.bigbtn{font-family:var(--font-d);font-weight:700;font-size:20px;letter-spacing:.1em;text-transform:uppercase;padding:14px 30px;border-radius:10px;background:var(--purple);color:#0d0518;box-shadow:0 0 24px rgba(176,127,255,.35);transition:transform .12s;}
+.bigbtn:hover:not(:disabled){transform:translateY(-2px);}
+.bigbtn.ghost{background:none;color:#cfe1d9;border:1px solid rgba(255,255,255,.2);box-shadow:none;}
+.bigbtn.fire{background:var(--fire);color:#180800;box-shadow:0 0 24px rgba(255,133,0,.35);}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;}
+.foot{font-family:var(--font-m);font-size:9px;letter-spacing:.22em;color:#5d7a6d;text-transform:uppercase;text-align:center;line-height:1.8;}
+.note{font-family:var(--font-m);font-size:11px;line-height:1.6;color:#b9cfc6;}
+
+/* chapter map + level list */
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+.room{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;background:rgba(0,0,0,.4);display:flex;flex-direction:column;gap:4px;min-height:92px;text-align:left;}
+.room .n{font-family:var(--font-m);font-size:10px;letter-spacing:.18em;color:var(--dim);}
+.room .t{font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+.room .b{font-family:var(--font-m);font-size:10px;color:#9fb3aa;}
+.room.live{border-color:rgba(176,127,255,.6);background:linear-gradient(135deg,rgba(122,31,255,.16),rgba(0,0,0,.45));box-shadow:0 0 24px rgba(122,31,255,.2);}
+.room.lock{opacity:.45;}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;}
+.tabs button{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.16);}
+.tabs button.on{background:var(--purple);color:#0d0518;border-color:var(--purple);}
+.levels{display:flex;flex-direction:column;gap:8px;}
+.lvl{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(0,0,0,.4);}
+.lvl.boss{border-color:rgba(255,56,56,.45);background:linear-gradient(90deg,rgba(255,56,56,.1),rgba(0,0,0,.4));}
+.lvl .num{font-size:26px;font-weight:700;width:30px;color:var(--purple);text-align:center;}
+.lvl .info{flex:1;min-width:0;}
+.lvl .nm{font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+.lvl .bl{font-family:var(--font-m);font-size:11px;color:#9fb3aa;margin-top:2px;}
+.lvl .pr{font-family:var(--font-m);font-size:10px;color:var(--dim);text-align:right;white-space:nowrap;}
+.lvl .pr b{color:var(--gold);font-weight:500;}
+.stars{color:var(--fire);letter-spacing:2px;}
+
+/* play */
+.play{max-width:1100px;}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;}
+.exo{display:flex;align-items:center;gap:10px;min-width:0;}
+.exo .say{font-family:var(--font-m);font-size:12px;line-height:1.5;color:#d6c9f0;max-width:420px;}
+.meters{display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+.poss{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:9px;letter-spacing:.2em;color:#c9a9ff;}
+.poss .track{width:200px;height:10px;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(176,127,255,.3);overflow:hidden;position:relative;}
+.poss .track i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#2a0b55,var(--poss) 70%,#d24bff);box-shadow:0 0 14px rgba(122,31,255,.8);transition:width .45s ease;}
+.poss.danger .track{animation:possPulse .9s ease-in-out infinite;}
+@keyframes possPulse{50%{box-shadow:inset 0 0 0 1px var(--blood),0 0 16px rgba(255,56,56,.6)}}
+.banner{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;}
+.banner .msg{font-size:22px;font-weight:600;letter-spacing:.03em;}
+.banner .msg.stolen{color:var(--cyan);}
+.timer{width:220px;height:6px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;}
+.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--fire),var(--gold));}
+.timer.low>i{background:var(--blood)}
+.rinfo{font-family:var(--font-m);font-size:11px;color:#9fb3aa;letter-spacing:.08em;}
+
+/* the séance glass (interactive EQ display) */
+.glass{position:relative;border-radius:16px;overflow:hidden;background:#06040a;box-shadow:inset 0 0 0 1px rgba(176,127,255,.32),0 0 0 1px rgba(0,0,0,.8),0 18px 60px -20px rgba(122,31,255,.45),0 0 80px -30px rgba(74,166,141,.35);}
+.glass::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 18%),radial-gradient(130% 90% at 50% 50%,transparent 62%,rgba(0,0,0,.55));}
+.glass::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay;}
+.eqc{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;}
+.loadveil{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(6,4,10,.78);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;}
+.loadveil.show{opacity:1;}
+.loadveil span{font-family:var(--font-m);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#b9a3e0;animation:summon 1.4s ease-in-out infinite;}
+@keyframes summon{50%{opacity:.35;letter-spacing:.42em}}
+/* controls */
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:54px;}
+.controls:empty{display:none;}
+.cbtn{font-family:var(--font-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(10,6,18,.7);user-select:none;touch-action:none;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s,transform .1s;}
+.cbtn b{font-weight:500;color:#b9a3e0;}
+.cbtn.icon{width:44px;justify-content:center;font-size:14px;padding:11px 0;}
+.cbtn:hover:not(:disabled){border-color:var(--purple);}
+.cbtn:active:not(:disabled){transform:translateY(1px);}
+.cbtn.held,.cbtn.on{background:rgba(0,229,255,.14);border-color:var(--cyan);color:#d6fbff;box-shadow:0 0 18px -4px rgba(0,229,255,.6);}
+.kbd{font-family:var(--font-m);font-size:9px;letter-spacing:.08em;padding:2px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.22);color:#9fb3aa;}
+.guide{flex:1;min-width:200px;font-family:var(--font-m);font-size:11px;line-height:1.5;color:#a99cc4;}
+.guide b{color:#efe6ff;font-weight:500;}.guide b.o{color:var(--fire);}
+.lanbar{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:9px;letter-spacing:.2em;color:var(--gold);}
+.lanbar .lt{width:90px;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;}
+.lanbar .lt i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a86b00,var(--gold));box-shadow:0 0 10px var(--gold);transition:width .1s linear;}
+.lanbar.spent{color:#666}.lanbar.spent .lt i{background:#444;box-shadow:none;}
+.sealbtn{--c:0%;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-family:var(--font-d);font-weight:700;font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#1a0700;background:linear-gradient(180deg,#ff9a2e,var(--fire));box-shadow:0 0 0 1px rgba(255,133,0,.7),0 0 26px -4px rgba(255,133,0,.7);user-select:none;touch-action:none;min-width:200px;justify-content:center;transition:filter .15s,box-shadow .2s;}
+.sealbtn .fillc{position:absolute;inset:0 auto 0 0;width:var(--c);background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.55));mix-blend-mode:overlay;}
+.sealbtn .lbl,.sealbtn .kbd{position:relative;}
+.sealbtn .kbd{color:#3a1500;border-color:rgba(0,0,0,.35);}
+.sealbtn.restore{background:linear-gradient(180deg,#6ff2ff,var(--cyan));box-shadow:0 0 0 1px rgba(0,229,255,.7),0 0 26px -4px rgba(0,229,255,.7);color:#00161a;}
+.sealbtn.charging{animation:sealCharge .12s steps(2) infinite;}
+@keyframes sealCharge{50%{transform:translate(1px,-1px)}}
+.sealbtn:disabled{opacity:1;background:rgba(10,6,18,.7);color:#8d80a6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:12px;letter-spacing:.08em;cursor:default;}
+.sealbtn:disabled .kbd{display:none;}
+.sealbtn.next{min-width:170px;}
+/* reveal */
+.reveal{border:1px solid rgba(176,127,255,.35);border-radius:14px;padding:14px 16px;background:linear-gradient(160deg,rgba(20,12,34,.92),rgba(6,4,10,.92));display:flex;gap:16px;align-items:center;flex-wrap:wrap;animation:revIn .35s ease-out;}
+@keyframes revIn{from{opacity:0;transform:translateY(8px)}}
+.reveal .res{font-size:28px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-width:150px;}
+.reveal .res .pts{font-size:14px;color:#cfe1d9;letter-spacing:.1em;}
+.reveal .res.r100{color:var(--slime);text-shadow:0 0 18px rgba(74,166,141,.6)}.reveal .res.r75{color:var(--cyan)}.reveal .res.r50{color:var(--gold)}.reveal .res.r0{color:var(--blood);text-shadow:0 0 18px rgba(255,56,56,.5)}
+.reveal .facts{font-family:var(--font-m);font-size:12px;line-height:1.6;color:#d6cdea;flex:1;min-width:240px;}
+.reveal .facts b{color:#fff;}
+.reveal .lesson{color:#9a8bb8;}
+.reveal .hear{width:100%;justify-content:flex-start;}
+.reveal .hear .hl{font-family:var(--font-m);font-size:9px;letter-spacing:.24em;color:var(--dim);}
+.reveal .hear .sealbtn{margin-left:auto;}
+.floatpts{position:absolute;font-weight:700;font-size:22px;color:var(--slime);pointer-events:none;text-shadow:0 0 10px rgba(74,166,141,.7);animation:floatUp 1s ease-out forwards;z-index:9;}
+@keyframes floatUp{to{transform:translateY(-50px);opacity:0}}
+.stamp{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-weight:700;font-size:50px;letter-spacing:.08em;pointer-events:none;z-index:80;animation:stampIn .8s cubic-bezier(.2,1.6,.35,1) forwards;color:var(--purple);text-shadow:0 0 24px rgba(176,127,255,.8);}
+.stamp.fire{color:var(--fire);text-shadow:0 0 24px rgba(255,133,0,.8);}
+.stamp.gold{color:var(--gold);text-shadow:0 0 24px rgba(255,212,71,.8);}
+.stamp.blood{color:var(--blood);text-shadow:0 0 24px rgba(255,56,56,.8);}
+@keyframes stampIn{0%{transform:translate(-50%,-50%) scale(2);opacity:0}45%{transform:translate(-50%,-50%) scale(.95);opacity:1}80%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .3s steps(2,end);}
+@keyframes shake{25%{transform:translate(5px,-2px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,0)}}
+.loading{font-family:var(--font-m);font-size:11px;color:#8b7aa8;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:8px;}
+.hype .mult{font-size:20px;}
+.hype.empty .fill{visibility:hidden;}
+.hype.cooling .fill{transition:width .6s ease-in;filter:saturate(.3) brightness(.6);}
+
+/* results */
+.res h2{text-align:center;font-size:40px;}
+.scorebig{font-weight:700;font-size:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.verdict{font-family:var(--font-m);font-size:12px;color:#b9cfc6;text-align:center;}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.prpanel,.logbox,.practise{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.4);display:flex;flex-direction:column;gap:6px;}
+.prrow{display:flex;gap:10px;font-family:var(--font-m);font-size:12px;}
+.prrow .k{width:100px;color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+.prrow.beat .v{color:var(--gold);}
+table.log{width:100%;border-collapse:collapse;font-family:var(--font-m);font-size:11px;}
+table.log th{color:var(--dim);font-weight:400;text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:4px 6px;border-bottom:1px solid var(--line);}
+table.log td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.04);color:#d6cdea;}
+.xpres .lbl{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:11px;color:#b5a6cf;margin-bottom:5px;}
+.prflash{position:fixed;inset:0;z-index:70;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(255,212,71,.35),transparent 60%);animation:prFlash 1.2s ease-out forwards;}
+@keyframes prFlash{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.book{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid rgba(201,154,95,.45);color:#e8cfa9;font-family:var(--font-m);font-size:11px;text-decoration:none;}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;}
+.overlay.show{display:flex;}
+.ocard{width:min(560px,100%);max-height:100%;overflow:auto;background:linear-gradient(160deg,#140c22,#06040a);border:1px solid rgba(176,127,255,.45);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;}
+.ocard h3{font-size:26px;letter-spacing:.06em;text-transform:uppercase;}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-m);font-size:12px;color:#cfe1d9;}
+.setrow input[type=range]{width:180px;accent-color:var(--purple);}
+.setrow select{background:#120a1f;color:#cfe1d9;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 6px;font-family:var(--font-m);}
+.toggle{width:40px;height:22px;border-radius:12px;background:rgba(255,255,255,.12);position:relative;flex:0 0 40px;}
+.toggle::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#cfe1d9;transition:left .2s;}
+.toggle.on{background:var(--purple);}.toggle.on::after{left:21px;background:#0d0518;}
+.check{display:flex;flex-direction:column;gap:8px;}
+.trow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-m);font-size:12px;}
+.trow .nm{flex:1;}
+.trow.yes{border-color:var(--slime);} .trow.no{border-color:rgba(255,56,56,.5);}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;padding:9px 16px;border-radius:20px;background:rgba(10,6,18,.95);border:1px solid var(--purple);font-family:var(--font-m);font-size:12px;color:#e2d1ff;display:none;}
+.toast.show{display:block;}
+@media (max-width:760px){
+  .head{grid-template-columns:1fr;}
+  .meters{align-items:stretch;}
+  .poss .track{flex:1;width:auto;}
+  .rgrid{grid-template-columns:repeat(2,1fr);}
+  .controls .cbtn:not(.icon){flex:1;justify-content:center;}
+  .guide{order:5;min-width:100%;text-align:center;}
+  .controls .sealbtn{order:4;flex-basis:100%;}
+  .lanbar{order:3;flex-basis:100%;justify-content:center;}
+  .reveal .hear .sealbtn{margin-left:0;flex-basis:100%;}
+  .exo .say{font-size:11px;}
+}
+body.motion-reduced *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+
+</style>
+</head>
+<body>
+<div class="atmos"><div class="atmos-void"></div><div class="atmos-fog f1"></div><div class="atmos-fog f2"></div></div>
+<div class="atmos-grain"></div>
+<div id="app">
+  <div class="topbar">
+    <a class="arcade-back" id="arcadeBack" href="https://www.droziofficial.com/trials/">‹ Arcade</a>
+    <span class="crumb" id="crumb"></span>
+    <span class="badge hidden" id="tierBadge"></span>
+    <div class="spacer"></div>
+    <span class="crumb" id="roundInfo"></span>
+    <button class="tbtn hidden" id="pauseBtn">Pause</button>
+    <button class="tbtn hidden" id="quitBtn">Level list</button>
+    <button class="tbtn" id="settingsBtn">Settings</button>
+  </div>
+
+  <section class="screen active" id="title"><div class="wrap">
+    <div class="hero">
+      <div class="char" id="titleChar"></div>
+      <h1>Freq <span class="p">Exorcist</span></h1>
+      <div class="sub">Hive Mind · Find the possessed frequency</div>
+      <div class="proto">PROTOTYPE · CHAPTER 3 · BASS AND LEADS</div>
+    </div>
+    <div class="hero">
+      <div class="rankname" id="tRank">ACOLYTE</div>
+      <div class="xpwrap"><div class="bar"><i id="tXpBar"></i></div><div class="lbl"><span id="tLv">LV 1</span><span id="tXp">0 / 100 XP</span></div></div>
+    </div>
+    <div class="statrow">
+      <div class="stat"><div class="v" id="tStreak">0</div><div class="l">Day streak</div></div>
+      <div class="stat"><div class="v" id="tLife">0</div><div class="l">Lifetime XP</div></div>
+      <div class="stat"><div class="v" id="tStars">0/45</div><div class="l">Stars</div></div>
+    </div>
+    <div class="btnrow">
+      <button class="bigbtn" id="enterBtn">Enter the house</button>
+      <button class="bigbtn ghost" disabled title="Phase 3">Daily Possession</button>
+      <button class="bigbtn ghost" disabled title="Phase 3">Placement test</button>
+    </div>
+    <div class="foot">Headphones recommended · Every sound is synthesized live · Progress stays in this browser</div>
+  </div></section>
+
+  <section class="screen" id="map"><div class="wrap">
+    <div class="btnrow" style="justify-content:space-between"><h2>The house</h2><button class="tbtn" id="mapBack">◀ Title</button></div>
+    <div class="note">Each room holds one demon. In this prototype only Chapter 3 is open; the other rooms arrive in Phase 3.</div>
+    <div class="rooms" id="rooms"></div>
+  </div></section>
+
+  <section class="screen" id="levels"><div class="wrap">
+    <div class="btnrow" style="justify-content:space-between"><div><h2>Chapter 3 · Bass and leads</h2><div class="note">Boss: the Mud Thing (200–400 Hz). Clear a tier's boss with 2 stars to open the next tier.</div></div><button class="tbtn" id="lvBack">◀ House</button></div>
+    <div class="tabs" id="tierTabs"></div>
+    <div class="note" id="tierNote"></div>
+    <div class="levels" id="levelList"></div>
+  </div></section>
+
+  <section class="screen" id="play"><div class="wrap play">
+    <div class="head">
+      <div class="exo"><div id="exoChar"></div><div class="say" id="say"></div></div>
+      <div></div>
+      <div class="meters">
+        <div class="poss" id="poss">POSSESSION <div class="track"><i id="possFill"></i></div></div>
+        <div class="hype tier-1" id="hype"><span class="mult" id="hMult">×1</span><div class="track"><i class="halo"></i><i class="fill"></i></div><span class="lab" id="hLab">HYPE</span></div>
+      </div>
+    </div>
+    <div class="banner"><div class="msg" id="msg">—</div><div class="timer hidden" id="timer"><i></i></div><div class="rinfo" id="hud"></div></div>
+    <div class="glass" id="stageWrap"><div class="loadveil" id="loadVeil"><span>Summoning the loop</span></div></div>
+    <div class="controls" id="controls"></div>
+    <div id="revealWrap"></div>
+  </div></section>
+
+  <section class="screen" id="results"><div class="wrap res" id="resWrap"></div></section>
+</div>
+
+<div class="overlay" id="checkOv"><div class="ocard" id="checkCard"></div></div>
+<div class="overlay" id="pauseOv"><div class="ocard"><h3>Paused</h3><p class="note">The loop and the clock are stopped.</p>
+  <div class="btnrow"><button class="bigbtn" id="resumeBtn">Resume</button><button class="tbtn" id="restartBtn">Restart level</button><button class="tbtn" id="pauseListBtn">Level list</button></div></div></div>
+<div class="overlay" id="restOv"><div class="ocard"><h3>Rest your ears</h3><p class="note">You've been listening for 20 minutes. Tired ears hear worse: take five minutes away from sound and your next run will score better.</p>
+  <div class="btnrow"><button class="bigbtn" id="restOk">Okay</button></div></div></div>
+<div class="overlay" id="setOv"><div class="ocard" id="setCard"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const LAMPS=['#eaf0f0','#c4f6ff','#d4d0b9','#ff7100','#ff1600'];
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+function hypeTier(pct){ return Math.max(1,Math.min(5,Math.floor(pct/20)+1)); }
+function setHype(el,pct,opts={}){
+  pct=Math.max(0,Math.min(100,pct)); const tier=hypeTier(pct), prev=+(el.dataset.tier||1);
+  el.style.setProperty('--fill',pct+'%'); el.style.setProperty('--halo',pct>0?.85:0); el.classList.toggle('empty',pct<=0); const lamp=LAMPS[tier-1];
+  el.style.setProperty('--lamp',lamp); el.style.setProperty('--lamp-a55',rgba(lamp,.55)); el.style.setProperty('--lamp-a30',rgba(lamp,.3));
+  for(let i=1;i<=5;i++) el.classList.toggle('tier-'+i,i===tier); el.dataset.tier=tier;
+  if(opts.hit) retrigger(el,opts.heavy?'heavy':'hit');
+  if(tier!==prev||opts.charge) retrigger(el,'level-up');
+  return {tier,changed:tier!==prev,lamp};
+}
+function retrigger(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); clearTimeout(el['_t'+cls]); el['_t'+cls]=setTimeout(()=>el.classList.remove(cls),900); }
+/* jittery count-up (Hype Meter number behaviour) */
+function countUp(el,from,to,ms,fmt=v=>Math.round(v).toLocaleString()){
+  if(el._cu)cancelAnimationFrame(el._cu); const t0=performance.now(); let lastStep=0;
+  if(document.body.classList.contains('motion-reduced')||ms<=0){el.textContent=fmt(to);return;}
+  const f=now=>{ const t=Math.min(1,(now-t0)/ms); if(now-lastStep>=50||t>=1){ lastStep=now; const e=1-Math.pow(1-t,3);
+      let v=from+(to-from)*e; if(t<1) v+= (Math.random()*2-1)*3*(1-0.8*t)*Math.max(1,Math.abs(to-from)/200); el.textContent=fmt(t>=1?to:Math.max(0,v)); }
+    if(t<1) el._cu=requestAnimationFrame(f); };
+  el._cu=requestAnimationFrame(f);
+}
+function startEyes(){
+  const cols=['#4AA68D','#00E5FF','#FF8500','#FFD447','#FFFFFF'];
+  setInterval(()=>{document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('r','0.4');setTimeout(()=>e.setAttribute('r','2.4'),130);});},3200);
+  setInterval(()=>{const c=cols[Math.floor(Math.random()*cols.length)];document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('fill',c);e.style.filter=`drop-shadow(0 0 6px ${c})`;});
+    setTimeout(()=>document.querySelectorAll('.sargesvg .eye').forEach(e=>{e.setAttribute('fill','#fff');e.style.filter='drop-shadow(0 0 6px #fff)';}),700);},5200);
+}
+function spawnMotes(){ for(let i=0;i<22;i++){ const m=document.createElement('div'); m.className='mote'; const s=1+Math.random()*2.4;
+  m.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}vw;top:${40+Math.random()*60}vh;--mx:${(Math.random()*80-40)}px;--my:${-(80+Math.random()*220)}px;animation:moteFloat ${9+Math.random()*12}s linear ${-Math.random()*20}s infinite`; document.body.appendChild(m);} }
+
+/* ═══════════ AUDIO ENGINE: spooky synth generator, offline render, live graph ═══════════ */
+const SR = 44100;
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function rngFrom(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const pick = (r, a) => a[Math.floor(r() * a.length)];
+
+/* Spooky harmony: minor / harmonic minor / Phrygian, diminished, minor-major 7th, tritone, creeping bass */
+const SCALES = { minor: [0, 2, 3, 5, 7, 8, 10], harm: [0, 2, 3, 5, 7, 8, 11], phryg: [0, 1, 3, 5, 7, 8, 10] };
+const PROGS = [
+  { name: 'The descent', chords: [[0, 3, 7], [0, 3, 7, 11], [0, 3, 7, 10], [0, 3, 7, 9]], bass: [0, 0, 0, 0], scale: 'harm' },
+  { name: 'Phrygian dread', chords: [[0, 3, 7], [1, 5, 8], [0, 3, 7], [1, 5, 8]], bass: [0, 1, 0, 1], scale: 'phryg' },
+  { name: 'Diminished', chords: [[0, 3, 7], [-1, 2, 5, 8], [0, 3, 7], [5, 8, 12]], bass: [0, -1, 0, 5], scale: 'harm' },
+  { name: 'Haunted cadence', chords: [[0, 3, 7], [8, 12, 15], [5, 8, 12], [7, 11, 14]], bass: [0, 8, 5, 7], scale: 'harm' },
+  { name: 'Tritone', chords: [[0, 3, 7], [6, 10, 13], [0, 3, 7], [8, 12, 15]], bass: [0, 6, 0, 8], scale: 'minor' },
+  { name: 'Suspense', chords: [[0, 3, 7, 11], [8, 12, 15], [1, 5, 8], [7, 11, 14, 17]], bass: [0, 8, 1, 7], scale: 'harm' },
+  { name: 'Creeping', chords: [[0, 3, 7], [-1, 3, 6], [-2, 2, 5], [-3, 0, 4]], bass: [0, -1, -2, -3], scale: 'minor' },
+];
+function makeSong(seed) {
+  const r = rngFrom(seed);
+  const prog = pick(r, PROGS), key = 28 + Math.floor(r() * 10); // bass root E1..C#2 (41–69 Hz)
+  const bpm = 120 + Math.floor(r() * 31);
+  // melody: per bar 4–6 notes on an 8th grid, scale tones near chord tones, occasional half-step slip
+  const sc = SCALES[prog.scale], mel = [];
+  for (let b = 0; b < 4; b++) {
+    const ch = prog.chords[b]; const n = 4 + Math.floor(r() * 3); const slots = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => r() - .5).slice(0, n).sort((a, c) => a - c);
+    slots.forEach((s, i) => {
+      const base = r() < .55 ? pick(r, ch) : pick(r, sc); const len = (i < slots.length - 1 ? slots[i + 1] - s : 8 - s);
+      mel.push({ bar: b, step: s, len: Math.min(len, 3), note: base, slip: r() < .22 });
+    });
+  }
+  const bassRests = Array.from({ length: 32 }, () => r() < .18);
+  return { seed, prog, key, bpm, mel, bassRests };
+}
+
+/* ── synth hosts (built inside an OfflineAudioContext) ── */
+function env(ctx, g, t, a, d, s, len, rel, peak = 1) {
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a);
+  g.gain.setTargetAtTime(peak * s, t + a, d); g.gain.setTargetAtTime(0.0001, t + len, rel);
+}
+const HOSTS = {
+  sawBass(ctx, out, song, spb) {
+    const step = spb / 2;
+    for (let i = 0; i < 32; i++) {
+      if (song.bassRests[i] && i % 4) continue;
+      const bar = Math.floor(i / 8), t = i * step; const m = song.key + song.prog.bass[bar];
+      const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m);
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2; f.frequency.setValueAtTime(1400, t); f.frequency.setTargetAtTime(520, t, .06);
+      const g = ctx.createGain(); env(ctx, g, t, .004, .08, .6, step * .82, .03, .55);
+      o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + step + .3);
+    }
+  },
+  chordPad(ctx, out, song, spb, bright) {
+    for (let b = 0; b < 4; b++) {
+      const t = b * spb * 4, len = spb * 4; const notes = song.prog.chords[b];
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = .7; f.frequency.value = bright ? 9000 : 2400;
+      const g = ctx.createGain(); env(ctx, g, t, .12, .4, .75, len - .05, .25, .16); f.connect(g).connect(out);
+      notes.forEach(n => [-7, 0, 7].forEach(c => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(song.key + 24 + n); o.detune.value = c; o.connect(f); o.start(t); o.stop(t + len + 1.2); }));
+    }
+  },
+  lead(ctx, out, song, spb) {
+    const step = spb / 2;
+    song.mel.forEach(nt => {
+      const t = (nt.bar * 8 + nt.step) * step, len = nt.len * step * .9; const m = song.key + 36 + nt.note;
+      const o = ctx.createOscillator(); o.type = 'square';
+      if (nt.slip) { o.frequency.setValueAtTime(mtof(m + 1), t); o.frequency.exponentialRampToValueAtTime(mtof(m), t + Math.min(.12, len * .6)); } else o.frequency.value = mtof(m);
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 5.2; const lg = ctx.createGain(); lg.gain.value = 9; lfo.connect(lg).connect(o.detune); lfo.start(t); lfo.stop(t + len + .5);
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 6500; f.Q.value = .5;
+      const g = ctx.createGain(); env(ctx, g, t, .01, .15, .7, len, .08, .2);
+      o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + len + .5);
+    });
+  },
+  pinkNoise(ctx, out, song, spb) { noiseHost(ctx, out, spb * 16, 'pink', .5); },
+  whiteNoise(ctx, out, song, spb) { noiseHost(ctx, out, spb * 16, 'white', .25); },
+  brownNoise(ctx, out, song, spb) { noiseHost(ctx, out, spb * 16, 'brown', .6); },
+};
+function noiseBuffer(ctx, secs, color, seed = 7) {
+  const n = Math.ceil(secs * ctx.sampleRate), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0), r = rngFrom(seed);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
+  for (let i = 0; i < n; i++) {
+    const w = r() * 2 - 1;
+    if (color === 'white') d[i] = w * .5;
+    else if (color === 'brown') { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+    else { b0 = .99886 * b0 + w * .0555179; b1 = .99332 * b1 + w * .0750759; b2 = .969 * b2 + w * .153852; b3 = .8665 * b3 + w * .3104856; b4 = .55 * b4 + w * .5329522; b5 = -.7616 * b5 - w * .016898; d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * .5362) * .11; b6 = w * .115926; }
+  }
+  return b;
+}
+function noiseHost(ctx, out, secs, color, lvl) { const s = ctx.createBufferSource(); s.buffer = noiseBuffer(ctx, secs + 1.5, color); const g = ctx.createGain(); g.gain.value = lvl; s.connect(g).connect(out); s.start(0); }
+const HOST_LABEL = { sawBass: 'Saw bass', chordPad: 'Chord pad', lead: 'Lead', pinkNoise: 'Pink noise', whiteNoise: 'White noise', brownNoise: 'Brown noise' };
+
+/* ── offline helpers ── */
+const TAIL = 1.5;
+async function renderLoop(song, hosts) {
+  const spb = 60 / song.bpm, loopLen = Math.round(spb * 16 * SR);
+  const ctx = new OfflineAudioContext(1, loopLen + Math.round(TAIL * SR), SR);
+  const out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+  hosts.forEach(h => HOSTS[h](ctx, out, song, spb));
+  const full = await ctx.startRendering(); const src = full.getChannelData(0);
+  // fold the release tail back onto the loop start, so the loop point is seamless
+  const loop = new AudioBuffer({ length: loopLen, sampleRate: SR, numberOfChannels: 1 }); const d = loop.getChannelData(0);
+  d.set(src.subarray(0, loopLen)); for (let i = loopLen; i < src.length; i++) d[i - loopLen] += src[i];
+  return loop;
+}
+async function eqRender(buf, f, gainDb, q) {
+  // process two copies back to back and keep the second, so the filter has no start-up transient and stays loop-seamless
+  const n = buf.length, ctx = new OfflineAudioContext(1, n * 2, SR);
+  const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+  const bq = ctx.createBiquadFilter(); bq.type = 'peaking'; bq.frequency.value = f; bq.Q.value = q; bq.gain.value = gainDb;
+  s.connect(bq).connect(ctx.destination); s.start(0);
+  const r = await ctx.startRendering(); const o = new AudioBuffer({ length: n, sampleRate: SR, numberOfChannels: 1 }); o.getChannelData(0).set(r.getChannelData(0).subarray(n)); return o;
+}
+/* loudness ≈ K-weighted RMS (high-pass 38 Hz + high shelf +4 dB at 1.5 kHz), the core of the broadcast loudness measure */
+async function loudness(buf) {
+  const ctx = new OfflineAudioContext(1, buf.length, SR); const s = ctx.createBufferSource(); s.buffer = buf;
+  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 38; hp.Q.value = .5;
+  const sh = ctx.createBiquadFilter(); sh.type = 'highshelf'; sh.frequency.value = 1500; sh.gain.value = 4;
+  s.connect(hp).connect(sh).connect(ctx.destination); s.start(0);
+  const d = (await ctx.startRendering()).getChannelData(0); let e = 0; for (let i = 0; i < d.length; i++) e += d[i] * d[i];
+  return 10 * Math.log10(e / d.length + 1e-12);
+}
+function scaleBuf(buf, g) { const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] *= g; return buf; }
+function peak(buf) { const d = buf.getChannelData(0); let p = 0; for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > p) p = a; } return p; }
+const TARGET_LU = -23; // every loop levelled to the same loudness, with room above it
+async function bandLevel(buf, f) {
+  const c = new OfflineAudioContext(1, buf.length, SR), s = c.createBufferSource(); s.buffer = buf;
+  const b = c.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 4; s.connect(b).connect(c.destination); s.start(0);
+  const d = (await c.startRendering()).getChannelData(0); let e = 0; for (let i = d.length >> 2; i < d.length; i++) e += d[i] * d[i]; return 10 * Math.log10(e / (d.length * .75) + 1e-15);
+}
+/* a demon is only fair where the loop has energy: re-roll the music (then the frequency) until the zone is filled */
+const MIN_BAND = TARGET_LU - 15;
+async function buildRound(r) {
+  let dry, tries = 0;
+  for (;;) {
+    dry = await renderLoop(r.song, r.hosts);
+    const L = await loudness(dry); scaleBuf(dry, Math.pow(10, (TARGET_LU - L) / 20));
+    const bl = await bandLevel(dry, r.f); r.bandLevel = bl;
+    if (bl >= MIN_BAND || tries >= 7) break;
+    tries++; r.song = makeSong((r.song.seed * 1103515245 + 12345 + tries) >>> 0);
+    if (tries === 4 && r.pool) r.f = r.pool[(r.pool.indexOf(r.f) + 1) % r.pool.length];
+  }
+  r.rerolls = tries;
+  const gain = r.stolen ? -r.gain : r.gain;
+  const pos = await eqRender(dry, r.f, gain, r.q);
+  const Lp = await loudness(pos); const comp = TARGET_LU - Lp; scaleBuf(pos, Math.pow(10, comp / 20));
+  // safety: no loop may come near full scale before the limiter
+  const pk = Math.max(peak(dry), peak(pos)); if (pk > .7) { scaleBuf(dry, .7 / pk); scaleBuf(pos, .7 / pk); }
+  return { dry, pos, comp };
+}
+
+/* ── live graph ── */
+const AUD = {
+  ctx: null, master: null, music: null, sfx: null, eq: null, an: null, gP: null, gD: null, srcs: [], playing: false, cleanOn: false, cur: null, eqState: { f: 1000, g: 0, q: 2 },
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; this.ctx = new C({ sampleRate: SR });
+    const c = this.ctx;
+    this.master = c.createGain(); this.master.gain.value = SAVE.d.settings.volume;
+    const lim = c.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .12;
+    const ceil = c.createGain(); ceil.gain.value = .9;
+    this.master.connect(lim).connect(ceil).connect(c.destination);
+    // the student's EQ band (one bell, like a parametric EQ) and a spectrum analyser after it
+    this.eq = c.createBiquadFilter(); this.eq.type = 'peaking'; this.eq.gain.value = 0; this.eq.Q.value = 2; this.eq.frequency.value = 1000;
+    // the display analyses the CLEAN loop and adds the student's own EQ curve on top, so the picture never gives the demon away
+    this.an = c.createAnalyser(); this.an.fftSize = 8192; this.an.smoothingTimeConstant = .8; this.an.minDecibels = -120; this.an.maxDecibels = 0;
+    const sink = c.createGain(); sink.gain.value = 0; this.an.connect(sink).connect(c.destination);
+    this.music = c.createGain(); this.music.gain.value = 1;
+    this.gP = c.createGain(); this.gD = c.createGain(); this.gD.gain.value = 0;
+    this.gP.connect(this.eq); this.gD.connect(this.eq); this.eq.connect(this.music).connect(this.master);
+    this.sfx = c.createGain(); this.sfx.gain.value = .5; this.sfx.connect(this.master);
+  },
+  setVolume(v) { if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, .02); },
+  load(bufs) { this.stop(); this.cur = bufs; },
+  play() {
+    if (!this.cur) return; this.stop(); const c = this.ctx, t = c.currentTime + .03;
+    [[this.cur.pos, this.gP], [this.cur.dry, this.gD]].forEach(([b, g]) => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.connect(g); if (b === this.cur.dry) s.connect(this.an); s.start(t); this.srcs.push(s); });
+    this.music.gain.cancelScheduledValues(t); this.music.gain.setValueAtTime(0, t); this.music.gain.linearRampToValueAtTime(1, t + .03);
+    this.playing = true;
+  },
+  stop() { this.srcs.forEach(s => { try { s.stop(); } catch (e) { } }); this.srcs = []; this.playing = false; },
+  clean(on) { if (!this.ctx) return; this.cleanOn = on; const t = this.ctx.currentTime; this.gD.gain.setTargetAtTime(on ? 1 : 0, t, .006); this.gP.gain.setTargetAtTime(on ? 0 : 1, t, .006); },
+  setEQ(f, gain, q) { if (!this.ctx) return; const t = this.ctx.currentTime; this.eqState = { f, g: gain, q }; this.eq.frequency.setTargetAtTime(f, t, .012); this.eq.Q.setTargetAtTime(q, t, .012); this.eq.gain.setTargetAtTime(gain, t, .015); },
+  /* the real magnitude response (dB) of a bell, for drawing curves exactly as they sound */
+  bellDb(freqs, f, gain, q) { const c = this.ctx; const b = c.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = f; b.Q.value = q; b.gain.value = gain;
+    const mag = new Float32Array(freqs.length), ph = new Float32Array(freqs.length); b.getFrequencyResponse(freqs, mag, ph); for (let i = 0; i < mag.length; i++) mag[i] = 20 * Math.log10(mag[i] + 1e-9); return mag; },
+  tone(f, dur, type = 'sine', vol = .15, delay = 0, glide) {
+    if (!this.ctx || !SAVE.d.settings.sfx) return; const c = this.ctx, t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+    const pr = 1 + (Math.random() * 2 - 1) * .06; f *= pr; if (glide) glide *= pr; // small pitch variation so repeats never sound canned
+    o.type = type; o.frequency.setValueAtTime(f, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(this.sfx); o.start(t); o.stop(t + dur + .05);
+  },
+  /* speaker check: a pure low tone with soft edges, nothing else plays */
+  testTone(f, secs = 2.2) {
+    this.stop(); const c = this.ctx, t = c.currentTime + .05, o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .25); g.gain.setValueAtTime(.35, t + secs - .3); g.gain.linearRampToValueAtTime(0, t + secs);
+    o.connect(g).connect(this.master); o.start(t); o.stop(t + secs + .05); return o;
+  },
+  noiseSrc: null,
+  playPink(on) {
+    if (this.noiseSrc) { try { this.noiseSrc.stop(); } catch (e) { } this.noiseSrc = null; }
+    if (!on) return; const c = this.ctx, s = c.createBufferSource(); s.buffer = noiseBuffer(c, 4, 'pink', 3); s.loop = true; const g = c.createGain(); g.gain.value = .5; s.connect(g).connect(this.master); s.start(); this.noiseSrc = s;
+  },
+};
+const SFX = {
+  banishCharge(p) { AUD.tone(180 + p * 500, .09, 'sine', .05); },
+  burst() { AUD.tone(1200, .3, 'triangle', .07, 0, 300); AUD.tone(90, .5, 'sine', .25, 0, 40); },
+  laugh() { [0, .12, .24].forEach((d, i) => AUD.tone(220 - i * 25, .1, 'sawtooth', .06, d, 160 - i * 20)); },
+  hit(tier) { AUD.tone(330 + tier * 70, .12, 'triangle', .12); AUD.tone(495 + tier * 105, .16, 'triangle', .08, .05); },
+  banish() { AUD.tone(392, .15, 'triangle', .1); },
+  weak() { AUD.tone(262, .18, 'sine', .1); },
+  miss() { AUD.tone(140, .35, 'sawtooth', .07, 0, 70); },
+  place() { AUD.tone(880, .05, 'square', .04); },
+  stinger() { [196, 233, 277, 330].forEach((f, i) => AUD.tone(f, .2, 'square', .045, i * .06)); },
+  fanfare() { [262, 311, 392, 466, 523].forEach((f, i) => AUD.tone(f, .25, 'triangle', .08, i * .1)); },
+  fail() { AUD.tone(110, .9, 'sawtooth', .08, 0, 41); },
+};
+
+/* ═══════════ DATA: demons, tiers, chapters, levels ═══════════ */
+const DEMONS = {
+  rumble: { name: 'The Rumble', lo: 20, hi: 40, pool: [25, 31, 40], line: 'Under everything. Wasted energy that shakes the speakers.' },
+  boom: { name: 'The Boom', lo: 60, hi: 100, pool: [63, 80, 100], line: 'Bloated low end. One-note bass, a kick that swells.' },
+  mud: { name: 'The Mud Thing', lo: 200, hi: 400, pool: [200, 250, 315, 400], line: 'Thick and cloudy. Look low-mid, where the bass meets the chords.' },
+  boxer: { name: 'The Boxer', lo: 500, hi: 800, pool: [500, 630, 800], line: 'Hollow cardboard. Just above the mud.' },
+  honk: { name: 'The Honk', lo: 800, hi: 1300, pool: [1000, 1250], line: 'Nasal, like a phone call.' },
+  shrieker: { name: 'The Shrieker', lo: 2000, hi: 5000, pool: [2000, 2500, 3150, 4000, 5000], line: 'It hurts. Upper mids, where ears are touchiest.' },
+  hiss: { name: 'The Hiss', lo: 6000, hi: 9000, pool: [6300, 8000], line: 'Sharp sss. Spitty hats.' },
+  halo: { name: 'The Halo', lo: 10000, hi: 16000, pool: [10000, 12500, 16000], line: 'Air. Missing sparkle on top.' },
+};
+const ZONE_ORDER = ['rumble', 'boom', 'mud', 'boxer', 'honk', 'shrieker', 'hiss', 'halo'];
+const zoneOf = f => ZONE_ORDER.find(k => f >= DEMONS[k].lo * .999 && f <= DEMONS[k].hi * 1.001) || null;
+const centre = k => Math.sqrt(DEMONS[k].lo * DEMONS[k].hi);
+const SENSITIVE = f => f >= 2000 && f <= 9000; // gentler boosts where ears are touchiest
+/* which synth sounds can carry each demon (they have energy in its zone) */
+const CAN_HOST = { boom: ['sawBass'], mud: ['sawBass', 'chordPad'], boxer: ['chordPad', 'lead'], honk: ['chordPad', 'lead'], shrieker: ['lead'] };
+
+/* every tier plays the same way a producer hunts: boost, sweep, find, pull it down.
+   win = octave windows for 100/75/50 points. huntQ = the node's starting width. labels = demon names on the display. */
+const TIERS = {
+  beginner: { name: 'Beginner', win: [1 / 3, 1 / 2, 3 / 4], gain: [12, 12], q: 1.0, huntQ: 1.4, labels: true, stolen: 0, clean: Infinity, timer: 0, mult: 1, hintDelay: 6 },
+  intermediate: { name: 'Intermediate', win: [1 / 6, 1 / 3, 1 / 2], gain: [9, 6], q: 2.0, huntQ: 2.5, labels: true, stolen: 1 / 4, clean: 3, timer: 0, mult: 1.5 },
+  expert: { name: 'Expert', win: [1 / 6, 1 / 3, 1 / 2], gain: [[3, 6, 9], [3, 6]], q: 4.0, huntQ: 4, labels: false, stolen: 1 / 3, clean: 1, lanternSecs: 3, timer: 30, mult: 2, amount: true },
+};
+const TIER_ORDER = ['beginner', 'intermediate', 'expert'];
+
+const CHAPTERS = [
+  { n: 0, name: 'The Basement', sub: 'Tutorial', boss: null },
+  { n: 1, name: 'Synths and pads', boss: 'honk' },
+  { n: 2, name: 'Voices and brass', boss: 'shrieker' },
+  { n: 3, name: 'Bass and leads', boss: 'mud', playable: true },
+  { n: 4, name: 'Drums and chords', boss: 'boxer' },
+  { n: 5, name: 'Hats and cymbals', boss: 'hiss' },
+  { n: 6, name: 'Kicks and subs', boss: 'boom' },
+  { n: 7, name: 'Air', boss: 'halo' },
+  { n: 8, name: 'The Pit', boss: 'rumble' },
+  { n: 9, name: 'The Legion', boss: null, sub: 'Two demons at once' },
+];
+/* Chapter 3, Bass and leads. demons:'nb' = the Mud Thing's neighbours (Boom needs the 80 Hz speaker check, else Honk) */
+const LEVELS = [
+  { id: 'c3l1', n: 1, name: 'Meet it', rounds: 8, demons: ['mud'], hosts: ['sawBass'], layers: [1], blurb: 'Only the Mud Thing, on the saw bass.' },
+  { id: 'c3l2', n: 2, name: 'Neighbours', rounds: 8, demons: ['nb', 'mud', 'boxer'], hosts: ['sawBass', 'chordPad'], layers: [1], blurb: 'The Mud Thing, or the zones on either side of it.' },
+  { id: 'c3l3', n: 3, name: 'Everything so far', rounds: 8, demons: ['mud', 'honk', 'shrieker', 'boxer'], hosts: ['sawBass', 'chordPad', 'lead'], layers: [1], blurb: 'Any demon met so far, on this chapter’s sounds.' },
+  { id: 'c3l4', n: 4, name: 'Layers', rounds: 8, demons: ['mud', 'honk', 'shrieker', 'boxer'], hosts: ['sawBass', 'chordPad', 'lead'], layers: [2, 3], late: true, blurb: 'Two or three sounds at once. The demon hides in a small mix.' },
+  { id: 'c3l5', n: 5, name: 'Boss: The Mud Thing', rounds: 10, demons: ['mud'], hosts: ['sawBass', 'chordPad', 'lead'], layers: [1, 2, 3], boss: true, late: true, blurb: 'Every sound, a faster meter. Three misses and it wins.' },
+];
+const VOICE = {
+  start: ['Listen first. Then hunt.', 'Something is in this loop.', 'Lantern up. Find it.'],
+  stolen: 'Something was stolen. Listen for the hole, then restore it.',
+  exorcised: ['Exorcised.', 'Gone. Clean.', 'Back to the dark with it.'],
+  banished: ['Banished. Close.', 'Nearly on it.'],
+  weakened: ['Weakened. It’s still in there.', 'Half an octave off. Close in.'],
+  missed: ['It’s laughing at you.', 'Wrong room.', 'Missed. Listen again.'],
+  boss: 'The Mud Thing itself. Three misses and it takes the track.',
+};
+const RANKS = [[1, 'Acolyte', '#4AA68D'], [5, 'Seeker', '#4AA68D'], [10, 'Warden', '#00E5FF'], [16, 'Exorcist', '#B07FFF'], [23, 'Inquisitor', '#FF8500'], [30, 'High Exorcist', '#FF3838']];
+const LADDER = [[0, 1], [1, 1], [2, 2], [4, 3], [8, 5], [16, 8], [32, 12], [64, 16], [100, 20]];
+
+/* ═══════════ SAVE · RULES · RUN ═══════════ */
+const DEV = /[?&]dev=1/.test(location.search);
+const SAVE_KEY = 'drozi_freq_exorcist_v1';
+const DEFAULTS = { v: 1, xp: 0, day: { streak: 0, last: null }, settings: { volume: .6, sfx: true, motion: 'system' },
+  speaker: { hz80: false, hz50: false, hz30: false, checked: null }, chapters: {}, demonLog: {}, unlockAll: false, playSecs: 0, dragged: false };
+const clone = o => JSON.parse(JSON.stringify(o));
+function deepMerge(b, o) { if (!o || typeof o !== 'object' || Array.isArray(o)) return o === undefined ? b : o; const r = Array.isArray(b) ? b.slice() : Object.assign({}, b); for (const k in o) r[k] = (b && typeof b[k] === 'object' && b[k] && !Array.isArray(b[k])) ? deepMerge(b[k], o[k]) : o[k]; return r; }
+const SAVE = {
+  d: null,
+  load() { let raw = null; try { raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { } this.d = deepMerge(clone(DEFAULTS), raw || {}); },
+  persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.d)); } catch (e) { } },
+  ch(n) { const k = 'c' + n; return this.d.chapters[k] || (this.d.chapters[k] = { unlocked: ['beginner'], levels: {} }); },
+  pr(lid, tier) { const L = this.ch(3).levels; return (L[lid] && L[lid][tier]) || null; },
+  setPr(lid, tier, v) { const L = this.ch(3).levels; (L[lid] = L[lid] || {})[tier] = v; },
+};
+const xpForLevel = lv => Math.round(100 * Math.pow(lv, 1.35));
+function levelInfo(xp) { let lv = 1, x = xp, need = xpForLevel(1); while (x >= need) { x -= need; lv++; need = xpForLevel(lv); } return { lv, into: x, need }; }
+function rankFor(lv) { let r = RANKS[0]; RANKS.forEach(x => { if (lv >= x[0]) r = x; }); return { name: r[1], color: r[2] }; }
+function multFor(s) { let m = 1; LADDER.forEach(([t, x]) => { if (s >= t) m = x; }); return m; }
+function streakPct(s) { if (s >= 100) return 100; let i = 0; while (i < LADDER.length - 1 && s >= LADDER[i + 1][0]) i++; const a = LADDER[i][0], b = LADDER[i + 1][0]; return (i + (s - a) / (b - a)) / (LADDER.length - 1) * 100; }
+function touchDay() { const d = new Date(), k = d.toISOString().slice(0, 10), y = new Date(d - 864e5).toISOString().slice(0, 10), D = SAVE.d.day; if (D.last === k) return; D.streak = D.last === y ? D.streak + 1 : 1; D.last = k; }
+const tierOpen = t => SAVE.d.unlockAll || DEV || SAVE.ch(3).unlocked.includes(t);
+function levelOpen(i, tier) { if (SAVE.d.unlockAll || DEV) return true; if (!tierOpen(tier)) return false; if (i === 0) return true; const p = SAVE.pr(LEVELS[i - 1].id, tier); return !!(p && p.stars >= 1); }
+const nbDemon = () => SAVE.d.speaker.hz80 ? 'boom' : 'honk';
+const resolveD = k => k === 'nb' ? nbDemon() : k;
+const octaves = (a, b) => Math.abs(Math.log2(a / b));
+const hzLabel = f => f >= 1000 ? (+(f / 1000).toFixed(2)) + ' kHz' : Math.round(f) + ' Hz';
+
+/* ── one round ── */
+function makeRound(L, tierKey, i, seed, stolenSet) {
+  const T = TIERS[tierKey], r = rngFrom(seed);
+  const demons = [...new Set(L.demons.map(resolveD))];
+  let demon = L.boss ? 'mud' : (i < 2 && demons.includes('mud') ? (i === 0 ? 'mud' : pick(r, demons)) : pick(r, demons));
+  const late = !!L.late, Z = DEMONS[demon];
+  let f;
+  if (tierKey === 'expert') f = Math.exp(Math.log(Z.lo) + r() * (Math.log(Z.hi) - Math.log(Z.lo)));
+  else f = pick(r, Z.pool);
+  let gain = tierKey === 'expert' ? pick(r, T.gain[late ? 1 : 0]) : T.gain[late ? 1 : 0];
+  if (SENSITIVE(f)) gain = Math.min(gain, 9);
+  const stolen = stolenSet.has(i) && demon !== 'boom';
+  const nLayers = pick(r, L.layers);
+  const host = pick(r, CAN_HOST[demon].filter(h => L.hosts.includes(h)).length ? CAN_HOST[demon].filter(h => L.hosts.includes(h)) : CAN_HOST[demon]);
+  const others = L.hosts.filter(h => h !== host).sort(() => r() - .5).slice(0, nLayers - 1);
+  return { i, demon, f, gain, q: T.q, stolen, hosts: [host, ...others], song: makeSong(Math.floor(r() * 2 ** 31)), pool: tierKey === 'expert' ? null : Z.pool };
+}
+
+/* ── a level run ── */
+const RUN = {
+  r: null,
+  start(levelIdx, tierKey) {
+    const L = LEVELS[levelIdx], T = TIERS[tierKey]; const seed = (Math.random() * 2 ** 31) | 0, rr = rngFrom(seed);
+    const n = L.rounds, nStolen = Math.round(n * T.stolen); const idx = [...Array(n).keys()].slice(1).sort(() => rr() - .5).slice(0, nStolen);
+    const stolenSet = new Set(idx);
+    this.r = { L, li: levelIdx, tierKey, T, seed, rounds: [...Array(n)].map((_, i) => makeRound(L, tierKey, i, seed * 31 + i * 7919, stolenSet)),
+      ri: -1, streak: 0, best: 0, maxMult: 1, pts: 0, rawPts: 0, precise: 0, cleanBonus: 0, speedRaw: 0, poss: 0, log: [], ended: false, failed: false, active: 0 };
+    return this.r;
+  },
+  cur() { return this.r && this.r.rounds[this.r.ri]; },
+  /* judge a seal. ans = {f, g, q}: where the node sits and how far it was pulled up (restore) or down (cut) */
+  judge(ans) {
+    const R = this.r, rd = this.cur(), T = R.T; let pts = 0, label, d = null, precise = false;
+    d = octaves(ans.f, rd.f);
+    pts = d <= T.win[0] ? 100 : d <= T.win[1] ? 75 : d <= T.win[2] ? 50 : 0;
+    const want = rd.stolen ? 'boost' : 'cut', move = ans.g > 0 ? 'boost' : 'cut'; ans.move = move;
+    if (move !== want) { pts = 0; label = 'Missed: wrong move'; }
+    else if (T.amount && pts > 0 && Math.abs(Math.abs(ans.g) - rd.gain) <= 1.5) precise = true;
+    label = label || ({ 100: 'Exorcised', 75: 'Banished', 50: 'Weakened', 0: 'Missed' })[pts];
+    if (ans.timeout) { pts = 0; label = 'Missed: time ran out'; precise = false; }
+    // streak + multiplier
+    const before = multFor(R.streak);
+    if (pts >= 75) R.streak++; else R.streak = 0;
+    R.best = Math.max(R.best, R.streak); const m = pts >= 75 ? multFor(R.streak) : 1; R.maxMult = Math.max(R.maxMult, m);
+    R.rawPts += pts; R.pts += pts * m;
+    if (precise) R.precise += 25;
+    // bonuses
+    if (T.clean !== Infinity && pts > 0) R.cleanBonus += 10 * Math.max(0, T.clean - rd.cleanUsed);
+    const t = rd.secs || 99; if (pts > 0) R.speedRaw += t <= 10 ? 20 : t >= 25 ? 0 : 20 * (25 - t) / 15;
+    // possession meter
+    const miss = pts === 0; R.poss += pts === 100 ? -10 : pts === 75 ? 0 : pts === 50 ? 10 : (R.L.boss ? 34 : 25); R.poss = Math.max(0, Math.min(100, R.poss));
+    const res = { pts, label, d, precise, mult: m, tierUp: m > before, miss, ans };
+    rd.result = res; R.log.push({ i: rd.i, demon: rd.demon, f: rd.f, ans, pts, label, d, stolen: rd.stolen });
+    // demon log for "practise next"
+    const DL = SAVE.d.demonLog[rd.demon] || (SAVE.d.demonLog[rd.demon] = { rounds: 0, avgOctaves: 0, misses: 0 });
+    DL.rounds++; DL.avgOctaves += ((d == null ? 1 : Math.min(d, 2)) - DL.avgOctaves) / DL.rounds; if (miss) DL.misses++;
+    if (R.poss >= 100) { R.failed = true; }
+    return res;
+  },
+  finish() {
+    const R = this.r; R.ended = true; const T = R.T, n = R.rounds.length;
+    const played = R.log.length; const acc = R.rawPts / (100 * n);
+    const speed = Math.min(R.speedRaw, .15 * R.rawPts);
+    const score = Math.round((R.pts + R.cleanBonus + R.precise + speed) * T.mult);
+    const stars = R.failed ? 0 : acc >= .95 ? 3 : acc >= .8 ? 2 : acc >= .6 ? 1 : 0;
+    const accPct = Math.round(acc * 1000) / 10;
+    const old = SAVE.pr(R.L.id, R.tierKey) || { score: 0, acc: 0, streak: 0, stars: 0 };
+    const xp = { score: 0, acc: 0, streak: 0 }; const before = levelInfo(SAVE.d.xp);
+    let unlocked = null;
+    if (!R.failed) {
+      if (score > old.score) xp.score = Math.floor((score - old.score) / 5 * T.mult);
+      if (accPct > old.acc) xp.acc = Math.floor(2 * Math.floor(accPct - old.acc) * T.mult);
+      if (R.best > old.streak) xp.streak = Math.floor(3 * (R.best - old.streak) * T.mult);
+      SAVE.setPr(R.L.id, R.tierKey, { score: Math.max(old.score, score), acc: Math.max(old.acc, accPct), streak: Math.max(old.streak, R.best), stars: Math.max(old.stars || 0, stars) });
+      if (R.L.boss && stars >= 2) { const nx = TIER_ORDER[TIER_ORDER.indexOf(R.tierKey) + 1]; const C = SAVE.ch(3); if (nx && !C.unlocked.includes(nx)) { C.unlocked.push(nx); unlocked = nx; } }
+    }
+    const total = xp.score + xp.acc + xp.streak; SAVE.d.xp += total; touchDay(); SAVE.persist();
+    return { acc, accPct, score, speed, stars, old, xp, total, before, after: levelInfo(SAVE.d.xp), played, n, unlocked };
+  },
+};
+
+/* ═══════════ THE SÉANCE GLASS ═══════════
+   An interactive EQ display, built the way producers already work (FabFilter-style):
+   one bell node you drag. Up = boost (the lantern), sideways = sweep, down = cut (the seal).
+   The spectrum shown is the CLEAN loop plus your own curve, so the picture never gives the demon away:
+   your ears find it, the glass only shows what your hand is doing. */
+const VIEW = {
+  cv: null, g: null, W: 0, H: 0, dpr: 1, top: 12, bot: 46, raf: 0, live: false,
+  node: { f: 1000, g: 0, q: 2 }, mode: 'off', opts: {}, touched: false,
+  drag: null, ptrs: new Map(), pinch: null, hover: false,
+  parts: [], spec: null, specTop: -30, curve: null, curveKey: '',
+  hint: null, charge: 0, clean: false, spent: false, rv: null, preview: null, flash: 0, shake: 0, stopUntil: 0, now: 0,
+  onChange: null, onGrab: null,
+  GMAX: 9, GMIN: -15, DB: 15, NPTS: 220,
+
+  mount(host) {
+    if (!this.cv) {
+      this.cv = document.createElement('canvas'); this.cv.className = 'eqc'; this.g = this.cv.getContext('2d');
+      this.bind(); new ResizeObserver(() => this.resize()).observe(host);
+    }
+    if (this.cv.parentNode !== host) host.prepend(this.cv);
+    this.resize(); this.start();
+  },
+  resize() {
+    const host = this.cv.parentNode; if (!host) return; const w = host.clientWidth || 800;
+    const h = Math.round(w < 560 ? Math.max(290, w * .82) : Math.max(250, Math.min(380, w * .38)));
+    this.dpr = Math.min(2, window.devicePixelRatio || 1); this.W = w; this.H = h;
+    this.cv.width = w * this.dpr; this.cv.height = h * this.dpr; this.cv.style.height = h + 'px';
+    this.curveKey = '';
+  },
+  start() { if (this.live) return; this.live = true; const loop = t => { if (!this.live) return; this.frame(t); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); },
+  stop() { this.live = false; cancelAnimationFrame(this.raf); },
+  reduced() { return document.body.classList.contains('motion-reduced'); },
+
+  /* ── scales ── */
+  get ph() { return this.H - this.top - this.bot; },
+  x(f) { return fToPct(f) / 100 * this.W; },
+  fAt(x) { return pctToF(x / this.W * 100); },
+  y(db) { return this.top + (this.DB - db) / (2 * this.DB) * this.ph; },
+  dbAt(y) { return this.DB - (y - this.top) / this.ph * 2 * this.DB; },
+  freqs() { if (!this._fr || this._fr.length !== this.NPTS) { this._fr = new Float32Array(this.NPTS); for (let i = 0; i < this.NPTS; i++) this._fr[i] = pctToF(i / (this.NPTS - 1) * 100); } return this._fr; },
+
+  /* the exact response of a Web Audio peaking filter (RBJ cookbook), so the curve you see is the curve you hear */
+  bell(f0, gain, q, out) {
+    const fr = this.freqs(), sr = (AUD.ctx && AUD.ctx.sampleRate) || 48000, A = Math.pow(10, gain / 40), w0 = 2 * Math.PI * f0 / sr, al = Math.sin(w0) / (2 * q), cw = Math.cos(w0);
+    const b0 = 1 + al * A, b1 = -2 * cw, b2 = 1 - al * A, a0 = 1 + al / A, a1 = -2 * cw, a2 = 1 - al / A;
+    out = out || new Float32Array(fr.length);
+    for (let i = 0; i < fr.length; i++) {
+      const w = 2 * Math.PI * fr[i] / sr, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+      const nr = b0 + b1 * c1 + b2 * c2, ni = -(b1 * s1 + b2 * s2), dr = a0 + a1 * c1 + a2 * c2, di = -(a1 * s1 + a2 * s2);
+      out[i] = 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di) + 1e-12);
+    }
+    return out;
+  },
+  userCurve() {
+    const n = this.node, k = n.f.toFixed(1) + '|' + n.g + '|' + n.q.toFixed(2) + '|' + this.W;
+    if (k !== this.curveKey) { this.curveKey = k; this.curve = this.bell(n.f, n.g, n.q, this.curve); }
+    return this.curve;
+  },
+  boostCap(f) { return SENSITIVE(f) ? 6 : this.GMAX; },
+  set(f, g, q) {
+    const n = this.node; if (f != null) n.f = Math.min(16000, Math.max(20, f));
+    if (g != null) n.g = Math.round(Math.max(this.GMIN, Math.min(this.boostCap(n.f), g)) * 2) / 2;
+    else if (n.g > this.boostCap(n.f)) n.g = this.boostCap(n.f);
+    if (q != null) n.q = Math.max(.5, Math.min(10, q));
+    if (this.onChange) this.onChange(n);
+  },
+  setMode(m, opts) { this.mode = m; if (opts) this.opts = opts; if (m !== 'reveal') { this.rv = null; this.preview = null; } if (m === 'listen') { this.hint = null; this.charge = 0; this.spent = false; this.parts = []; this.flash = 0; this.shake = 0; } },
+
+  /* ── input: drag the node, wheel or pinch for width ── */
+  bind() {
+    const cv = this.cv, pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    cv.addEventListener('pointerdown', e => {
+      if (this.mode !== 'listen') return; e.preventDefault(); const p = pos(e); this.ptrs.set(e.pointerId, p); cv.setPointerCapture(e.pointerId);
+      if (this.ptrs.size === 2) { const [a, b] = [...this.ptrs.values()]; this.pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, q0: this.node.q }; this.drag = null; return; }
+      const nx = this.x(this.node.f), ny = this.y(this.node.g), near = Math.hypot(p.x - nx, p.y - ny) < 28;
+      this.drag = near ? { ox: nx - p.x, oy: ny - p.y } : { ox: 0, oy: 0 };
+      if (!near) this.set(this.fAt(p.x), this.dbAt(p.y));
+      this.touched = true; this.burst(this.x(this.node.f), this.y(this.node.g), 10, this.col(), 1.6); if (this.onGrab) this.onGrab();
+    });
+    cv.addEventListener('pointermove', e => {
+      const p = pos(e);
+      if (this.ptrs.has(e.pointerId)) this.ptrs.set(e.pointerId, p);
+      if (this.pinch && this.ptrs.size === 2) { const [a, b] = [...this.ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y) || 1; this.set(null, null, this.pinch.q0 * this.pinch.d0 / d); return; }
+      if (this.drag) { this.set(this.fAt(p.x + this.drag.ox), this.dbAt(p.y + this.drag.oy)); if (!this.reduced()) this.ember(); return; }
+      if (this.mode === 'listen') { const near = Math.hypot(p.x - this.x(this.node.f), p.y - this.y(this.node.g)) < 28; cv.style.cursor = near ? 'grab' : 'crosshair'; }
+      else cv.style.cursor = 'default';
+    });
+    const up = e => { this.ptrs.delete(e.pointerId); if (this.ptrs.size < 2) this.pinch = null; if (!this.ptrs.size) this.drag = null; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('wheel', e => { if (this.mode !== 'listen') return; e.preventDefault(); this.touched = true; this.set(null, null, this.node.q * Math.exp(-e.deltaY * .0016)); }, { passive: false });
+  },
+  col() { const g = this.node.g; if (this.spent && g > 0) return [120, 120, 130]; return g > 0 ? (this.opts.restore ? [0, 229, 255] : [255, 212, 71]) : g < 0 ? [255, 133, 0] : [176, 127, 255]; },
+  rgba(c, a) { return `rgba(${c[0]},${c[1]},${c[2]},${a})`; },
+
+  /* ── particles ── */
+  ember() { const c = this.col(), x = this.x(this.node.f), y = this.y(this.node.g); for (let i = 0; i < 2; i++) this.parts.push({ x: x + (Math.random() - .5) * 10, y: y + (Math.random() - .5) * 6, vx: (Math.random() - .5) * .6, vy: -.4 - Math.random() * 1.1, life: 0, max: 40 + Math.random() * 30, c, s: 1 + Math.random() * 1.8 }); },
+  burst(x, y, n, c, sp = 3) { if (this.reduced()) n = Math.min(n, 6); for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = sp * (.4 + Math.random()); this.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .4, life: 0, max: 40 + Math.random() * 40, c, s: 1.2 + Math.random() * 2.4 }); } },
+  stream(x0, y0, x1, y1, c) { for (let i = 0; i < 3; i++) this.parts.push({ x: x0 + (Math.random() - .5) * 26, y: y0 + (Math.random() - .5) * 16, tx: x1, ty: y1, vx: 0, vy: 0, life: 0, max: 50, c, s: 1.4 + Math.random() * 1.6, home: true }); },
+  hitStop(ms) { this.stopUntil = performance.now() + ms; },
+
+  /* ── the reveal: the demon takes shape, then is exorcised (or isn't) ── */
+  revealDemon(o) { this.rv = Object.assign({ t0: performance.now(), burst: false }, o); this.mode = 'reveal'; this.charge = 0; },
+
+  /* ═════ draw ═════ */
+  frame(t) {
+    const g = this.g, W = this.W, H = this.H, dpr = this.dpr; if (!g || !W) return;
+    const frozen = t < this.stopUntil; if (!frozen) this.now = t;
+    const T = this.now / 1000;
+    let sx = 0, sy = 0; if (this.shake > .2 && !this.reduced()) { sx = (Math.random() - .5) * this.shake; sy = (Math.random() - .5) * this.shake; } this.shake *= .86;
+    g.setTransform(dpr, 0, 0, dpr, sx * dpr, sy * dpr);
+    const ph = this.ph, y0 = this.y(0), lab = this.opts.labels;
+    // glass
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0d0817'); bg.addColorStop(.55, '#080510'); bg.addColorStop(1, '#040307');
+    g.fillStyle = bg; g.fillRect(-8, -8, W + 16, H + 16);
+    const vg = g.createRadialGradient(W / 2, y0, 10, W / 2, y0, W * .7); vg.addColorStop(0, this.clean ? 'rgba(0,229,255,.06)' : 'rgba(122,31,255,.08)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    // demon zones
+    ZONE_ORDER.forEach((k, i) => {
+      const D = DEMONS[k], xa = this.x(D.lo), xb = this.x(D.hi);
+      if (i % 2) { g.fillStyle = 'rgba(176,127,255,.035)'; g.fillRect(xa, this.top, xb - xa, ph); }
+      if (this.hint === k) { const a = .1 + .08 * Math.sin(T * 3); const hg = g.createLinearGradient(0, this.top, 0, this.top + ph); hg.addColorStop(0, `rgba(176,127,255,${a * 1.6})`); hg.addColorStop(1, 'rgba(176,127,255,0)'); g.fillStyle = hg; g.fillRect(xa, this.top, xb - xa, ph); }
+    });
+    // grid
+    g.lineWidth = 1;
+    [50, 100, 200, 500, 1000, 2000, 5000, 10000].forEach(f => { const x = Math.round(this.x(f)) + .5; g.strokeStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.moveTo(x, this.top); g.lineTo(x, this.top + ph); g.stroke(); });
+    [-12, -6, 6].forEach(d => { const y = Math.round(this.y(d)) + .5; g.strokeStyle = 'rgba(255,255,255,.04)'; g.setLineDash([2, 6]); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); g.fillStyle = 'rgba(255,255,255,.22)'; g.font = '9px "JetBrains Mono",monospace'; g.fillText((d > 0 ? '+' : '') + d, 4, y - 3); });
+    // spectrum (clean loop + your curve)
+    this.drawSpectrum(g, T);
+    // the veil: 0 dB
+    g.strokeStyle = this.clean ? 'rgba(0,229,255,.55)' : 'rgba(176,127,255,.45)'; g.lineWidth = 1; g.shadowColor = this.clean ? '#00E5FF' : '#B07FFF'; g.shadowBlur = 8;
+    g.beginPath(); for (let x = 0; x <= W; x += 6) { const yy = y0 + Math.sin(x * .03 + T * 1.6) * .6; x ? g.lineTo(x, yy) : g.moveTo(x, yy); } g.stroke(); g.shadowBlur = 0;
+    // demon (reveal)
+    if (this.rv) this.drawDemon(g, T, frozen);
+    // your curve + node
+    if (this.mode === 'listen' || (this.mode === 'reveal' && this.rv)) this.drawCurve(g, T);
+    if (this.preview) this.drawPreview(g);
+    if (this.mode === 'listen' || this.mode === 'reveal') this.drawNode(g, T);
+    // particles
+    if (!frozen) this.parts.forEach(p => { p.life++; if (p.home) { p.x += (p.tx - p.x) * .09; p.y += (p.ty - p.y) * .09; } else { p.x += p.vx; p.y += p.vy; p.vx *= .985; p.vy = p.vy * .985 - .012; } });
+    this.parts = this.parts.filter(p => p.life < p.max);
+    g.globalCompositeOperation = 'lighter';
+    this.parts.forEach(p => { const a = 1 - p.life / p.max; g.fillStyle = this.rgba(p.c, a * .9); g.beginPath(); g.arc(p.x, p.y, p.s * (.6 + a * .6), 0, Math.PI * 2); g.fill(); });
+    g.globalCompositeOperation = 'source-over';
+    // axis labels
+    g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, this.top + ph, W, this.bot);
+    g.font = '9px "JetBrains Mono",monospace'; g.textBaseline = 'alphabetic';
+    [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].filter(f => W > 520 || f !== 10000).forEach(f => { const x = this.x(f); g.fillStyle = 'rgba(200,190,220,.5)'; g.textAlign = f === 20 ? 'left' : 'center'; g.fillText(f >= 1000 ? f / 1000 + 'k' : f, f === 20 ? 4 : x, this.top + ph + 13); });
+    g.textAlign = 'right'; g.fillText('16k', W - 4, this.top + ph + 13);
+    if (lab) {
+      const narrow = W < 640;
+      ZONE_ORDER.forEach((k, i) => { const D = DEMONS[k], xc = (this.x(D.lo) + this.x(D.hi)) / 2; g.textAlign = 'center'; g.font = (narrow ? '8px' : '9px') + ' "JetBrains Mono",monospace';
+        g.fillStyle = this.hint === k ? `rgba(226,209,255,${.75 + .25 * Math.sin(T * 3)})` : 'rgba(150,130,185,.62)';
+        g.fillText(D.name.replace('The ', '').toUpperCase(), xc, this.top + ph + (narrow && i % 2 ? 38 : 28)); });
+    }
+    g.textAlign = 'left';
+    // clean watermark
+    if (this.clean) { g.font = '600 13px Oswald,sans-serif'; g.fillStyle = 'rgba(0,229,255,.8)'; g.textAlign = 'right'; g.fillText('CLEAN · NO DEMON', W - 12, this.top + 18); g.textAlign = 'left'; }
+    // first-time drag hint
+    if (this.mode === 'listen' && !this.touched) this.drawHint(g, T);
+    // flash
+    if (this.flash > .01) { g.fillStyle = `rgba(255,255,255,${this.flash * .35})`; g.fillRect(0, 0, W, H); this.flash *= .85; }
+  },
+  drawSpectrum(g, T) {
+    const an = AUD.an, W = this.W, fr = this.freqs(), N = fr.length; if (!an || !AUD.playing) { this.spec = null; return; }
+    const bins = this._bins || (this._bins = new Float32Array(an.frequencyBinCount)); an.getFloatFrequencyData(bins);
+    const hz = AUD.ctx.sampleRate / an.fftSize; const raw = new Float32Array(N); let mx = -200;
+    for (let i = 0; i < N; i++) {
+      const fa = i ? Math.sqrt(fr[i - 1] * fr[i]) : fr[0], fb = i < N - 1 ? Math.sqrt(fr[i] * fr[i + 1]) : fr[i];
+      const ia = fa / hz, ib = fb / hz; let v;
+      if (ib - ia < 1) { const j = Math.floor(fr[i] / hz), u = fr[i] / hz - j; v = (bins[j] || -200) * (1 - u) + (bins[j + 1] || -200) * u; }
+      else { v = -200; for (let j = Math.floor(ia); j <= Math.ceil(ib); j++) v = Math.max(v, bins[j] || -200); }
+      raw[i] = v; if (v > mx) mx = v;
+    }
+    this.specTop += ((mx > -150 ? mx : this.specTop) - this.specTop) * .02;
+    const cur = (this.mode === 'listen' || (this.mode === 'reveal' && this.rv)) ? this.userCurve() : null, pv = this.preview ? this.bell(this.preview.f, this.preview.g, this.preview.q) : null;
+    const s = this.spec || (this.spec = new Float32Array(N));
+    for (let i = 0; i < N; i++) { const a = raw[Math.max(0, i - 1)], b = raw[i], c = raw[Math.min(N - 1, i + 1)]; let v = (a + 2 * b + c) / 4; v += pv ? pv[i] : cur ? cur[i] : 0; s[i] += (v - s[i]) * .5; }
+    // map: specTop sits ~80% up the glass, 72 dB below it is the floor
+    const top = this.top, bottom = this.top + this.ph, yS = v => bottom - Math.max(0, Math.min(1.05, (v - (this.specTop - 66)) / 72)) * this.ph * .86;
+    const c = this.clean ? [0, 229, 255] : [176, 127, 255];
+    g.beginPath(); g.moveTo(0, bottom); for (let i = 0; i < N; i++) g.lineTo(i / (N - 1) * W, yS(s[i])); g.lineTo(W, bottom); g.closePath();
+    const fg = g.createLinearGradient(0, top, 0, bottom); fg.addColorStop(0, this.rgba(c, .30)); fg.addColorStop(.7, this.rgba(c, .07)); fg.addColorStop(1, this.rgba(c, .01)); g.fillStyle = fg; g.fill();
+    g.beginPath(); for (let i = 0; i < N; i++) { const x = i / (N - 1) * W, y = yS(s[i]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.strokeStyle = this.rgba(c, .7); g.lineWidth = 1.3; g.shadowColor = this.rgba(c, 1); g.shadowBlur = 10; g.stroke(); g.shadowBlur = 0;
+    // the lantern lights the part of the spectrum under a boost
+    if (this.mode === 'listen' && this.node.g > .5 && !(this.spent)) {
+      const n = this.node, bw = 2 * Math.asinh(1 / (2 * n.q)) / Math.LN2, fa = n.f / Math.pow(2, bw * .75), fb = n.f * Math.pow(2, bw * .75), xa = this.x(fa), xb = this.x(fb), lc = this.col();
+      g.save(); g.beginPath(); g.rect(xa, top, xb - xa, this.ph); g.clip();
+      g.beginPath(); g.moveTo(0, bottom); for (let i = 0; i < N; i++) g.lineTo(i / (N - 1) * W, yS(s[i])); g.lineTo(W, bottom); g.closePath();
+      const lg = g.createRadialGradient(this.x(n.f), this.y(n.g), 4, this.x(n.f), this.y(n.g), (xb - xa) * .9 + 40); lg.addColorStop(0, this.rgba(lc, .55 * n.g / 9 + .1)); lg.addColorStop(1, this.rgba(lc, 0));
+      g.fillStyle = lg; g.globalCompositeOperation = 'lighter'; g.fill(); g.restore(); g.globalCompositeOperation = 'source-over';
+    }
+  },
+  pathCurve(g, arr, close) { const W = this.W, N = arr.length, y0 = this.y(0); g.beginPath(); if (close) g.moveTo(0, y0); for (let i = 0; i < N; i++) { const x = i / (N - 1) * W, y = this.y(Math.max(-this.DB, Math.min(this.DB, arr[i]))); (i || close) ? g.lineTo(x, y) : g.moveTo(x, y); } if (close) { g.lineTo(W, y0); g.closePath(); } },
+  drawCurve(g, T) {
+    const n = this.node, cur = this.userCurve(), c = this.col(), y0 = this.y(0);
+    if (Math.abs(n.g) > .01) {
+      this.pathCurve(g, cur, true);
+      const ga = g.createLinearGradient(0, this.y(n.g), 0, y0); ga.addColorStop(0, this.rgba(c, .32)); ga.addColorStop(1, this.rgba(c, .02)); g.fillStyle = ga; g.fill();
+    }
+    this.pathCurve(g, cur, false); g.strokeStyle = this.rgba(c, .95); g.lineWidth = 2; g.shadowColor = this.rgba(c, 1); g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0;
+    // guide from node to the axis
+    const x = this.x(n.f); g.strokeStyle = this.rgba(c, .28); g.setLineDash([3, 4]); g.beginPath(); g.moveTo(x, this.y(n.g)); g.lineTo(x, this.top + this.ph); g.stroke(); g.setLineDash([]);
+  },
+  drawPreview(g) {
+    const p = this.preview, arr = this.bell(p.f, p.g, p.q), c = p.c || [74, 166, 141];
+    this.pathCurve(g, arr, false); g.strokeStyle = this.rgba(c, .95); g.lineWidth = 2; g.setLineDash([6, 4]); g.shadowColor = this.rgba(c, 1); g.shadowBlur = 10; g.stroke(); g.setLineDash([]); g.shadowBlur = 0;
+  },
+  drawNode(g, T) {
+    const n = this.node, x = this.x(n.f), y = this.y(n.g), c = this.rv ? this.rv.yourCol || this.col() : this.col();
+    // glow
+    const rg = g.createRadialGradient(x, y, 0, x, y, 46); rg.addColorStop(0, this.rgba(c, this.drag ? .45 : .3)); rg.addColorStop(1, this.rgba(c, 0)); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 46, 0, Math.PI * 2); g.fill();
+    // seal sigil: a rune ring that spins faster as the seal charges
+    if (n.g < -0.4 || this.rv) {
+      const sp = T * (1.2 + this.charge * 9), r = 19;
+      g.save(); g.translate(x, y); g.rotate(sp); g.strokeStyle = this.rgba(c, .8); g.lineWidth = 1.2; g.setLineDash([4, 5]); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; g.beginPath(); g.moveTo(Math.cos(a) * (r - 4), Math.sin(a) * (r - 4)); g.lineTo(Math.cos(a) * (r + 4), Math.sin(a) * (r + 4)); g.stroke(); }
+      // pentagram, faint
+      g.strokeStyle = this.rgba(c, .25 + this.charge * .6); g.beginPath(); for (let i = 0; i <= 5; i++) { const a = -Math.PI / 2 + i * 2 * (2 * Math.PI / 5); const px = Math.cos(a) * (r - 6), py = Math.sin(a) * (r - 6); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke();
+      g.restore();
+    }
+    if (this.charge > 0) { g.strokeStyle = this.rgba(c, 1); g.lineWidth = 3; g.shadowColor = this.rgba(c, 1); g.shadowBlur = 14; g.beginPath(); g.arc(x, y, 26, -Math.PI / 2, -Math.PI / 2 + this.charge * Math.PI * 2); g.stroke(); g.shadowBlur = 0; }
+    // core
+    g.fillStyle = '#0b0714'; g.strokeStyle = this.rgba(c, 1); g.lineWidth = 2; g.shadowColor = this.rgba(c, 1); g.shadowBlur = this.drag ? 18 : 10;
+    g.beginPath(); g.arc(x, y, this.drag ? 11 : 9.5, 0, Math.PI * 2); g.fill(); g.stroke(); g.shadowBlur = 0;
+    // lantern flame inside a boost, an ember inside a cut
+    const fl = 1 + Math.sin(T * 13) * .12 + Math.sin(T * 7.3) * .08; g.fillStyle = this.rgba(c, 1);
+    if (n.g > 0) { g.beginPath(); g.ellipse(x, y + 1, 2.6 * fl, 4.4 * fl, 0, 0, Math.PI * 2); g.fill(); } else { g.beginPath(); g.arc(x, y, 3 * fl, 0, Math.PI * 2); g.fill(); }
+    // readout
+    if (this.mode === 'listen') {
+      const t = `${hzLabel(n.f)}   ${n.g > 0 ? '+' : ''}${n.g.toFixed(1)} dB   Q ${n.q.toFixed(1)}`;
+      g.font = '500 11px "JetBrains Mono",monospace'; const tw = g.measureText(t).width + 16, above = y - 44 > this.top;
+      let bx = Math.max(4, Math.min(this.W - tw - 4, x - tw / 2)), by = above ? y - 44 : y + 28;
+      g.fillStyle = 'rgba(8,5,14,.88)'; g.strokeStyle = this.rgba(c, .5); g.lineWidth = 1; this.rr(g, bx, by, tw, 20, 10); g.fill(); g.stroke();
+      g.fillStyle = '#efe6ff'; g.fillText(t, bx + 8, by + 14);
+    }
+  },
+  rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); },
+  drawHint(g, T) {
+    const x = this.x(this.node.f), y = this.y(this.node.g), a = .55 + .45 * Math.sin(T * 4), d = 34 + Math.sin(T * 4) * 4, bob = Math.sin(T * 4) * 4;
+    g.fillStyle = `rgba(255,212,71,${a})`; g.font = '600 13px Oswald,sans-serif'; g.textAlign = 'center';
+    g.fillText('◀', x - d - 6, y + 5); g.fillText('▶', x + d + 6, y + 5); g.fillText('▲', x, y - 58 - bob);
+    g.font = '500 10px "JetBrains Mono",monospace'; g.fillText(this.opts.restore ? 'GRAB THE NODE · DRAG UP · SWEEP TO FIND THE HOLE' : 'GRAB THE NODE · DRAG UP · SWEEP', x, y - 74 - bob); g.textAlign = 'left';
+  },
+  drawDemon(g, T, frozen) {
+    const r = this.rv, el = (this.now - r.t0) / 1000; let a;
+    const rise = Math.min(1, el / .45), ease = 1 - Math.pow(1 - rise, 3);
+    if (r.pts > 0) { const k = Math.max(0, Math.min(1, (el - .9) / .55)); a = ease * (1 - k * (r.pts / 100) * .96); }
+    else a = ease * (1 + (el > .6 ? .06 * Math.sin(el * 8) : 0));
+    const sign = r.stolen ? -1 : 1, gg = sign * r.gain * a + sign * Math.sin(T * 5) * .35 * a, arr = this.bell(r.f, gg, r.q), y0 = this.y(0);
+    const red = r.pts === 0, c = red ? [255, 56, 56] : [176, 127, 255];
+    this.pathCurve(g, arr, true);
+    const xp = this.x(r.f), yp = this.y(gg); const dg = g.createRadialGradient(xp, yp, 2, xp, (yp + y0) / 2, Math.abs(y0 - yp) + 60);
+    dg.addColorStop(0, this.rgba(c, .55 * a + .05)); dg.addColorStop(1, this.rgba(c, .02)); g.fillStyle = dg; g.fill();
+    this.pathCurve(g, arr, false); g.strokeStyle = this.rgba(c, .9 * Math.max(a, .25)); g.lineWidth = 2; g.shadowColor = this.rgba(c, 1); g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
+    // eyes at the crest (they close as it is exorcised)
+    const open = r.pts > 0 ? Math.max(0, 1 - Math.max(0, el - .9) / .4) : 1, blink = (Math.sin(T * 1.7) > .985) ? .15 : 1, ey = yp - sign * 13;
+    if (open > .02 && a > .05) { g.fillStyle = red ? '#ff4040' : '#fff'; g.shadowColor = red ? '#ff2020' : '#fff'; g.shadowBlur = 10;
+      [-6, 6].forEach(dx => { g.beginPath(); g.ellipse(xp + dx, ey, 2.6, 2.6 * open * blink, 0, 0, Math.PI * 2); g.fill(); }); g.shadowBlur = 0; }
+    // label at the crest
+    if (el > .3) { g.font = '600 12px Oswald,sans-serif'; g.textAlign = 'center'; g.fillStyle = this.rgba(c, Math.min(1, (el - .3) * 3));
+      g.fillText(`${r.name} · ${hzLabel(r.f)} · ${r.stolen ? '−' : '+'}${r.gain} dB`, Math.max(80, Math.min(this.W - 80, xp)), sign > 0 ? Math.max(this.top + 12, ey - 14) : Math.min(this.top + this.ph - 8, ey + 22)); g.textAlign = 'left'; }
+    // distance between your seal and the demon
+    if (el > .5 && !r.timeout) {
+      const xa = this.x(r.yourF), yb = this.top + this.ph - 10, rc = r.pts >= 100 ? [74, 166, 141] : r.pts >= 75 ? [0, 229, 255] : r.pts >= 50 ? [255, 212, 71] : [255, 56, 56];
+      g.strokeStyle = this.rgba(rc, .85); g.lineWidth = 1.5; g.beginPath(); g.moveTo(xa, yb - 5); g.lineTo(xa, yb + 5); g.moveTo(xa, yb); g.lineTo(xp, yb); g.moveTo(xp, yb - 5); g.lineTo(xp, yb + 5); g.stroke();
+      if (Math.abs(xa - xp) > 4) { g.font = '10px "JetBrains Mono",monospace'; g.fillStyle = this.rgba(rc, 1); g.textAlign = 'center'; g.fillText(r.d < .02 ? 'dead on' : (Math.round(r.d * 100) / 100) + ' oct', (xa + xp) / 2, yb - 6); g.textAlign = 'left'; }
+    }
+    // exorcism: the demon's essence streams into your seal, then bursts
+    if (!frozen && r.pts > 0 && el > .9 && el < 1.4) this.stream(xp, yp, this.x(this.node.f), this.y(this.node.g), [176, 127, 255]);
+    if (r.pts > 0 && el > 1.42 && !r.burst) { r.burst = true; this.burst(this.x(this.node.f), this.y(this.node.g), r.pts >= 100 ? 70 : 40, r.pts >= 100 ? [74, 166, 141] : [0, 229, 255], 4.2); this.flash = r.pts >= 100 ? 1 : .5; this.shake = r.pts >= 100 ? 9 : 5; this.hitStop(60); if (r.onBurst) r.onBurst(); }
+    if (r.pts === 0 && el > .5 && !r.burst) { r.burst = true; this.shake = 12; this.burst(xp, yp, 30, [255, 56, 56], 3); if (r.onBurst) r.onBurst(); }
+  },
+};
+
+/* ═══════════ UI ═══════════ */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const LOGF0 = Math.log(20), LOGF1 = Math.log(16000);
+const fToPct = f => (Math.log(f) - LOGF0) / (LOGF1 - LOGF0) * 100;
+const pctToF = p => Math.exp(LOGF0 + Math.max(0, Math.min(100, p)) / 100 * (LOGF1 - LOGF0));
+function toast(m, ms = 2200) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); }
+function stamp(t, cls = '') { const e = document.createElement('div'); e.className = 'stamp ' + cls; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 900); }
+function applyMotion() { const m = SAVE.d.settings.motion; document.body.classList.toggle('motion-reduced', m === 'reduced' || (m === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches)); }
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+/* the exorcist: the Arcade silhouette, holding a lantern */
+function exoSVG(id, scale) {
+  scale = scale || 1; const w = 80 * scale, h = 104 * scale;
+  return `<svg id="${id}" width="${w}" height="${h}" viewBox="0 0 80 104" style="overflow:visible" class="sargesvg">
+  <defs><radialGradient id="${id}-glow"><stop offset="0" stop-color="#FFD447" stop-opacity=".85"/><stop offset="1" stop-color="#FFD447" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="31" cy="99" rx="16" ry="4" fill="#000" opacity=".4"/>
+  <circle cx="62" cy="62" r="16" fill="url(#${id}-glow)"/>
+  <g fill="#070907"><path d="M20 54 L16 97 L25 97 L28 60 L28 54 Z"/><path d="M42 54 L46 97 L37 97 L34 60 L34 54 Z"/>
+  <path d="M19 30 Q10 35 9 52 L16 54 Q17 41 23 34 Z"/><path d="M43 30 Q52 33 58 44 L54 48 Q48 40 39 34 Z"/>
+  <path d="M18 24 Q17 18 25 16 L37 16 Q45 18 44 24 L43 60 Q31 65 19 60 Z"/><circle cx="31" cy="16" r="13.5"/>
+  <path d="M12 6 Q31 -6 50 6 L46 12 Q31 4 16 12 Z"/></g>
+  <line x1="57" y1="46" x2="62" y2="54" stroke="#070907" stroke-width="2"/>
+  <rect x="57.5" y="54" width="9" height="12" rx="2" fill="#2a1a05" stroke="#FFD447" stroke-width="1"/><rect x="60" y="57" width="4" height="6" fill="#FFD447"/>
+  <circle cx="26.5" cy="16" r="2.4" fill="#fff" class="eye" style="filter:drop-shadow(0 0 6px #fff)"/>
+  <circle cx="35.5" cy="16" r="2.4" fill="#fff" class="eye" style="filter:drop-shadow(0 0 6px #fff)"/></svg>`;
+}
+const UI = {
+  cur: 'title',
+  show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); this.cur = id; this.topbar(); window.scrollTo(0, 0); document.body.classList.toggle('playing', id === 'play'); },
+  topbar() {
+    const playing = this.cur === 'play';
+    $('#arcadeBack').classList.toggle('hidden', !(this.cur === 'title' || this.cur === 'map'));
+    $('#pauseBtn').classList.toggle('hidden', !playing); $('#quitBtn').classList.toggle('hidden', !playing);
+    const R = RUN.r, tb = $('#tierBadge');
+    if ((playing || this.cur === 'results') && R) { tb.className = 'badge ' + R.tierKey; tb.textContent = R.T.name; $('#crumb').textContent = `Chapter 3 · ${R.L.n}. ${R.L.name}`; }
+    else { tb.className = 'badge hidden'; $('#crumb').textContent = this.cur === 'levels' ? 'Chapter 3' : ''; }
+    $('#roundInfo').textContent = playing && R ? `Round ${Math.min(R.ri + 1, R.rounds.length)} / ${R.rounds.length}` : '';
+  },
+  title() {
+    this.show('title'); const li = levelInfo(SAVE.d.xp), rk = rankFor(li.lv);
+    $('#tRank').textContent = rk.name.toUpperCase(); $('#tRank').style.color = rk.color;
+    $('#tLv').textContent = 'LV ' + li.lv; $('#tXp').textContent = `${li.into} / ${li.need} XP`; $('#tXpBar').style.width = (li.into / li.need * 100) + '%';
+    $('#tStreak').textContent = SAVE.d.day.streak; $('#tLife').textContent = SAVE.d.xp.toLocaleString();
+    let st = 0; LEVELS.forEach(L => TIER_ORDER.forEach(t => { const p = SAVE.pr(L.id, t); if (p) st += p.stars; })); $('#tStars').textContent = st + '/45';
+  },
+  map() {
+    this.show('map');
+    $('#rooms').innerHTML = CHAPTERS.map(c => `<button class="room ${c.playable ? 'live' : 'lock'}" ${c.playable ? 'data-go="3"' : 'disabled'}>
+      <span class="n">CHAPTER ${c.n}${c.playable ? '' : ' · PHASE 3'}</span><span class="t">${c.name}</span>
+      <span class="b">${c.boss ? 'Boss: ' + DEMONS[c.boss].name : c.sub || ''}</span></button>`).join('');
+    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => this.levels());
+  },
+  tierSel: 'beginner',
+  levels(tier) {
+    if (tier) this.tierSel = tier; this.show('levels');
+    $('#tierTabs').innerHTML = TIER_ORDER.map(t => `<button data-t="${t}" class="${t === this.tierSel ? 'on' : ''}" ${tierOpen(t) ? '' : 'disabled title="Clear the previous tier’s boss with 2 stars"'}>${TIERS[t].name}${tierOpen(t) ? '' : ' 🔒'}</button>`).join('');
+    document.querySelectorAll('#tierTabs button').forEach(b => b.onclick = () => this.levels(b.dataset.t));
+    const T = TIERS[this.tierSel];
+    $('#tierNote').textContent = { beginner: 'Boost, sweep, cut. Loud, wide demons, demon names on the glass, unlimited clean listens, and a hint glow in levels 1 and 2. Within a third of an octave counts as exorcised.', intermediate: 'Quieter demons, 3 clean listens a round, and some bands are stolen: boost those back. Within a sixth of an octave to exorcise. Points ×1.5.', expert: 'No names on the glass. Faint, narrow demons at 3, 6 or 9 dB. You decide cut or boost, and how much. 1 clean listen, 3 seconds of boosting, 30 seconds a round. Points ×2.' }[this.tierSel];
+    $('#levelList').innerHTML = LEVELS.map((L, i) => { const p = SAVE.pr(L.id, this.tierSel), open = levelOpen(i, this.tierSel);
+      return `<div class="lvl ${L.boss ? 'boss' : ''}"><div class="num">${L.boss ? '☠' : L.n}</div><div class="info"><div class="nm">${L.name}</div><div class="bl">${L.blurb} ${L.rounds} rounds.</div></div>
+        <div class="pr">${p ? `<span class="stars">${'★'.repeat(p.stars)}${'☆'.repeat(3 - p.stars)}</span><br>PR <b>${p.score.toLocaleString()}</b> · ${p.acc}%` : (open ? 'No PR yet' : '🔒 Clear level ' + i + ' first')}</div>
+        <button class="bigbtn ${L.boss ? 'fire' : ''}" style="font-size:15px;padding:10px 18px" data-l="${i}" ${open ? '' : 'disabled'}>Play</button></div>`; }).join('');
+    document.querySelectorAll('#levelList [data-l]').forEach(b => b.onclick = () => PLAY.begin(+b.dataset.l, this.tierSel));
+  },
+};
+
+/* ═══ speaker + volume check ═══ */
+const CHECK = {
+  async run() {
+    AUD.init(); const S = SAVE.d.speaker; const ov = $('#checkOv'), card = $('#checkCard'); ov.classList.add('show');
+    await new Promise(done => {
+      const step1 = () => {
+        AUD.playPink(true);
+        card.innerHTML = `<h3>Volume check</h3><p class="note">Pink noise is playing. Set your device so it sounds like quiet conversation, not loud. Keep your device volume at or under 60% (the WHO's advice for safe listening).</p>
+          <div class="setrow">Game volume<input type="range" id="ckVol" min="0.05" max="1" step="0.05" value="${SAVE.d.settings.volume}"></div>
+          <div class="btnrow"><button class="bigbtn" id="ckNext">Sounds right</button></div>`;
+        $('#ckVol').oninput = e => { SAVE.d.settings.volume = +e.target.value; AUD.setVolume(+e.target.value); };
+        $('#ckNext').onclick = () => { AUD.playPink(false); step2(); };
+      };
+      const res = {};
+      const step2 = () => {
+        const rows = [[80, 'hz80', 'Needed for the Boom (Chapter 6)'], [50, 'hz50', 'Low bass'], [30, 'hz30', 'Needed for the Rumble (Chapter 8)']];
+        card.innerHTML = `<h3>Speaker check</h3><p class="note">Press play on each tone, then answer honestly. Laptop and phone speakers usually can't play these: that's fine, those chapters just wait for headphones.</p>
+          <div class="check">${rows.map(([f, k, why]) => `<div class="trow" id="tr-${k}"><span class="nm"><b>${f} Hz</b> · ${why}</span><button class="tbtn" data-play="${f}">▶ Play</button><button class="tbtn" data-k="${k}" data-v="1">I hear it</button><button class="tbtn" data-k="${k}" data-v="0">Nothing</button></div>`).join('')}</div>
+          <div class="btnrow"><button class="bigbtn" id="ckDone" disabled>Done</button></div>`;
+        card.querySelectorAll('[data-play]').forEach(b => b.onclick = () => AUD.testTone(+b.dataset.play));
+        card.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { res[b.dataset.k] = b.dataset.v === '1'; const tr = $('#tr-' + b.dataset.k); tr.className = 'trow ' + (res[b.dataset.k] ? 'yes' : 'no'); $('#ckDone').disabled = Object.keys(res).length < 3; });
+        $('#ckDone').onclick = () => { Object.assign(S, res, { checked: new Date().toISOString().slice(0, 10) }); SAVE.persist(); ov.classList.remove('show'); done(); };
+      };
+      step1();
+    });
+  },
+};
+
+/* ═══ play controller ═══ */
+const PLAY = {
+  phase: 'idle', active: 0, last: 0, tick: null, paused: false, session: 0, lan: { used: 0, spent: false }, hold: null,
+  async begin(li, tier) {
+    AUD.init();
+    if (!SAVE.d.speaker.checked && !DEV) await CHECK.run();
+    const R = RUN.start(li, tier); this.paused = false;
+    UI.show('play'); $('#exoChar').innerHTML = exoSVG('exo', .78);
+    VIEW.mount($('#stageWrap')); VIEW.onChange = () => { this.applyEQ(); this.updateSeal(); }; VIEW.onGrab = () => SFX.place();
+    VIEW.touched = SAVE.d.dragged || false;
+    setHype($('#hype'), 0); $('#hMult').textContent = '×1'; $('#hLab').textContent = 'HYPE'; this.meters();
+    this.say(R.L.boss ? VOICE.boss : rnd(VOICE.start));
+    clearInterval(this.tick); this.last = performance.now(); this.tick = setInterval(() => this.clock(), 100);
+    this.next();
+  },
+  say(t) { $('#say').textContent = t; },
+  meters() { const R = RUN.r; $('#possFill').style.width = R.poss + '%'; $('#poss').classList.toggle('danger', R.poss >= 66); $('#hud').textContent = `Score ${Math.round(R.pts * R.T.mult).toLocaleString()} · Streak ${R.streak}`; },
+  restoreMode() { const R = RUN.r, rd = RUN.cur(); return !!(rd && rd.stolen && R.tierKey === 'intermediate'); },
+  async next() {
+    const R = RUN.r; if (!R || R.ended) return;
+    if (R.failed || R.ri + 1 >= R.rounds.length) return this.finish();
+    R.ri++; const rd = RUN.cur(); rd.cleanUsed = 0; rd.secs = 0; this.lan = { used: 0, spent: false }; this.cancelHold();
+    UI.topbar(); this.phase = 'loading'; $('#revealWrap').innerHTML = ''; $('#controls').innerHTML = '';
+    VIEW.setMode('loading'); $('#loadVeil').classList.add('show');
+    $('#msg').textContent = '…'; $('#msg').className = 'msg';
+    const bufs = await (rd.pending || buildRound(rd)); if (RUN.r !== R) return; rd.bufs = bufs;
+    const nx = R.rounds[R.ri + 1]; if (nx && !nx.pending) nx.pending = buildRound(nx); // build the next loop while this one plays
+    $('#loadVeil').classList.remove('show');
+    const T = R.T, restore = this.restoreMode();
+    VIEW.setMode('listen', { labels: T.labels, restore }); VIEW.set(1000, 0, T.huntQ);
+    AUD.load(bufs); AUD.clean(false); this.applyEQ();
+    if (!this.paused) AUD.play();
+    this.phase = 'listen'; rd.started = this.active;
+    $('#msg').textContent = restore ? 'A band was stolen. Find the hole and restore it.' : (R.tierKey === 'expert' ? 'Something is wrong in this loop.' : 'This loop is possessed.');
+    $('#msg').className = 'msg' + (restore ? ' stolen' : '');
+    if (restore) this.say(VOICE.stolen);
+    $('#timer').classList.toggle('hidden', !T.timer);
+    this.renderControls();
+  },
+  /* what you hear is exactly the node; an Expert's spent lantern can't light a boost any more */
+  applyEQ() { const n = VIEW.node; let g = n.g; if (this.lan.spent && g > 0) g = 0; AUD.setEQ(n.f, g, n.q); },
+  /* which way the seal must go before it can be cast */
+  sealState() {
+    const R = RUN.r, rd = RUN.cur(), g = VIEW.node.g;
+    if (R.tierKey === 'expert') return Math.abs(g) >= 1 ? { ok: true, verb: g > 0 ? 'Restore' : 'Seal' } : { ok: false, why: 'Cut or boost first' };
+    if (this.restoreMode()) return g >= 1 ? { ok: true, verb: 'Restore' } : { ok: false, why: 'Keep it boosted to restore' };
+    return g <= -1 ? { ok: true, verb: 'Seal' } : { ok: false, why: g > 0 ? 'Found it? Pull below the line' : 'Drag up to hunt' };
+  },
+  renderControls() {
+    const R = RUN.r, T = R.T;
+    $('#controls').innerHTML = `
+      <button class="cbtn icon" id="cPlay" title="R restarts the loop">${AUD.playing ? '■' : '▶'}</button>
+      <button class="cbtn" id="cClean" title="Hold Space"><span class="kbd">SPACE</span> Hold for clean <b id="cLeft"></b></button>
+      ${R.tierKey === 'expert' ? '<div class="lanbar" id="lanBar" title="Boosting burns lantern light"><span>LANTERN</span><div class="lt"><i></i></div></div>' : ''}
+      <div class="guide" id="guide"></div>
+      <button class="sealbtn" id="cSeal"><span class="fillc"></span><span class="lbl" id="sealLbl">Seal</span><span class="kbd">HOLD · ⏎</span></button>`;
+    $('#cPlay').onclick = () => { AUD.playing ? AUD.stop() : AUD.play(); $('#cPlay').textContent = AUD.playing ? '■' : '▶'; };
+    const cl = $('#cClean'); cl.onpointerdown = e => { e.preventDefault(); this.cleanOn(true); }; cl.onpointerup = cl.onpointerleave = cl.onpointercancel = () => this.cleanOn(false);
+    const sb = $('#cSeal'); sb.onpointerdown = e => { e.preventDefault(); this.startHold(); }; sb.onpointerup = sb.onpointerleave = sb.onpointercancel = () => this.cancelHold();
+    this.updateSeal();
+  },
+  updateSeal() {
+    if (this.phase !== 'listen') return; const R = RUN.r, rd = RUN.cur(), s = this.sealState(), b = $('#cSeal'); if (!b) return;
+    b.disabled = !s.ok; b.classList.toggle('restore', s.ok && s.verb === 'Restore'); $('#sealLbl').textContent = s.ok ? s.verb : s.why;
+    const left = R.T.clean === Infinity ? '∞' : Math.max(0, R.T.clean - rd.cleanUsed); $('#cLeft').textContent = '(' + left + ')'; $('#cClean').disabled = left === 0;
+    const g = VIEW.node.g;
+    $('#guide').innerHTML = g > 0.4 ? (this.lan.spent ? '<b class="o">Lantern spent.</b> You can still mark a boost.' : this.restoreMode() ? 'Sweep the boost. When the <b>hole fills back in</b>, hold <b>Restore</b>.' : 'Sweep slowly. The demon <b>jumps out</b> when you\'re on it.') : g < -0.4 ? 'Cutting. Hold <b>Seal</b> when it\'s gone.' : '<b>Drag the node.</b> Scroll or pinch for width.';
+    if (R.tierKey === 'expert') { const lb = $('#lanBar'); if (lb) { lb.querySelector('i').style.width = Math.max(0, 1 - this.lan.used / TIERS.expert.lanternSecs) * 100 + '%'; lb.classList.toggle('spent', this.lan.spent); } }
+  },
+  /* the seal is a short hold, like charging a spell, so a slip of the mouse never casts it */
+  startHold() {
+    if (this.phase !== 'listen' || !this.sealState().ok || this.hold) return; const t0 = performance.now(), b = $('#cSeal'); b.classList.add('charging'); let step = 0;
+    const tick = () => { if (!this.hold) return; const p = Math.min(1, (performance.now() - t0) / 480); VIEW.charge = p; b.style.setProperty('--c', p * 100 + '%');
+      if (p * 5 > step) { step++; SFX.banishCharge(p); } if (p >= 1) { this.hold = null; b.classList.remove('charging'); this.confirm(); return; } this.hold = requestAnimationFrame(tick); };
+    this.hold = requestAnimationFrame(tick);
+  },
+  cancelHold() { if (this.hold) cancelAnimationFrame(this.hold); this.hold = null; VIEW.charge = 0; const b = $('#cSeal'); if (b) { b.classList.remove('charging'); b.style.setProperty('--c', '0%'); } },
+  cleanOn(on) {
+    const R = RUN.r, rd = RUN.cur(); if (this.phase !== 'listen' && on) return;
+    if (on) { if (AUD.cleanOn) return; const left = R.T.clean === Infinity ? 1 : R.T.clean - rd.cleanUsed; if (left <= 0) return; rd.cleanUsed++; AUD.clean(true); VIEW.clean = true; const b = $('#cClean'); if (b) b.classList.add('held'); }
+    else if (AUD.cleanOn) { AUD.clean(false); VIEW.clean = false; const b = $('#cClean'); if (b) b.classList.remove('held'); this.updateSeal(); }
+  },
+  nudge(df, dg, dq) { if (this.phase !== 'listen') return; const n = VIEW.node; VIEW.touched = true; VIEW.set(df ? n.f * Math.pow(2, df) : null, dg ? n.g + dg : null, dq ? n.q * dq : null); if (!VIEW.reduced()) VIEW.ember(); },
+  clock() {
+    const now = performance.now(), dt = (now - this.last) / 1000; this.last = now;
+    if (this.paused || UI.cur !== 'play') return;
+    this.active += dt; this.session += dt;
+    const R = RUN.r, rd = RUN.cur(); if (!R || !rd || this.phase !== 'listen') return;
+    const el = this.active - rd.started;
+    if (VIEW.touched && !SAVE.d.dragged) { SAVE.d.dragged = true; SAVE.persist(); }
+    if (R.T.timer) { const left = Math.max(0, 1 - el / R.T.timer); const t = $('#timer'); t.firstElementChild.style.width = left * 100 + '%'; t.classList.toggle('low', left < .25); if (left <= 0) this.confirm(true); }
+    // Expert: the lantern burns while you boost
+    if (R.tierKey === 'expert' && !this.lan.spent && VIEW.node.g > 1 && AUD.playing && !AUD.cleanOn) {
+      this.lan.used += dt; if (this.lan.used >= TIERS.expert.lanternSecs) { this.lan.spent = true; VIEW.spent = true; this.applyEQ(); toast('Lantern burned out. Boosts are silent now.'); }
+      this.updateSeal();
+    }
+    if (R.T.hintDelay && R.li < 2 && el > R.T.hintDelay && !rd.hinted) { rd.hinted = true; VIEW.hint = rd.demon; this.say('Look where the glass is glowing.'); }
+    if (this.session >= 1200) { this.session = 0; this.pause(); $('#pauseOv').classList.remove('show'); $('#restOv').classList.add('show'); }
+  },
+  confirm(timeout) {
+    const R = RUN.r, rd = RUN.cur(); if (this.phase !== 'listen') return;
+    if (!timeout && !this.sealState().ok) return;
+    this.cancelHold(); if (AUD.cleanOn) this.cleanOn(false);
+    rd.secs = this.active - rd.started; this.phase = 'reveal';
+    const n = VIEW.node, ans = { f: n.f, g: n.g, q: n.q, timeout: !!timeout };
+    const res = RUN.judge(ans); this.revealUI(res);
+  },
+  revealUI(res) {
+    const R = RUN.r, rd = RUN.cur(), D = DEMONS[rd.demon], ri = R.ri;
+    const name = rd.stolen ? 'Stolen band' : D.name;
+    const col = res.pts >= 100 ? [74, 166, 141] : res.pts >= 75 ? [0, 229, 255] : res.pts >= 50 ? [255, 212, 71] : [255, 56, 56];
+    this.applyEQ(); // you hear your own fix while the demon takes shape
+    const key = { 100: 'exorcised', 75: 'banished', 50: 'weakened', 0: 'missed' }[res.pts];
+    VIEW.hitStop(90); SFX.place();
+    VIEW.revealDemon({ f: rd.f, gain: rd.gain, q: rd.q, stolen: rd.stolen, pts: res.pts, d: res.d, yourF: VIEW.node.f, yourCol: col, name, timeout: res.ans.timeout,
+      onBurst: () => {
+        if (RUN.r !== R || R.ri !== ri) return;
+        const tier = setHype($('#hype'), streakPct(R.streak), { hit: res.pts >= 75, heavy: res.tierUp }).tier;
+        const m = multFor(R.streak); $('#hMult').textContent = '×' + m; $('#hLab').textContent = R.streak ? 'STREAK ' + R.streak : 'HYPE';
+        if (res.miss) { $('#hype').classList.add('cooling'); setTimeout(() => $('#hype').classList.remove('cooling'), 700); }
+        this.meters(); this.say(rnd(VOICE[key]));
+        if (res.pts > 0) { SFX.burst(); ({ 100: () => SFX.hit(tier), 75: SFX.banish, 50: SFX.weak })[res.pts](); } else { SFX.laugh(); SFX.miss(); }
+        if (res.tierUp) { stamp('×' + m, 'fire'); SFX.stinger(); } else if (res.pts === 100) stamp(res.precise ? 'PRECISE' : 'EXORCISED', res.precise ? 'gold' : '');
+        $('#revealWrap .reveal').classList.add('in');
+        if (R.failed) { stamp('POSSESSED', 'blood'); SFX.fail(); this.say('The demon took the track.'); }
+      } });
+    // reveal card
+    const where = `${name} at <b>${hzLabel(rd.f)}</b> (${rd.stolen ? 'cut ' : '+'}${rd.gain} dB).`;
+    const mv = res.ans.g > 0 ? 'restore' : 'seal';
+    const yours = res.ans.timeout ? 'Time ran out.' : `Your ${mv}: ${hzLabel(res.ans.f)}, ${res.ans.g > 0 ? '+' : ''}${res.ans.g} dB. ${res.d < .02 ? 'Dead on.' : (Math.round(res.d * 100) / 100) + ' octave off.'}${res.label === 'Missed: wrong move' ? ` It needed a ${rd.stolen ? 'boost' : 'cut'}.` : ''}${res.precise ? ' Amount spot on: +25 Precise.' : ''}`;
+    const lesson = rd.stolen ? 'Missing energy sounds hollow, not loud. Listen for the hole.' : D.line;
+    $('#controls').innerHTML = '';
+    $('#revealWrap').innerHTML = `<div class="reveal"><div class="res r${res.pts}">${res.label}<div class="pts">+${res.pts}${res.mult > 1 ? ' ×' + res.mult : ''}</div></div>
+      <div class="facts">${where}<br>${yours}<br><span class="lesson">${lesson}</span></div>
+      <div class="btnrow hear"><span class="hl">HEAR</span><button class="cbtn" id="hPos"><span class="kbd">1</span> Possessed</button><button class="cbtn on" id="hYours" ${res.ans.timeout ? 'disabled' : ''}><span class="kbd">2</span> Your fix</button><button class="cbtn" id="hExact"><span class="kbd">3</span> Exact fix</button>
+      <button class="sealbtn next" id="hNext"><span class="lbl">${R.failed ? 'See the damage' : (R.ri + 1 >= R.rounds.length ? 'Results' : 'Next round')}</span><span class="kbd">⏎</span></button></div></div>`;
+    const fixG = rd.stolen ? rd.gain : -rd.gain, sel = id => document.querySelectorAll('#revealWrap .hear .cbtn').forEach(b => b.classList.toggle('on', b.id === id));
+    this.hear = {
+      pos: () => { sel('hPos'); VIEW.preview = { f: 1000, g: 0, q: 1, c: [176, 127, 255] }; AUD.setEQ(1000, 0, 1); if (!AUD.playing) AUD.play(); },
+      yours: () => { if (res.ans.timeout) return; sel('hYours'); VIEW.preview = null; AUD.setEQ(res.ans.f, res.ans.g, res.ans.q); if (!AUD.playing) AUD.play(); },
+      exact: () => { sel('hExact'); VIEW.preview = { f: rd.f, g: fixG, q: rd.q, c: [74, 166, 141] }; AUD.setEQ(rd.f, fixG, rd.q); if (!AUD.playing) AUD.play(); },
+    };
+    if (res.ans.timeout) { sel('hPos'); AUD.setEQ(1000, 0, 1); }
+    $('#hPos').onclick = this.hear.pos; $('#hYours').onclick = this.hear.yours; $('#hExact').onclick = this.hear.exact;
+    $('#hNext').onclick = () => this.next();
+  },
+  pause() { if (this.paused || UI.cur !== 'play') return; this.paused = true; this.cancelHold(); if (AUD.ctx) AUD.ctx.suspend(); $('#pauseOv').classList.add('show'); },
+  resume() { this.paused = false; this.last = performance.now(); if (AUD.ctx) AUD.ctx.resume(); $('#pauseOv').classList.remove('show'); $('#restOv').classList.remove('show'); },
+  quit() { clearInterval(this.tick); this.cancelHold(); AUD.stop(); AUD.playPink(false); VIEW.stop(); VIEW.setMode('off'); VIEW.clean = false; if (RUN.r) RUN.r.ended = true; this.phase = 'idle'; this.paused = false; if (AUD.ctx && AUD.ctx.state === 'suspended') AUD.ctx.resume(); },
+  finish() {
+    const R = RUN.r; clearInterval(this.tick); AUD.stop(); VIEW.stop(); this.phase = 'idle';
+    const res = RUN.finish(); RESULTS.show(R, res);
+  },
+};
+
+/* ═══ results ═══ */
+const RESULTS = {
+  show(R, X) {
+    UI.show('results'); const W = $('#resWrap'); const L = R.L;
+    const title = R.failed ? 'The demon took the track' : X.acc >= 1 ? 'Flawless' : 'Level cleared';
+    const prRow = (k, old, now, beat, fmt) => `<div class="prrow ${beat ? 'beat' : ''}"><span class="k">${k}</span><span class="v">${beat ? `${fmt(old)} → <b>${fmt(now)}</b> ▲ PR` : `PR to beat: ${fmt(old)}`}</span></div>`;
+    const worst = {}; R.log.forEach(l => { worst[l.demon] = (worst[l.demon] || 0) + (100 - l.pts); });
+    const wd = Object.entries(worst).sort((a, b) => b[1] - a[1])[0];
+    W.innerHTML = `<h2 style="${R.failed ? 'color:var(--blood)' : ''}">${title}</h2>
+      <div class="verdict">Chapter 3 · ${L.n}. ${L.name} · ${R.T.name} (×${R.T.mult})${R.failed ? ` · possessed after ${X.played} of ${X.n} rounds: no PR, no XP` : ''}</div>
+      <div class="scorebig" id="rScore">0</div>
+      <div class="hero"><span class="stars" style="font-size:34px">${'★'.repeat(X.stars)}${'☆'.repeat(3 - X.stars)}</span></div>
+      <div class="rgrid"><div class="stat"><div class="v">${X.accPct}%</div><div class="l">Accuracy</div></div><div class="stat"><div class="v">${R.log.filter(l => l.pts === 100).length}/${X.n}</div><div class="l">Exorcised</div></div>
+        <div class="stat"><div class="v">${R.best}</div><div class="l">Best streak</div></div><div class="stat"><div class="v">×${R.maxMult}</div><div class="l">Top multiplier</div></div></div>
+      ${R.failed ? '' : `<div class="prpanel">${prRow('Score', X.old.score, X.score, X.xp.score > 0, v => (v || 0).toLocaleString())}${prRow('Accuracy', X.old.acc, X.accPct, X.xp.acc > 0, v => (v || 0) + '%')}${prRow('Streak', X.old.streak, R.best, X.xp.streak > 0, v => v || 0)}</div>`}
+      <div class="xpres"><div class="lbl"><span id="rLv">LV ${X.before.lv}</span><span>${X.total ? '+' + X.total + ' XP' : (R.failed ? 'No XP when the demon wins.' : 'No PR, no XP. Beat your record to earn XP.')}</span></div>
+        <div class="hype tier-1" id="rHype"><span class="mult" id="rXp" style="font-size:15px;min-width:64px">${X.before.into}</span><div class="track"><i class="halo"></i><i class="fill"></i></div><span class="lab" id="rNeed">/ ${X.before.need} XP</span></div></div>
+      ${X.unlocked ? `<div class="prpanel" style="border-color:var(--gold)"><b style="color:var(--gold)">${TIERS[X.unlocked].name} unlocked for Chapter 3.</b></div>` : ''}
+      <div class="logbox"><div class="note" style="color:var(--dim);letter-spacing:.14em;font-size:10px">DEMON LOG</div>
+        <table class="log"><tr><th>#</th><th>Demon</th><th>True</th><th>You</th><th>Off by</th><th>Result</th></tr>
+        ${R.log.map(l => `<tr><td>${l.i + 1}</td><td>${l.stolen ? 'Stolen band' : DEMONS[l.demon].name}</td><td>${hzLabel(l.f)}</td><td>${l.ans.timeout ? '—' : hzLabel(l.ans.f) + (l.ans.g > 0 ? ' ↑' : ' ↓')}</td><td>${l.d == null || l.ans.timeout ? '—' : (Math.round(l.d * 100) / 100) + ' oct'}</td><td>${l.label} (${l.pts})</td></tr>`).join('')}</table></div>
+      ${wd && wd[1] > 0 ? `<div class="practise"><div class="note"><b style="color:var(--cyan)">Practise next:</b> ${DEMONS[wd[0]].name} cost you the most points. It lives at ${hzLabel(DEMONS[wd[0]].lo)}–${hzLabel(DEMONS[wd[0]].hi)}. ${DEMONS[wd[0]].line} Boost and sweep through there before you seal.</div></div>` : ''}
+      <div class="btnrow"><button class="bigbtn" id="rRetry">Retry</button>${R.li + 1 < LEVELS.length && levelOpen(R.li + 1, R.tierKey) ? '<button class="bigbtn ghost" id="rNext">Next level</button>' : ''}<button class="tbtn" id="rList">Level list</button></div>
+      ${X.stars === 3 && X.xp.score > 0 ? '<a class="book" href="https://whop.com/dr-ozi-1on1/" target="_blank" rel="noopener">Hear frequencies like this in your own mixes? Book a 1-on-1 with Dr. Ozi →</a>' : ''}`;
+    countUp($('#rScore'), 0, X.score, 1000);
+    const el = $('#rHype'); setHype(el, X.before.into / X.before.need * 100);
+    if (X.total) setTimeout(() => {
+      if (X.after.lv > X.before.lv) { setHype(el, 100, { hit: true }); setTimeout(() => { $('#rLv').textContent = 'LV ' + X.after.lv; $('#rNeed').textContent = '/ ' + X.after.need + ' XP'; setHype(el, X.after.into / X.after.need * 100, { charge: true, heavy: true, hit: true }); countUp($('#rXp'), 0, X.after.into, 600); const ra = rankFor(X.after.lv), rb = rankFor(X.before.lv); if (ra.name !== rb.name) { stamp(ra.name.toUpperCase(), 'gold'); SFX.fanfare(); } }, 800); }
+      else { setHype(el, X.after.into / X.after.need * 100, { hit: true }); countUp($('#rXp'), X.before.into, X.after.into, 900); }
+      if (X.xp.score > 0) { const f = document.createElement('div'); f.className = 'prflash'; document.body.appendChild(f); setTimeout(() => f.remove(), 1300); stamp('NEW PR', 'gold'); SFX.fanfare(); }
+    }, 1100);
+    $('#rRetry').onclick = () => PLAY.begin(R.li, R.tierKey);
+    const nx = $('#rNext'); if (nx) nx.onclick = () => PLAY.begin(R.li + 1, R.tierKey);
+    $('#rList').onclick = () => UI.levels(R.tierKey);
+  },
+};
+
+/* ═══ settings ═══ */
+function openSettings() {
+  const d = SAVE.d, ov = $('#setOv');
+  $('#setCard').innerHTML = `<h3>Settings</h3>
+    <div class="setrow">Game volume<input type="range" id="sVol" min="0.05" max="1" step="0.05" value="${d.settings.volume}"></div>
+    <div class="setrow">Sound effects<div class="toggle ${d.settings.sfx ? 'on' : ''}" id="sSfx"></div></div>
+    <div class="setrow">Motion<select id="sMot"><option value="system">System</option><option value="reduced">Reduced</option><option value="full">Full</option></select></div>
+    <div class="setrow">Unlock every level and tier (prototype testing)<div class="toggle ${d.unlockAll ? 'on' : ''}" id="sUnl"></div></div>
+    <div class="note">Speaker check: 80 Hz ${d.speaker.hz80 ? '✓' : '✕'} · 50 Hz ${d.speaker.hz50 ? '✓' : '✕'} · 30 Hz ${d.speaker.hz30 ? '✓' : '✕'}${d.speaker.checked ? '' : ' (not run yet)'}</div>
+    <div class="btnrow"><button class="tbtn" id="sCheck">Re-run volume + speaker check</button><button class="tbtn" id="sReset">Reset progress</button><button class="bigbtn" id="sClose">Done</button></div>
+    <p class="note" style="font-size:10px;color:var(--dim)">Progress is saved in this browser only.</p>`;
+  $('#sMot').value = d.settings.motion;
+  $('#sVol').oninput = e => { d.settings.volume = +e.target.value; AUD.setVolume(+e.target.value); SAVE.persist(); };
+  $('#sSfx').onclick = e => { d.settings.sfx = !d.settings.sfx; e.target.classList.toggle('on', d.settings.sfx); SAVE.persist(); };
+  $('#sMot').onchange = e => { d.settings.motion = e.target.value; SAVE.persist(); applyMotion(); };
+  $('#sUnl').onclick = e => { d.unlockAll = !d.unlockAll; e.target.classList.toggle('on', d.unlockAll); SAVE.persist(); if (UI.cur === 'levels') UI.levels(); };
+  $('#sCheck').onclick = async () => { ov.classList.remove('show'); await CHECK.run(); };
+  $('#sReset').onclick = () => { if ($('#sReset').dataset.c) { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } location.reload(); } else { $('#sReset').dataset.c = 1; $('#sReset').textContent = 'Click again to erase everything'; } };
+  $('#sClose').onclick = () => { ov.classList.remove('show'); if (UI.cur === 'play' && PLAY.paused) $('#pauseOv').classList.add('show'); };
+  ov.classList.add('show');
+}
+
+/* ═══ boot + keys ═══ */
+function boot() {
+  SAVE.load(); applyMotion();
+  $('#titleChar').innerHTML = exoSVG('tc', 1.6); startEyes(); spawnMotes();
+  $('#enterBtn').onclick = () => { AUD.init(); UI.map(); };
+  $('#mapBack').onclick = () => UI.title(); $('#lvBack').onclick = () => UI.map();
+  $('#settingsBtn').onclick = () => { if (UI.cur === 'play') { PLAY.pause(); $('#pauseOv').classList.remove('show'); } openSettings(); };
+  $('#pauseBtn').onclick = () => PLAY.paused ? PLAY.resume() : PLAY.pause();
+  $('#quitBtn').onclick = () => { PLAY.quit(); UI.levels(RUN.r ? RUN.r.tierKey : undefined); };
+  $('#resumeBtn').onclick = () => PLAY.resume(); $('#restOk').onclick = () => PLAY.resume();
+  $('#restartBtn').onclick = () => { const R = RUN.r; $('#pauseOv').classList.remove('show'); PLAY.quit(); PLAY.begin(R.li, R.tierKey); };
+  $('#pauseListBtn').onclick = () => { $('#pauseOv').classList.remove('show'); PLAY.quit(); UI.levels(RUN.r ? RUN.r.tierKey : undefined); };
+  document.addEventListener('keydown', e => {
+    if (UI.cur !== 'play' || document.querySelector('.overlay.show:not(#pauseOv)')) return;
+    if (e.code === 'Backquote') { e.preventDefault(); PLAY.paused ? PLAY.resume() : PLAY.pause(); return; }
+    if (PLAY.paused) return;
+    const R = RUN.r; if (!R) return;
+    if (PLAY.phase === 'reveal') { if (e.key === 'Enter') { e.preventDefault(); PLAY.next(); } else if (PLAY.hear && '123'.includes(e.key)) PLAY.hear[['pos', 'yours', 'exact'][+e.key - 1]](); return; }
+    if (PLAY.phase !== 'listen') return;
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) PLAY.cleanOn(true); return; }
+    if (e.key === 'r' || e.key === 'R') { AUD.play(); return; }
+    // the keyboard drives the node like a hardware EQ: ←→ frequency, ↑↓ gain, [ ] width
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); PLAY.nudge((e.shiftKey ? 1 / 96 : 1 / 24) * (e.key === 'ArrowRight' ? 1 : -1)); return; }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); PLAY.nudge(0, (e.shiftKey ? .5 : 1) * (e.key === 'ArrowUp' ? 1 : -1)); return; }
+    if (e.key === '[' || e.key === ']') { PLAY.nudge(0, 0, e.key === ']' ? 1.15 : 1 / 1.15); return; }
+    if (e.key === 'Enter') { e.preventDefault(); PLAY.confirm(); }
+  });
+  document.addEventListener('keyup', e => { if (e.code === 'Space' && UI.cur === 'play') PLAY.cleanOn(false); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && UI.cur === 'play') PLAY.pause(); });
+  UI.title();
+  if (DEV) window.FXD = { RUN, AUD, SAVE, UI, PLAY, buildRound, makeRound, LEVELS, TIERS,
+    answer(f, o = {}) { const rd = RUN.cur(); const mv = o.move || (rd.stolen ? 'boost' : 'cut'); VIEW.set(f, (mv === 'boost' ? 1 : -1) * (o.amount || 6)); PLAY.confirm(); }, VIEW };
+}
+document.addEventListener('DOMContentLoaded', boot);
+
+</script>
+</body>
+</html>
